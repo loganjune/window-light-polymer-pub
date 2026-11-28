@@ -22,6 +22,9 @@ BASE_ALPHA_GRID = (0.1, 1.0, 10.0, 100.0, 1000.0)
 PU_WEIGHT_GRID = (0.0, 1.0, 3.0, 10.0, 30.0, 100.0)
 BOOTSTRAP_SEED = 20261127
 BOOTSTRAP_DRAWS = 5000
+RIDGE_SOLVER = "lsqr"
+RIDGE_TOLERANCE = 1e-12
+RIDGE_MAX_ITERATIONS = 100_000
 
 
 @dataclass(frozen=True)
@@ -131,7 +134,12 @@ def _fit_ridge(
         combined.extend(polyurethane_train)
         sample_weight.extend([polyurethane_weight] * len(polyurethane_train))
     x, y = _arrays(combined)
-    model = Ridge(alpha=alpha, solver="lsqr")
+    model = Ridge(
+        alpha=alpha,
+        solver=RIDGE_SOLVER,
+        tol=RIDGE_TOLERANCE,
+        max_iter=RIDGE_MAX_ITERATIONS,
+    )
     model.fit(scaler.transform(x), y, sample_weight=np.asarray(sample_weight))
     return model
 
@@ -235,12 +243,18 @@ def train_transfer_baseline(records: Sequence[PolymerRecord], feature_names: Seq
         "scaler": {"mean": scaler.mean_.tolist(), "scale": scaler.scale_.tolist()},
         "base_model": {
             "family": "ridge regression",
+            "solver": RIDGE_SOLVER,
+            "solver_tolerance": RIDGE_TOLERANCE,
+            "solver_max_iterations": RIDGE_MAX_ITERATIONS,
             "alpha": selected_alpha,
             "intercept": float(base_model.intercept_),
             "coefficients": base_model.coef_.tolist(),
         },
         "pu_weighted_model": {
             "family": "polyurethane-weighted ridge regression",
+            "solver": RIDGE_SOLVER,
+            "solver_tolerance": RIDGE_TOLERANCE,
+            "solver_max_iterations": RIDGE_MAX_ITERATIONS,
             "alpha": selected_alpha,
             "polyurethane_weight": selected_weight,
             "intercept": float(weighted_model.intercept_),
@@ -339,6 +353,9 @@ def train_transfer_baseline(records: Sequence[PolymerRecord], feature_names: Seq
             "python": platform.python_version(),
             "numpy": np.__version__,
             "scikit_learn": sklearn.__version__,
+            "ridge_solver": RIDGE_SOLVER,
+            "ridge_solver_tolerance": RIDGE_TOLERANCE,
+            "ridge_solver_max_iterations": RIDGE_MAX_ITERATIONS,
             "split_seed": "SHA-256 salts polly-general-v1 and polly-pu-v1",
             "bootstrap_seed": BOOTSTRAP_SEED,
             "bootstrap_draws": BOOTSTRAP_DRAWS,

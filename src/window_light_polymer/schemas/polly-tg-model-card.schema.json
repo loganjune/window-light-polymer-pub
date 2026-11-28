@@ -93,12 +93,15 @@
     "reproducibility": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["command", "python", "numpy", "scikit_learn", "split_seed", "bootstrap_seed", "bootstrap_draws"],
+      "required": ["command", "python", "numpy", "scikit_learn", "ridge_solver", "ridge_solver_tolerance", "ridge_solver_max_iterations", "split_seed", "bootstrap_seed", "bootstrap_draws"],
       "properties": {
         "command": {"const": "window-light-polymer-train"},
         "python": {"type": "string", "minLength": 1},
         "numpy": {"type": "string", "minLength": 1},
         "scikit_learn": {"type": "string", "minLength": 1},
+        "ridge_solver": {"const": "lsqr"},
+        "ridge_solver_tolerance": {"const": 1e-12},
+        "ridge_solver_max_iterations": {"const": 100000},
         "split_seed": {"type": "string", "minLength": 1},
         "bootstrap_seed": {"type": "integer"},
         "bootstrap_draws": {"type": "integer", "minimum": 100}
