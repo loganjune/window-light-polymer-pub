@@ -26,7 +26,7 @@ PYTHONPATH=src .venv/bin/python -m window_light_polymer.artifact_audit
 .venv/bin/window-light-polymer
 ```
 
-Expected local regression result at this revision: **36 Python tests and 4 Node browser-logic tests pass**. The artifact audit retrains the Tg benchmark from the checksummed source and compares it with the committed model and model card, allowing only documented `1e-4` relative/`1e-3` absolute numeric tolerance for cross-platform linear-algebra noise.
+Expected local regression result at this revision: **36 Python tests and 4 Node browser-logic tests pass**. The artifact audit retrains the explicitly converged LSQR Tg benchmark from the checksummed source and compares it with the committed model and model card, allowing only documented `1e-6` relative/`1e-5` absolute numeric tolerance for cross-platform linear-algebra noise.
 
 ## What is implemented
 

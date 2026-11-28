@@ -32,8 +32,8 @@ Current reproduced result:
 
 | Sealed evaluation | Broad model MAE | PU-weighted-refit MAE | Change | Paired 95% interval for change |
 | --- | ---: | ---: | ---: | ---: |
-| Polyurethane descriptor-tail Tg, 25 records | 26.75 K | 26.81 K | **+0.06 K** | -5.98 to +6.64 K |
-| General-polymer audit, 663 records | 44.41 K | 44.88 K | **+0.46 K** | -0.49 to +1.41 K |
+| Polyurethane descriptor-tail Tg, 25 records | 26.77 K | 26.65 K | **-0.13 K** | -5.82 to +6.21 K |
+| General-polymer audit, 663 records | 44.48 K | 44.98 K | **+0.50 K** | -0.43 to +1.44 K |
 
 Sample reweighting improved the polyurethane validation split, but neither sealed before/after change is established: both paired bootstrap intervals include zero. The point estimates are preserved rather than tuned away. These record-level intervals do not overcome the fact that every PU row comes from one upstream source.
 

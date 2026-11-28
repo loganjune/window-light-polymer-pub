@@ -133,7 +133,7 @@ The code:
 7. evaluates the broad and PU-weighted refits on the sealed polyurethane descriptor-tail holdout and general-polymer audit; and
 8. uses a paired record bootstrap to show uncertainty around the MAE change.
 
-`src/window_light_polymer/train.py` writes the learned coefficients to `artifacts/polly-tg-model.json` and the evidence report to `artifacts/polly-tg-model-card.json`. The current polyurethane descriptor-tail MAE is `26.75 K` for the broad model and `26.81 K` after polyurethane sample reweighting. The paired 95% interval for the change is approximately `-5.98 to +6.64 K`. The general audit changes from `44.41 K` to `44.88 K`, with an interval of about `-0.49 to +1.41 K`. Both intervals include zero; neither change is established.
+`src/window_light_polymer/train.py` writes the learned coefficients to `artifacts/polly-tg-model.json` and the evidence report to `artifacts/polly-tg-model-card.json`. The current polyurethane descriptor-tail MAE is `26.77 K` for the broad model and `26.65 K` after polyurethane sample reweighting. The paired 95% interval for the change is approximately `-5.82 to +6.21 K`. The general audit changes from `44.48 K` to `44.98 K`, with an interval of about `-0.43 to +1.44 K`. Both intervals include zero; neither change is established.
 
 ### 3. Serve the evidence to the browser
 

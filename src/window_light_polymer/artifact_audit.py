@@ -12,8 +12,8 @@ from .data import DEFAULT_DATASET_PATH, read_records
 from .model import train_transfer_baseline
 from .train import DEFAULT_CARD_PATH, DEFAULT_MODEL_PATH
 
-NUMERIC_RELATIVE_TOLERANCE = 1e-4
-NUMERIC_ABSOLUTE_TOLERANCE = 1e-3
+NUMERIC_RELATIVE_TOLERANCE = 1e-6
+NUMERIC_ABSOLUTE_TOLERANCE = 1e-5
 
 
 def _compare(expected: Any, actual: Any, location: str = "<root>") -> None:

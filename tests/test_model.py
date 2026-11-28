@@ -38,6 +38,11 @@ class ModelTests(unittest.TestCase):
 
         self.assertEqual(model["schema_version"], 2)
         self.assertEqual(len(model["input"]["features"]), 28)
+        self.assertEqual(model["base_model"]["solver"], "lsqr")
+        self.assertEqual(model["base_model"]["solver_tolerance"], 1e-12)
+        self.assertEqual(model["pu_weighted_model"]["solver"], "lsqr")
+        self.assertEqual(card["reproducibility"]["ridge_solver"], "lsqr")
+        self.assertEqual(card["reproducibility"]["ridge_solver_max_iterations"], 100_000)
         self.assertTrue(all(math.isfinite(value) for value in model["pu_weighted_model"]["coefficients"]))
         self.assertEqual(sum(card["splits"].get(name, 0) for name in (
             "general_train",
