@@ -122,30 +122,30 @@
 
         <div class="model-stat-grid" aria-live="polite">
           <article class="model-stat">
-            <span>PU OOD MAE · broad model</span>
+            <span>PU descriptor-tail MAE · broad model</span>
             <strong id="pu-mae-base">Loading…</strong>
             <small id="pu-test-count">Held-out polyurethane test</small>
           </article>
           <article class="model-stat">
-            <span>PU OOD MAE · fine-tuned</span>
+            <span>PU descriptor-tail MAE · PU-weighted refit</span>
             <strong id="pu-mae-tuned">Loading…</strong>
             <small id="pu-result">Checking transfer…</small>
           </article>
           <article class="model-stat">
             <span>General-polymer audit</span>
             <strong id="general-mae-delta">Loading…</strong>
-            <small>MAE change after PU fine-tuning</small>
+            <small>MAE change after PU sample reweighting</small>
           </article>
         </div>
 
         <div class="thermal-proxy" aria-labelledby="thermal-title">
           <div class="thermal-copy">
-            <p class="eyebrow">ADDITIVE-SIZE SCREEN</p>
-            <h3 id="thermal-title">Temperature vs accessible opening.<br /><em>Add your size line.</em></h3>
+            <p class="eyebrow">VISUAL SIZE COMPARISON</p>
+            <h3 id="thermal-title">Temperature vs local PALS cavity.<br /><em>Add a size reference.</em></h3>
             <p>
-              Polly uses a literature PALS local-cavity proxy when the selected chemistry and topology have numeric evidence;
-              otherwise it shows the original Tg-anchored scenario. Enter an additive diameter to inspect a size crossing.
-              Neither curve predicts leaching.
+              Polly shows literature PALS local-cavity observations only when the selected chemistry and topology have
+              matched numeric evidence. It does not invent a fallback curve. The size line is a visual reference—not a
+              validated transport threshold or leaching prediction.
             </p>
             <div class="temperature-control">
               <div>
@@ -157,7 +157,7 @@
             </div>
             <div class="additive-control">
               <div>
-                <label for="additive-size">Additive effective diameter</label>
+                <label for="additive-size">User-supplied effective diameter</label>
                 <output id="additive-size-output" for="additive-size">5.0 Å</output>
               </div>
               <input id="additive-size" type="range" min="2" max="12" step="0.1" value="5.0" />
@@ -167,8 +167,8 @@
 
           <div class="thermal-readout" aria-live="polite">
             <svg id="thermal-canvas" viewBox="0 0 720 360" role="img" aria-labelledby="thermal-svg-title thermal-svg-description">
-              <title id="thermal-svg-title">Temperature versus accessible free-volume opening</title>
-              <desc id="thermal-svg-description">A provisional polyurethane opening curve with an additive-size line and temperature cursor.</desc>
+              <title id="thermal-svg-title">Temperature versus PALS local-cavity diameter</title>
+              <desc id="thermal-svg-description">Matched PALS observations with a user-supplied size reference.</desc>
               <g class="chart-grid">
                 <line x1="78" y1="40" x2="78" y2="300"></line>
                 <line x1="78" y1="300" x2="680" y2="300"></line>
@@ -187,10 +187,11 @@
                 <text id="temperature-tg-label" x="379" y="328" text-anchor="middle">Tg</text>
                 <text id="temperature-max-label" x="680" y="328" text-anchor="middle">—</text>
                 <text x="379" y="352" text-anchor="middle">temperature (K)</text>
-                <text id="diameter-y-label" transform="translate(18 170) rotate(-90)" text-anchor="middle">scenario accessible opening diameter (Å)</text>
+                <text id="diameter-y-label" transform="translate(18 170) rotate(-90)" text-anchor="middle">PALS local-cavity diameter (Å)</text>
               </g>
               <path id="opening-band" class="opening-band"></path>
               <path id="opening-curve" class="opening-curve"></path>
+              <g id="evidence-points"></g>
               <line id="tg-line" class="tg-line" x1="0" y1="40" x2="0" y2="300"></line>
               <line id="additive-line" class="additive-line" x1="78" y1="0" x2="680" y2="0"></line>
               <text id="additive-line-label" class="additive-line-label" x="670" y="0" text-anchor="end">additive</text>
@@ -198,14 +199,15 @@
               <circle id="temperature-point" class="temperature-point" cx="0" cy="0" r="7"></circle>
             </svg>
             <div class="thermal-facts">
-              <div><span>Observed PU median Tg</span><strong id="tg-anchor">Loading…</strong></div>
-              <div><span id="opening-label">Scenario opening now</span><strong id="opening-now">Loading…</strong></div>
-              <div><span>Size-line crossing</span><strong id="size-crossing">Loading…</strong></div>
+              <div><span id="tg-label">Reported Tg for selected series</span><strong id="tg-anchor">Loading…</strong></div>
+              <div><span id="opening-label">PALS local-cavity observation now</span><strong id="opening-now">Loading…</strong></div>
+              <div><span>Visual size comparison</span><strong id="size-crossing">Loading…</strong></div>
             </div>
             <div class="method-alpha">
-              <span>POLLY-MAP ALPHA</span>
+              <span>PALS EVIDENCE LAYER</span>
               <strong id="map-status-title">Loading literature evidence</strong>
               <p id="map-status-copy">Checking for a matched chemistry-family and topology curve.</p>
+              <p id="map-source-links" class="source-links">Loading source provenance.</p>
             </div>
             <p class="thermal-boundary">
               <strong>Model boundary:</strong> <span id="thermal-boundary-copy">Loading the curve provenance boundary.</span>
@@ -220,10 +222,10 @@
               <thead><tr><th>Scientific question</th><th>Status</th><th>Evidence</th></tr></thead>
               <tbody>
                 <tr><td>Meaningful downstream task</td><td><span class="evidence-status partial">Partial</span></td><td>Held-out polyurethane Tg prediction</td></tr>
-                <tr><td>Disorder and unusual conditions</td><td><span class="evidence-status no">Not yet</span></td><td>Tg-anchored cue; no coordinate trajectories or Å distances</td></tr>
+                <tr><td>Disorder and unusual conditions</td><td><span class="evidence-status no">Not yet</span></td><td>Descriptor-tail holdout only; no physical disorder test</td></tr>
                 <tr><td>Physical stability</td><td><span class="evidence-status no">Not yet</span></td><td>No energy, force or dynamics model</td></tr>
-                <tr><td>Fine-tuning damage</td><td><span class="evidence-status yes">Measured</span></td><td>Sealed general-polymer audit before and after</td></tr>
-                <tr><td>Reproducibility</td><td><span class="evidence-status yes">First pass</span></td><td>DOI, checksum, deterministic splits and coefficients</td></tr>
+                <tr><td>Sample-reweighting tradeoff</td><td><span class="evidence-status yes">Measured</span></td><td>Sealed PU/general audits plus paired bootstrap intervals</td></tr>
+                <tr><td>Reproducibility</td><td><span class="evidence-status yes">Code-level</span></td><td>Locked dependencies, schemas, tests and train-from-source audit; legacy digitization projects remain missing</td></tr>
               </tbody>
             </table>
           </div>
@@ -231,8 +233,8 @@
             <p class="eyebrow">THE IMPORTANT CAVEAT</p>
             <h3 id="dataset-count">123 polyurethane records</h3>
             <p>
-              Every polyurethane record comes from one upstream source and carries the dataset's lowest-confidence
-              reliability label. A useful benchmark can still be built—but not a formulation claim.
+              Every polyurethane record comes from one upstream source and carries PolyMetriX's black label, meaning
+              uncertain or single-source provenance. A useful benchmark can still be built—but not a formulation claim.
             </p>
           </aside>
         </div>
@@ -335,6 +337,6 @@
       It is not a validated migration or leaching predictor, formulation, process specification, exposure assessment,
       or product-safety tool.
     </footer>
-    <script src="./app.js" defer></script>
+    <script type="module" src="./app.js"></script>
   </body>
 </html>

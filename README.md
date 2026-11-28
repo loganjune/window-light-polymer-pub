@@ -1,10 +1,10 @@
 # Window Light Polymer
 
-Window Light Polymer is a source-available research and portfolio project. See [LICENSE](LICENSE) for reuse terms.
+> **Public source-available portfolio project.** Copyright © 2026 Logan June. All rights reserved. See [LICENSE](LICENSE). Public visibility does not establish scientific validation or grant reuse rights.
 
 Meet **Polly**, an interactive, inspectable robot guide to the structural difference between **thermoplastic polyurethane (TPU)** and **thermoset polyurethane**. The project carries forward the visual language of `window-light-scientist` and now includes a deliberately narrow first scientific model: a reproducible polyurethane glass-transition-temperature transfer baseline.
 
-**Live research preview:** <https://loganjune.github.io/window-light-polymer-pub/>
+**Live public research preview:** <https://loganjune.github.io/window-light-polymer-pub/>
 
 ## What the explorer shows
 
@@ -23,34 +23,37 @@ The evaluation is designed to expose transfer failures:
 
 1. Train a broad ridge-regression model on non-polyurethane polymers.
 2. Select regularization on a general-polymer guard split.
-3. Fine-tune by upweighting polyurethane training records, while limiting allowed damage on the guard split.
-4. Evaluate once on 25 unusual polyurethane records selected by descriptor distance, with labels hidden during splitting.
-5. Audit the same fine-tuned model on a sealed 663-record general-polymer split.
+3. Refit with polyurethane sample weights, while limiting allowed damage on the guard split.
+4. Evaluate once on a 25-record polyurethane descriptor-tail holdout selected by descriptor distance, with labels hidden during splitting.
+5. Audit the same PU-weighted refit on a sealed 663-record general-polymer split.
+6. Bootstrap paired record-level error changes to show how uncertain the small before/after differences are.
 
 Current reproduced result:
 
-| Sealed evaluation | Broad model MAE | PU-fine-tuned MAE | Change |
-| --- | ---: | ---: | ---: |
-| Unusual polyurethane Tg, 25 records | 26.75 K | 26.81 K | **+0.06 K** |
-| General-polymer audit, 663 records | 44.41 K | 44.88 K | **+0.46 K** |
+| Sealed evaluation | Broad model MAE | PU-weighted-refit MAE | Change | Paired 95% interval for change |
+| --- | ---: | ---: | ---: | ---: |
+| Polyurethane descriptor-tail Tg, 25 records | 26.75 K | 26.81 K | **+0.06 K** | -5.98 to +6.64 K |
+| General-polymer audit, 663 records | 44.41 K | 44.88 K | **+0.46 K** | -0.49 to +1.41 K |
 
-Fine-tuning improved the polyurethane validation split but **did not transfer to the sealed unusual-polyurethane test** and slightly damaged the general audit. That negative result is preserved rather than tuned away.
+Sample reweighting improved the polyurethane validation split, but neither sealed before/after change is established: both paired bootstrap intervals include zero. The point estimates are preserved rather than tuned away. These record-level intervals do not overcome the fact that every PU row comes from one upstream source.
+
+The sealed descriptor-tail set includes specialized azo/chromophore repeat units and should not be read as a representative commodity-TPU benchmark or general out-of-distribution test. It is one deterministic split; laboratory- and chemistry-family-held-out evaluations remain future work.
 
 ### Temperature response and distance boundary
 
-The explorer now uses the polyurethane Tg distribution to anchor an interactive below/near/above-Tg softening regime. The changing segment separation is deliberately a visual cue without an Ångström scale. The current dataset has no 3D coordinates, temperature-indexed trajectories, interatomic-distance labels, density targets or radial-distribution functions, so it cannot train a defensible interatomic-distance predictor. Columns with `distance` in their names are graph/connectivity descriptors rather than Cartesian geometry.
+The model card reports the observed polyurethane Tg distribution, while the structure explorer's “Apply heat” drawing remains a qualitative educational cue without an Ångström scale. It is not coupled to a molecular simulation or to the PALS chart. The Tg dataset has no 3D coordinates, temperature-indexed trajectories, interatomic-distance labels, density targets or radial-distribution functions, so it cannot train a defensible interatomic-distance predictor. Columns with `distance` in their names are graph/connectivity descriptors rather than Cartesian geometry.
 
 A real distance model requires molecular-dynamics or experimental structural trajectories with temperature, pressure, cell, topology and per-frame coordinates. That requirement is captured in the serious-modeling roadmap.
 
 For additive migration, the intended serious chart is temperature versus the **distribution of accessible free-volume opening diameters**, with the user's additive diameter drawn as a horizontal line. A crossing indicates that a geometrical hopping path may become accessible; it is not, by itself, a leaching prediction. Quantitative migration additionally requires a diffusion coefficient, polymer/additive-to-extractant partition coefficient, starting concentration, material thickness, contact area and exposure time.
 
-### POLLY-MAP alpha
+### POLLY-MAP research scaffold
 
-The repository now includes a trainable research method for a potentially differentiating contribution: topology-aware opening curves with **leave-one-chemistry-group-out cross-conformal crossing intervals**. It constrains thermal slopes to be nonnegative, uses different response bases for thermoplastics and thermosets, calibrates uncertainty by excluding entire polyurethane chemistry groups, and returns earliest/median/latest temperatures at which a user-supplied additive diameter crosses the opening band.
+The repository includes a topology-aware connected-opening research scaffold. It constrains thermal slopes to be nonnegative, uses different response bases for thermoplastics and thermosets, and excludes complete chemistry groups during error analysis. Correlated temperatures are no longer counted as independent calibration cases: each held-out group contributes one worst-case trajectory score. The resulting band is explicitly **descriptive and empirical**, with no conformal finite-sample coverage claim.
 
-The algorithm is implemented and tested, but it is not yet calibrated: unit tests use synthetic records only. Real training data must follow [research/pu-migrate-opening.schema.json](research/pu-migrate-opening.schema.json). The public repository deliberately excludes confidential invention-disclosure material.
+The scaffold rejects fewer than ten independent groups, inconsistent polymer/group identities, mixed topology within a group, insufficient thermoplastic/thermoset coverage, rank-deficient designs, and ill-conditioned designs. Predictions are nonnegative and report when a query leaves the fitted numeric or categorical domain. It is not calibrated: unit tests use synthetic records only. Real training data must follow [research/pu-migrate-opening.schema.json](research/pu-migrate-opening.schema.json), record pressure, humidity, morphology, probe definition, replicates and target uncertainty, and measure validated connected accessibility. Local PALS cavity diameters are not eligible without an independent connectivity mapping. Any candidate differentiating contribution remains unproven and requires a professional prior-art review plus external validation.
 
-The browser also loads a separate, explicitly labeled **literature PALS proxy**. The v3 evidence set has 63 traceable records, including 39 numeric temperature/cavity observations from 4 independent papers and 7 polymer series. Polly keeps different polymers and papers separate instead of pretending repeated points are independent samples. Its live chart uses 23 accepted interpolation points: 5 from a PTMG/PEG polyether TPU series, 13 from an amorphous polyester TPU series below the authors' 300 K reliability boundary, 2 polycaprolactone-TPU endpoints, and 3 crosslinked PPO/PCL observations. Four higher-temperature polyester observations remain in the audit data but are excluded from interpolation. Polycarbonate-PU remains on the generic scenario because a matched numeric PALS curve has not been found. The proxy is deliberately not passed to the connected-opening trainer: local PALS cavities do not prove path connectivity.
+The browser loads a separate **literature PALS local-cavity evidence layer**. The evidence set has 63 traceable records, including 39 numeric observations from 4 independent papers and 7 polymer series. Polly keeps papers and formulations separate. It displays 23 accepted observations by default: 5 from a specific PTMG/PEG polyether TPU, 13 from one amorphous polyester TPU below the authors' 300 K reliability boundary, 2 PCL-PU endpoints, and 3 mixed crosslinked PPO/PCL observations. The PCL-PU endpoints are not interpolated across their reported transition. Four higher-temperature polyester observations remain auditable but excluded. Polycarbonate-PU has no matched curve, so Polly displays no estimate rather than inventing a fallback. The PALS evidence is never passed to the connected-opening trainer.
 
 ```bash
 window-light-polymer-literature-proxy
@@ -59,14 +62,15 @@ window-light-polymer-migration-train \
   --dataset path/to/temperature-indexed-opening-records.jsonl
 ```
 
-All 123 polyurethane records come from the same upstream source (`GREA`) and have the dataset's `black` reliability label. This is enough for a first benchmark, not a formulation model. The next research phases are specified in [research/serious-modeling-roadmap.md](research/serious-modeling-roadmap.md).
+All 123 polyurethane records come from the same upstream source (`GREA`) and have the dataset's `black` reliability label, which PolyMetriX describes as uncertain or single-source provenance; `red` is its unreliable class. This is enough for a first benchmark, not a formulation model. The next research phases are specified in [research/serious-modeling-roadmap.md](research/serious-modeling-roadmap.md).
 
 ## Run locally
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
-python -m pip install -e .
+python -m pip install --require-hashes -r requirements.lock
+python -m pip install --no-deps --no-build-isolation -e .
 window-light-polymer-fetch
 window-light-polymer-train
 window-light-polymer
@@ -74,25 +78,28 @@ window-light-polymer
 
 Open <http://127.0.0.1:4175>.
 
-## Static research preview
+## Build the static research preview
 
-The public site is built without a Python server. Its deployment validates and bundles the Tg model card and literature
-PALS proxy alongside the browser assets:
+Polly can be published without a Python server. The static build executes packaged Draft 2020-12 JSON Schemas and bundles the Tg model card and literature PALS evidence alongside the browser assets:
 
 ```bash
 window-light-polymer-static-build --output _site
 python -m http.server 4176 --directory _site
 ```
 
-The interface is explicitly labeled as an exploratory PALS/free-volume proxy, not a validated additive-migration,
-leaching, exposure, or safety model. The site's research-feedback link opens a structured public issue so data
-suggestions and scientific criticism remain reproducible and inspectable.
+The published interface is explicitly labeled as an exploratory PALS/free-volume proxy, not a validated additive-
+migration, leaching, exposure, or safety model. Public feedback is directed to the public repository's research-feedback
+issue template so data suggestions and scientific criticism remain reproducible and inspectable.
 
 ## Test
 
 ```bash
 python -m unittest discover -s tests -v
+node --test tests/web_logic.test.mjs
+window-light-polymer-artifact-audit
 ```
+
+CI uses the same hash-locked environment, pins GitHub Actions to immutable release commits, reruns both test suites, and retrains the Tg artifact from the checksummed source before accepting a change.
 
 ## Repository layout
 
@@ -101,12 +108,14 @@ src/window_light_polymer/server.py  standard-library static server and health en
 src/window_light_polymer/data.py    download, checksum and dataset parser
 src/window_light_polymer/model.py   deterministic splits, transfer fit and audits
 src/window_light_polymer/train.py   reproducible training command
-src/window_light_polymer/migration.py topology-aware opening model and group-conformal crossing intervals
+src/window_light_polymer/migration.py connected-opening scaffold and descriptive group-held-out error band
 src/window_light_polymer/migration_train.py POLLY-MAP training command
-src/window_light_polymer/literature_proxy.py curated PALS proxy artifact builder
-src/window_light_polymer/static_site.py validated static-site packager
+src/window_light_polymer/literature_proxy.py curated PALS evidence artifact builder
+src/window_light_polymer/static_site.py schema-validated static-site packager
+src/window_light_polymer/artifact_audit.py train-from-source artifact comparison
+src/window_light_polymer/predict.py descriptor-level Tg inference command
 src/window_light_polymer/web/       interactive structure explorer
 artifacts/                           model coefficients and complete model card
 research/                            serious-modeling roadmap
-tests/                               data, model, server and packaged-asset checks
+tests/                               Python and browser-logic regression checks
 ```

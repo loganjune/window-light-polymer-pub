@@ -34,17 +34,16 @@ def main() -> None:
     model, card = train_transfer_baseline(records, feature_names)
     write_json(args.output, model)
     write_json(args.model_card, card)
-    pu = card["evaluation"]["polyurethane_ood_test"]
+    pu = card["evaluation"]["polyurethane_descriptor_tail_holdout"]
     general = card["evaluation"]["general_polymer_audit"]
     print(f"Wrote {args.output} and {args.model_card}")
     print(
-        "PU OOD MAE: "
-        f"{pu['base']['mae_k']:.3f} K -> {pu['fine_tuned']['mae_k']:.3f} K; "
+        "PU descriptor-tail holdout MAE: "
+        f"{pu['base']['mae_k']:.3f} K -> {pu['pu_weighted_refit']['mae_k']:.3f} K; "
         "general audit MAE: "
-        f"{general['base']['mae_k']:.3f} K -> {general['fine_tuned']['mae_k']:.3f} K"
+        f"{general['base']['mae_k']:.3f} K -> {general['pu_weighted_refit']['mae_k']:.3f} K"
     )
 
 
 if __name__ == "__main__":
     main()
-

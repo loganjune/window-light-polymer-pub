@@ -34,7 +34,40 @@
     "family": "ridge regression",
     "intercept": 418.1009717948705
   },
-  "fine_tuned_model": {
+  "input": {
+    "features": [
+      "fullpolymerlevel.features.balaban_j_index_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.num_hbond_donors_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.num_hbond_acceptors_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.num_rotatable_bonds_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.num_rings_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.num_non_aromatic_rings_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.num_aromatic_rings_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.topological_surface_area_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.fraction_bicyclic_rings_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.num_aliphatic_heterocycles_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.slogp_vsa1_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.molecular_weight_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.sp3_carbon_count_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.sp2_carbon_count_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.max_estate_index_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.smr_vsa5_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.fp_density_morgan1_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.total_halogens_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.fluorine_count_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.chlorine_count_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.bromine_count_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.single_bonds_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.double_bonds_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.triple_bonds_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.bridging_rings_count_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.max_ring_size_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.heteroatom_density_sum_fullpolymerfeaturizer",
+      "fullpolymerlevel.features.heteroatom_count_sum_fullpolymerfeaturizer"
+    ],
+    "type": "PolyMetriX full-polymer descriptors"
+  },
+  "pu_weighted_model": {
     "alpha": 10.0,
     "coefficients": [
       5.841838671072468,
@@ -69,39 +102,6 @@
     "family": "polyurethane-weighted ridge regression",
     "intercept": 414.54063444234896,
     "polyurethane_weight": 30.0
-  },
-  "input": {
-    "features": [
-      "fullpolymerlevel.features.balaban_j_index_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.num_hbond_donors_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.num_hbond_acceptors_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.num_rotatable_bonds_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.num_rings_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.num_non_aromatic_rings_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.num_aromatic_rings_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.topological_surface_area_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.fraction_bicyclic_rings_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.num_aliphatic_heterocycles_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.slogp_vsa1_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.molecular_weight_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.sp3_carbon_count_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.sp2_carbon_count_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.max_estate_index_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.smr_vsa5_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.fp_density_morgan1_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.total_halogens_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.fluorine_count_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.chlorine_count_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.bromine_count_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.single_bonds_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.double_bonds_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.triple_bonds_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.bridging_rings_count_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.max_ring_size_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.heteroatom_density_sum_fullpolymerfeaturizer",
-      "fullpolymerlevel.features.heteroatom_count_sum_fullpolymerfeaturizer"
-    ],
-    "type": "PolyMetriX full-polymer descriptors"
   },
   "scaler": {
     "mean": [
@@ -165,7 +165,7 @@
       4.862368475312705
     ]
   },
-  "schema_version": 1,
+  "schema_version": 2,
   "target": {
     "name": "experimental glass-transition temperature",
     "unit": "K"

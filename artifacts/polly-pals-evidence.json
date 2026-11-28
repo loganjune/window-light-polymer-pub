@@ -1,22 +1,25 @@
 {
-  "claim_boundary": "PALS local cavity diameter is a structural proxy. A size-line crossing does not establish a connected path, diffusion, partitioning, migrated mass, leaching, or safety.",
+  "claim_boundary": "PALS local-cavity diameter and an additive effective diameter are not automatically equivalent physical quantities. Their visual comparison does not establish a connected path, diffusion, partitioning, migrated mass, leaching, or safety.",
   "curves": {
     "thermoplastic:polycaprolactone": {
       "available_series": [
         {
-          "label": "PCU linear PU (polycaprolactone/MDI/BDO)",
+          "excluded_observations": 0,
+          "label": "PCL-PU linear PU (polycaprolactone/MDI/BDO)",
           "observations": 2,
           "series_id": "ning2001::PCU linear PU (polycaprolactone/MDI/BDO)",
           "source_id": "ning2001"
         }
       ],
       "curve_key": "thermoplastic:polycaprolactone",
+      "display_mode": "observations_only",
       "excluded_observations_from_live_interpolation": 0,
+      "excluded_points": [],
       "extrapolation": "disabled",
       "family": "polycaprolactone",
-      "interpolation": "piecewise linear between literature observations",
-      "label": "PCU linear PU (polycaprolactone/MDI/BDO)",
-      "label_kind": "PALS spherical-equivalent cavity diameter proxy",
+      "interpolation": "disabled; fewer than three observations",
+      "label": "PCL-PU linear PU (polycaprolactone/MDI/BDO)",
+      "label_kind": "PALS spherical-equivalent local-cavity observation",
       "pals_reliability_limit_k": null,
       "points": [
         {
@@ -55,12 +58,14 @@
     "thermoplastic:polyester": {
       "available_series": [
         {
+          "excluded_observations": 4,
           "label": "Amorphous PBA/MDI/BDO thermoplastic polyurethane",
-          "observations": 17,
+          "observations": 13,
           "series_id": "consolati2016::Amorphous PBA/MDI/BDO thermoplastic polyurethane",
           "source_id": "consolati2016"
         },
         {
+          "excluded_observations": 0,
           "label": "PBU linear PU (polybutylene adipate/MDI/BDO)",
           "observations": 2,
           "series_id": "ning2001::PBU linear PU (polybutylene adipate/MDI/BDO)",
@@ -68,12 +73,51 @@
         }
       ],
       "curve_key": "thermoplastic:polyester",
+      "display_mode": "piecewise_linear",
       "excluded_observations_from_live_interpolation": 4,
+      "excluded_points": [
+        {
+          "diameter_a": 5.748,
+          "diameter_uncertainty_a": 0.04,
+          "extraction_kind": "figure_digitized",
+          "o_ps_lifetime_ns": 2.0205,
+          "record_id": "consolati2016-pba-tpu-lifetime-304k",
+          "reliability": "author_caution_above_limit",
+          "temperature_k": 304.0
+        },
+        {
+          "diameter_a": 5.873,
+          "diameter_uncertainty_a": 0.04,
+          "extraction_kind": "figure_digitized",
+          "o_ps_lifetime_ns": 2.09,
+          "record_id": "consolati2016-pba-tpu-lifetime-312k",
+          "reliability": "author_caution_above_limit",
+          "temperature_k": 312.0
+        },
+        {
+          "diameter_a": 5.98,
+          "diameter_uncertainty_a": 0.04,
+          "extraction_kind": "figure_digitized",
+          "o_ps_lifetime_ns": 2.1511,
+          "record_id": "consolati2016-pba-tpu-lifetime-320k",
+          "reliability": "author_caution_above_limit",
+          "temperature_k": 320.0
+        },
+        {
+          "diameter_a": 6.083,
+          "diameter_uncertainty_a": 0.04,
+          "extraction_kind": "figure_digitized",
+          "o_ps_lifetime_ns": 2.2109,
+          "record_id": "consolati2016-pba-tpu-lifetime-328k",
+          "reliability": "author_caution_above_limit",
+          "temperature_k": 328.0
+        }
+      ],
       "extrapolation": "disabled",
       "family": "polyester",
-      "interpolation": "piecewise linear between literature observations",
+      "interpolation": "piecewise linear between observations",
       "label": "Amorphous PBA/MDI/BDO thermoplastic polyurethane",
-      "label_kind": "PALS spherical-equivalent cavity diameter proxy",
+      "label_kind": "PALS spherical-equivalent local-cavity observation",
       "pals_reliability_limit_k": 300.0,
       "points": [
         {
@@ -215,18 +259,21 @@
     "thermoplastic:polyether": {
       "available_series": [
         {
+          "excluded_observations": 0,
           "label": "PU-MG-EG1: PTMG/PEG/MDI/BDO segmented polyurethane",
           "observations": 5,
           "series_id": "mondal2006::PU-MG-EG1: PTMG/PEG/MDI/BDO segmented polyurethane",
           "source_id": "mondal2006"
         },
         {
+          "excluded_observations": 0,
           "label": "PU-MG-EG2: PTMG/PEG/MDI/BDO segmented polyurethane",
           "observations": 5,
           "series_id": "mondal2006::PU-MG-EG2: PTMG/PEG/MDI/BDO segmented polyurethane",
           "source_id": "mondal2006"
         },
         {
+          "excluded_observations": 0,
           "label": "PU-MG-PG-EG: PTMG/PPG/PEG/MDI/BDO segmented polyurethane",
           "observations": 5,
           "series_id": "mondal2006::PU-MG-PG-EG: PTMG/PPG/PEG/MDI/BDO segmented polyurethane",
@@ -234,12 +281,14 @@
         }
       ],
       "curve_key": "thermoplastic:polyether",
+      "display_mode": "piecewise_linear",
       "excluded_observations_from_live_interpolation": 0,
+      "excluded_points": [],
       "extrapolation": "disabled",
       "family": "polyether",
-      "interpolation": "piecewise linear between literature observations",
+      "interpolation": "piecewise linear between observations",
       "label": "PU-MG-EG1: PTMG/PEG/MDI/BDO segmented polyurethane",
-      "label_kind": "PALS spherical-equivalent cavity diameter proxy",
+      "label_kind": "PALS spherical-equivalent local-cavity observation",
       "pals_reliability_limit_k": null,
       "points": [
         {
@@ -304,6 +353,7 @@
     "thermoset:polyether": {
       "available_series": [
         {
+          "excluded_observations": 0,
           "label": "Crosslinked PPO tri-isocyanate PU extended with 5 wt% PCL diol",
           "observations": 3,
           "series_id": "marques2008::Crosslinked PPO tri-isocyanate PU extended with 5 wt% PCL diol",
@@ -311,12 +361,14 @@
         }
       ],
       "curve_key": "thermoset:polyether",
+      "display_mode": "piecewise_linear",
       "excluded_observations_from_live_interpolation": 0,
+      "excluded_points": [],
       "extrapolation": "disabled",
       "family": "polyether",
-      "interpolation": "piecewise linear between literature observations",
+      "interpolation": "piecewise linear between observations",
       "label": "Crosslinked PPO tri-isocyanate PU extended with 5 wt% PCL diol",
-      "label_kind": "PALS spherical-equivalent cavity diameter proxy",
+      "label_kind": "PALS spherical-equivalent local-cavity observation",
       "pals_reliability_limit_k": null,
       "points": [
         {
@@ -361,22 +413,28 @@
     }
   },
   "data": {
+    "archived_digitization_projects": 0,
     "curated_records_scanned": 63,
     "curves": 4,
+    "displayed_points": 23,
+    "figure_digitized_records": 35,
     "independent_polymer_series": 7,
     "independent_surrogate_sources": 4,
     "numeric_surrogate_points": 39,
-    "proxy_points": 23
+    "points_in_interpolated_series": 21
   },
   "evidence_series": [
     {
       "curve_key": "thermoplastic:polycaprolactone",
+      "display_mode": "observations_only",
+      "excluded_observations_from_live_interpolation": 0,
+      "excluded_points": [],
       "extrapolation": "disabled",
       "family": "polycaprolactone",
-      "interpolation": "piecewise linear between literature observations",
+      "interpolation": "disabled; fewer than three observations",
       "is_live_default": true,
-      "label": "PCU linear PU (polycaprolactone/MDI/BDO)",
-      "label_kind": "PALS spherical-equivalent cavity diameter proxy",
+      "label": "PCL-PU linear PU (polycaprolactone/MDI/BDO)",
+      "label_kind": "PALS spherical-equivalent local-cavity observation",
       "pals_reliability_limit_k": null,
       "points": [
         {
@@ -413,12 +471,52 @@
     },
     {
       "curve_key": "thermoplastic:polyester",
+      "display_mode": "piecewise_linear",
+      "excluded_observations_from_live_interpolation": 4,
+      "excluded_points": [
+        {
+          "diameter_a": 5.748,
+          "diameter_uncertainty_a": 0.04,
+          "extraction_kind": "figure_digitized",
+          "o_ps_lifetime_ns": 2.0205,
+          "record_id": "consolati2016-pba-tpu-lifetime-304k",
+          "reliability": "author_caution_above_limit",
+          "temperature_k": 304.0
+        },
+        {
+          "diameter_a": 5.873,
+          "diameter_uncertainty_a": 0.04,
+          "extraction_kind": "figure_digitized",
+          "o_ps_lifetime_ns": 2.09,
+          "record_id": "consolati2016-pba-tpu-lifetime-312k",
+          "reliability": "author_caution_above_limit",
+          "temperature_k": 312.0
+        },
+        {
+          "diameter_a": 5.98,
+          "diameter_uncertainty_a": 0.04,
+          "extraction_kind": "figure_digitized",
+          "o_ps_lifetime_ns": 2.1511,
+          "record_id": "consolati2016-pba-tpu-lifetime-320k",
+          "reliability": "author_caution_above_limit",
+          "temperature_k": 320.0
+        },
+        {
+          "diameter_a": 6.083,
+          "diameter_uncertainty_a": 0.04,
+          "extraction_kind": "figure_digitized",
+          "o_ps_lifetime_ns": 2.2109,
+          "record_id": "consolati2016-pba-tpu-lifetime-328k",
+          "reliability": "author_caution_above_limit",
+          "temperature_k": 328.0
+        }
+      ],
       "extrapolation": "disabled",
       "family": "polyester",
-      "interpolation": "piecewise linear between literature observations",
+      "interpolation": "piecewise linear between observations",
       "is_live_default": true,
       "label": "Amorphous PBA/MDI/BDO thermoplastic polyurethane",
-      "label_kind": "PALS spherical-equivalent cavity diameter proxy",
+      "label_kind": "PALS spherical-equivalent local-cavity observation",
       "pals_reliability_limit_k": 300.0,
       "points": [
         {
@@ -537,42 +635,6 @@
           "record_id": "consolati2016-pba-tpu-lifetime-296k",
           "reliability": "within_author_recommended_range",
           "temperature_k": 296.0
-        },
-        {
-          "diameter_a": 5.748,
-          "diameter_uncertainty_a": 0.04,
-          "extraction_kind": "figure_digitized",
-          "o_ps_lifetime_ns": 2.0205,
-          "record_id": "consolati2016-pba-tpu-lifetime-304k",
-          "reliability": "author_caution_above_limit",
-          "temperature_k": 304.0
-        },
-        {
-          "diameter_a": 5.873,
-          "diameter_uncertainty_a": 0.04,
-          "extraction_kind": "figure_digitized",
-          "o_ps_lifetime_ns": 2.09,
-          "record_id": "consolati2016-pba-tpu-lifetime-312k",
-          "reliability": "author_caution_above_limit",
-          "temperature_k": 312.0
-        },
-        {
-          "diameter_a": 5.98,
-          "diameter_uncertainty_a": 0.04,
-          "extraction_kind": "figure_digitized",
-          "o_ps_lifetime_ns": 2.1511,
-          "record_id": "consolati2016-pba-tpu-lifetime-320k",
-          "reliability": "author_caution_above_limit",
-          "temperature_k": 320.0
-        },
-        {
-          "diameter_a": 6.083,
-          "diameter_uncertainty_a": 0.04,
-          "extraction_kind": "figure_digitized",
-          "o_ps_lifetime_ns": 2.2109,
-          "record_id": "consolati2016-pba-tpu-lifetime-328k",
-          "reliability": "author_caution_above_limit",
-          "temperature_k": 328.0
         }
       ],
       "selection_priority": 0.0,
@@ -587,19 +649,22 @@
       ],
       "temperature_range_k": [
         200.0,
-        328.0
+        296.0
       ],
       "tg_k": 244.0,
       "topology": "thermoplastic"
     },
     {
       "curve_key": "thermoplastic:polyester",
+      "display_mode": "observations_only",
+      "excluded_observations_from_live_interpolation": 0,
+      "excluded_points": [],
       "extrapolation": "disabled",
       "family": "polyester",
-      "interpolation": "piecewise linear between literature observations",
+      "interpolation": "disabled; fewer than three observations",
       "is_live_default": false,
       "label": "PBU linear PU (polybutylene adipate/MDI/BDO)",
-      "label_kind": "PALS spherical-equivalent cavity diameter proxy",
+      "label_kind": "PALS spherical-equivalent local-cavity observation",
       "pals_reliability_limit_k": null,
       "points": [
         {
@@ -636,12 +701,15 @@
     },
     {
       "curve_key": "thermoplastic:polyether",
+      "display_mode": "piecewise_linear",
+      "excluded_observations_from_live_interpolation": 0,
+      "excluded_points": [],
       "extrapolation": "disabled",
       "family": "polyether",
-      "interpolation": "piecewise linear between literature observations",
+      "interpolation": "piecewise linear between observations",
       "is_live_default": true,
       "label": "PU-MG-EG1: PTMG/PEG/MDI/BDO segmented polyurethane",
-      "label_kind": "PALS spherical-equivalent cavity diameter proxy",
+      "label_kind": "PALS spherical-equivalent local-cavity observation",
       "pals_reliability_limit_k": null,
       "points": [
         {
@@ -704,12 +772,15 @@
     },
     {
       "curve_key": "thermoplastic:polyether",
+      "display_mode": "piecewise_linear",
+      "excluded_observations_from_live_interpolation": 0,
+      "excluded_points": [],
       "extrapolation": "disabled",
       "family": "polyether",
-      "interpolation": "piecewise linear between literature observations",
+      "interpolation": "piecewise linear between observations",
       "is_live_default": false,
       "label": "PU-MG-EG2: PTMG/PEG/MDI/BDO segmented polyurethane",
-      "label_kind": "PALS spherical-equivalent cavity diameter proxy",
+      "label_kind": "PALS spherical-equivalent local-cavity observation",
       "pals_reliability_limit_k": null,
       "points": [
         {
@@ -772,12 +843,15 @@
     },
     {
       "curve_key": "thermoplastic:polyether",
+      "display_mode": "piecewise_linear",
+      "excluded_observations_from_live_interpolation": 0,
+      "excluded_points": [],
       "extrapolation": "disabled",
       "family": "polyether",
-      "interpolation": "piecewise linear between literature observations",
+      "interpolation": "piecewise linear between observations",
       "is_live_default": false,
       "label": "PU-MG-PG-EG: PTMG/PPG/PEG/MDI/BDO segmented polyurethane",
-      "label_kind": "PALS spherical-equivalent cavity diameter proxy",
+      "label_kind": "PALS spherical-equivalent local-cavity observation",
       "pals_reliability_limit_k": null,
       "points": [
         {
@@ -840,12 +914,15 @@
     },
     {
       "curve_key": "thermoset:polyether",
+      "display_mode": "piecewise_linear",
+      "excluded_observations_from_live_interpolation": 0,
+      "excluded_points": [],
       "extrapolation": "disabled",
       "family": "polyether",
-      "interpolation": "piecewise linear between literature observations",
+      "interpolation": "piecewise linear between observations",
       "is_live_default": true,
       "label": "Crosslinked PPO tri-isocyanate PU extended with 5 wt% PCL diol",
-      "label_kind": "PALS spherical-equivalent cavity diameter proxy",
+      "label_kind": "PALS spherical-equivalent local-cavity observation",
       "pals_reliability_limit_k": null,
       "points": [
         {
@@ -889,7 +966,7 @@
     }
   ],
   "method": {
-    "curve": "piecewise linear interpolation within one matched polymer series; chemistries and papers are not pooled",
+    "curve": "piecewise-linear display only for matched series with at least three accepted observations; sparser series show observations only; chemistries and papers are not pooled",
     "extrapolation": "disabled",
     "series_selection": "the most temperature-resolved series is shown for each topology/family key; an auditable curation priority breaks ties; every eligible series remains auditable",
     "uncertainty": "reported uncertainty when available; figure-digitization tolerance otherwise; absent values remain null"
@@ -897,9 +974,14 @@
   "missing_curves": [
     "thermoplastic:polycarbonate"
   ],
-  "name": "POLLY-MAP literature PALS proxy",
-  "schema_version": 2,
-  "status": "literature proxy; not calibrated for connected openings, diffusion, leaching or safety decisions",
+  "name": "Polly literature PALS evidence",
+  "reproducibility": {
+    "exact_independent_redigitization_ready": false,
+    "gap": "Existing figure locators and tolerances are recorded, but original pixel calibration projects are not archived.",
+    "numeric_table_versioned": true
+  },
+  "schema_version": 3,
+  "status": "local-cavity evidence display; not a connected-opening, migration, leaching or safety model",
   "target": "PALS spherical-equivalent local cavity diameter",
   "unit": "angstrom"
 }

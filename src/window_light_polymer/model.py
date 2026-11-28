@@ -20,6 +20,8 @@ PU_CLASS = "Polyurethanes"
 GENERAL_DEGRADATION_CEILING = 0.05
 BASE_ALPHA_GRID = (0.1, 1.0, 10.0, 100.0, 1000.0)
 PU_WEIGHT_GRID = (0.0, 1.0, 3.0, 10.0, 30.0, 100.0)
+BOOTSTRAP_SEED = 20261127
+BOOTSTRAP_DRAWS = 5000
 
 
 @dataclass(frozen=True)
@@ -42,6 +44,31 @@ def regression_metrics(truth: np.ndarray, prediction: np.ndarray) -> Metrics:
     denominator = float(np.sum(np.square(truth - np.mean(truth))))
     r2 = float(1.0 - np.sum(np.square(residual)) / denominator) if denominator > 0 else float("nan")
     return Metrics(records=int(truth.shape[0]), mae_k=mae, rmse_k=rmse, r2=r2)
+
+
+def paired_mae_change_interval(
+    truth: np.ndarray,
+    base_prediction: np.ndarray,
+    weighted_prediction: np.ndarray,
+    draws: int = BOOTSTRAP_DRAWS,
+    seed: int = BOOTSTRAP_SEED,
+) -> tuple[float, float]:
+    """Return a deterministic paired record-bootstrap interval for MAE change.
+
+    This describes uncertainty within the sealed records. It does not repair the
+    upstream single-source limitation or establish chemistry-family transfer.
+    """
+
+    if truth.size == 0 or truth.shape != base_prediction.shape or truth.shape != weighted_prediction.shape:
+        raise ValueError("Paired MAE bootstrap arrays must be non-empty and have matching shapes")
+    if draws < 100:
+        raise ValueError("At least 100 bootstrap draws are required")
+    per_record_change = np.abs(weighted_prediction - truth) - np.abs(base_prediction - truth)
+    generator = np.random.default_rng(seed)
+    indices = generator.integers(0, truth.size, size=(draws, truth.size))
+    changes = np.mean(per_record_change[indices], axis=1)
+    lower, upper = np.quantile(changes, [0.025, 0.975])
+    return float(lower), float(upper)
 
 
 def _arrays(records: Sequence[PolymerRecord]) -> tuple[np.ndarray, np.ndarray]:
@@ -132,7 +159,7 @@ def train_transfer_baseline(records: Sequence[PolymerRecord], feature_names: Seq
     polyurethane_tg = np.asarray([record.tg_k for record in polyurethane], dtype=np.float64)
 
     general_train, general_guard, general_audit = _split_general(general)
-    pu_train, pu_validation, pu_ood_test = _split_polyurethane(polyurethane)
+    pu_train, pu_validation, pu_descriptor_tail_test = _split_polyurethane(polyurethane)
 
     x_general_train, _ = _arrays(general_train)
     scaler = StandardScaler().fit(x_general_train)
@@ -147,7 +174,7 @@ def train_transfer_baseline(records: Sequence[PolymerRecord], feature_names: Seq
     base_model: Ridge = selected_alpha_entry["model"]
     base_guard = _evaluate(base_model, scaler, general_guard)
 
-    fine_candidates: list[dict[str, Any]] = []
+    weighted_candidates: list[dict[str, Any]] = []
     for weight in PU_WEIGHT_GRID:
         candidate = base_model if weight == 0 else _fit_ridge(
             scaler, general_train, pu_train, selected_alpha, weight
@@ -155,7 +182,7 @@ def train_transfer_baseline(records: Sequence[PolymerRecord], feature_names: Seq
         pu_metrics = _evaluate(candidate, scaler, pu_validation)
         guard_metrics = _evaluate(candidate, scaler, general_guard)
         allowed = guard_metrics.mae_k <= base_guard.mae_k * (1.0 + GENERAL_DEGRADATION_CEILING)
-        fine_candidates.append(
+        weighted_candidates.append(
             {
                 "polyurethane_weight": weight,
                 "allowed": allowed,
@@ -164,36 +191,45 @@ def train_transfer_baseline(records: Sequence[PolymerRecord], feature_names: Seq
                 "model": candidate,
             }
         )
-    allowed_candidates = [candidate for candidate in fine_candidates if candidate["allowed"]]
-    selected_fine_entry = min(allowed_candidates, key=lambda entry: entry["pu_validation"]["mae_k"])
-    fine_model: Ridge = selected_fine_entry["model"]
-    selected_weight = float(selected_fine_entry["polyurethane_weight"])
+    allowed_candidates = [candidate for candidate in weighted_candidates if candidate["allowed"]]
+    selected_weighted_entry = min(allowed_candidates, key=lambda entry: entry["pu_validation"]["mae_k"])
+    weighted_model: Ridge = selected_weighted_entry["model"]
+    selected_weight = float(selected_weighted_entry["polyurethane_weight"])
 
-    base_pu_test = _evaluate(base_model, scaler, pu_ood_test)
-    fine_pu_test = _evaluate(fine_model, scaler, pu_ood_test)
+    base_pu_test = _evaluate(base_model, scaler, pu_descriptor_tail_test)
+    weighted_pu_test = _evaluate(weighted_model, scaler, pu_descriptor_tail_test)
     base_general_audit = _evaluate(base_model, scaler, general_audit)
-    fine_general_audit = _evaluate(fine_model, scaler, general_audit)
-    pu_truth, base_prediction = _predict(base_model, scaler, pu_ood_test)
-    _, fine_prediction = _predict(fine_model, scaler, pu_ood_test)
+    weighted_general_audit = _evaluate(weighted_model, scaler, general_audit)
+    pu_truth, base_prediction = _predict(base_model, scaler, pu_descriptor_tail_test)
+    _, weighted_prediction = _predict(weighted_model, scaler, pu_descriptor_tail_test)
+    general_truth, base_general_prediction = _predict(base_model, scaler, general_audit)
+    _, weighted_general_prediction = _predict(weighted_model, scaler, general_audit)
+    pu_change_interval = paired_mae_change_interval(pu_truth, base_prediction, weighted_prediction)
+    general_change_interval = paired_mae_change_interval(
+        general_truth,
+        base_general_prediction,
+        weighted_general_prediction,
+        seed=BOOTSTRAP_SEED + 1,
+    )
 
     examples = []
-    for record, truth, base_value, fine_value in list(
-        zip(pu_ood_test, pu_truth, base_prediction, fine_prediction)
+    for record, truth, base_value, weighted_value in list(
+        zip(pu_descriptor_tail_test, pu_truth, base_prediction, weighted_prediction)
     )[:8]:
         examples.append(
             {
                 "psmiles": record.psmiles,
                 "truth_k": round(float(truth), 4),
                 "base_prediction_k": round(float(base_value), 4),
-                "fine_tuned_prediction_k": round(float(fine_value), 4),
+                "pu_weighted_prediction_k": round(float(weighted_value), 4),
             }
         )
 
     serialized_candidates = [
-        {key: value for key, value in candidate.items() if key != "model"} for candidate in fine_candidates
+        {key: value for key, value in candidate.items() if key != "model"} for candidate in weighted_candidates
     ]
     model_artifact = {
-        "schema_version": 1,
+        "schema_version": 2,
         "target": {"name": "experimental glass-transition temperature", "unit": "K"},
         "input": {"type": "PolyMetriX full-polymer descriptors", "features": list(feature_names)},
         "scaler": {"mean": scaler.mean_.tolist(), "scale": scaler.scale_.tolist()},
@@ -203,20 +239,20 @@ def train_transfer_baseline(records: Sequence[PolymerRecord], feature_names: Seq
             "intercept": float(base_model.intercept_),
             "coefficients": base_model.coef_.tolist(),
         },
-        "fine_tuned_model": {
+        "pu_weighted_model": {
             "family": "polyurethane-weighted ridge regression",
             "alpha": selected_alpha,
             "polyurethane_weight": selected_weight,
-            "intercept": float(fine_model.intercept_),
-            "coefficients": fine_model.coef_.tolist(),
+            "intercept": float(weighted_model.intercept_),
+            "coefficients": weighted_model.coef_.tolist(),
         },
     }
 
     card = {
-        "schema_version": 1,
+        "schema_version": 2,
         "model": {
             "name": "Polly Tg transfer baseline",
-            "family": "standardized ridge regression with polyurethane-weighted fine-tuning",
+            "family": "standardized ridge regression with polyurethane sample reweighting",
             "target": "experimental glass-transition temperature",
             "unit": "K",
             "features": len(feature_names),
@@ -253,8 +289,8 @@ def train_transfer_baseline(records: Sequence[PolymerRecord], feature_names: Seq
             "general_audit": len(general_audit),
             "polyurethane_train": len(pu_train),
             "polyurethane_validation": len(pu_validation),
-            "polyurethane_ood_test": len(pu_ood_test),
-            "polyurethane_ood_rule": "20% farthest from the polyurethane descriptor centroid; labels unused",
+            "polyurethane_descriptor_tail_holdout": len(pu_descriptor_tail_test),
+            "polyurethane_descriptor_tail_rule": "20% farthest from the polyurethane descriptor centroid; labels unused",
         },
         "selection": {
             "base_alpha": selected_alpha,
@@ -263,32 +299,40 @@ def train_transfer_baseline(records: Sequence[PolymerRecord], feature_names: Seq
             "candidates": serialized_candidates,
         },
         "evaluation": {
-            "polyurethane_ood_test": {
+            "polyurethane_descriptor_tail_holdout": {
                 "base": _metric_dict(base_pu_test),
-                "fine_tuned": _metric_dict(fine_pu_test),
-                "mae_change_k": round(fine_pu_test.mae_k - base_pu_test.mae_k, 6),
+                "pu_weighted_refit": _metric_dict(weighted_pu_test),
+                "mae_change_k": round(weighted_pu_test.mae_k - base_pu_test.mae_k, 6),
+                "mae_change_95_ci_k": [round(value, 6) for value in pu_change_interval],
             },
             "general_polymer_audit": {
                 "base": _metric_dict(base_general_audit),
-                "fine_tuned": _metric_dict(fine_general_audit),
-                "mae_change_k": round(fine_general_audit.mae_k - base_general_audit.mae_k, 6),
+                "pu_weighted_refit": _metric_dict(weighted_general_audit),
+                "mae_change_k": round(weighted_general_audit.mae_k - base_general_audit.mae_k, 6),
+                "mae_change_95_ci_k": [round(value, 6) for value in general_change_interval],
             },
         },
         "scientific_questions": {
             "meaningful_downstream_task": "partial: held-out polyurethane Tg prediction",
-            "disorder_and_unusual_conditions": "not answered: descriptor-space OOD is not physical disorder",
+            "disorder_and_unusual_conditions": "not answered: a descriptor-tail holdout is not physical disorder",
             "physical_stability": "not answered: no energy, force or dynamics model",
-            "fine_tuning_tradeoff": "measured on a sealed general-polymer audit split",
+            "sample_reweighting_tradeoff": (
+                "measured on sealed PU and general-polymer splits with paired record-bootstrap intervals"
+            ),
             "reproducibility": "data DOI, checksum, deterministic splits, command and model coefficients recorded",
         },
         "limitations": [
             "All 123 polyurethane records come from the GREA source and carry the black reliability label.",
+            "The black label denotes uncertain or single-source provenance in PolyMetriX; it is not the red unreliable class.",
             "The target is Tg only; no formulation, cure, morphology or measurement-condition fields are modeled.",
             "The model uses precomputed descriptors and cannot predict directly from a new formulation.",
-            "The OOD split measures descriptor distance, not disorder, temperature extremes or thermoset stability.",
+            "The descriptor-tail holdout measures distance from one descriptor centroid, not disorder, temperature extremes or thermoset stability.",
+            "The sealed PU examples include specialized azo/chromophore repeat units and are not representative commodity TPU formulations.",
+            "Only one deterministic descriptor-distance split is reported; laboratory- and chemistry-family-held-out benchmarks are still required.",
             "Columns containing the word distance are graph descriptors, not 3D interatomic distances.",
             "Tg can anchor a qualitative softening regime, but this dataset cannot train an angstrom-distance predictor.",
             "This benchmark is not suitable for formulation, processing, safety or experimental decisions.",
+            "Paired bootstrap intervals describe only these sealed records and do not overcome single-source dependence.",
         ],
         "reproducibility": {
             "command": "window-light-polymer-train",
@@ -296,6 +340,8 @@ def train_transfer_baseline(records: Sequence[PolymerRecord], feature_names: Seq
             "numpy": np.__version__,
             "scikit_learn": sklearn.__version__,
             "split_seed": "SHA-256 salts polly-general-v1 and polly-pu-v1",
+            "bootstrap_seed": BOOTSTRAP_SEED,
+            "bootstrap_draws": BOOTSTRAP_DRAWS,
         },
         "examples": examples,
     }

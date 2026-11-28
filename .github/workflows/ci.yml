@@ -12,13 +12,25 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: "3.11"
           cache: pip
-      - name: Install project
-        run: python -m pip install -e .
-      - name: Run regression checks
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: "24"
+      - name: Install locked environment
+        run: |
+          python -m pip install --require-hashes -r requirements.lock
+          python -m pip install --no-deps --no-build-isolation -e .
+      - name: Run Python regression checks
         run: python -m unittest discover -s tests -v
-
+      - name: Run browser-logic regression checks
+        run: node --test tests/web_logic.test.mjs
+      - name: Reproduce committed Tg artifacts
+        run: |
+          window-light-polymer-fetch
+          window-light-polymer-artifact-audit
+      - name: Build schema-validated static site
+        run: window-light-polymer-static-build --output _site

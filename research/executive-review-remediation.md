@@ -1,0 +1,49 @@
+# Executive-review remediation record
+
+Updated: 2026-11-28
+
+## Root cause
+
+The main failure was not a difficult numerical bug. The interface had an implicit product requirement that every selector state should return a polished quantitative chart. Missing chemistry evidence therefore fell through to hand-authored slopes, a fixed cavity value at Tg, and a fixed uncertainty band. Once those values existed, surrounding language (“screen,” “crossing,” “POLLY-MAP alpha”) made a teaching illustration look like a scientific result.
+
+Three process gaps allowed that behavior to survive:
+
+1. Scientific boundaries existed mainly as prose, not executable invariants.
+2. Browser behavior had no functional tests, so left-censoring and missing-data semantics were not reviewed as data states.
+3. Handover and glossary files were snapshots with no reconciliation step against current artifacts, tests, and deployment behavior.
+
+## Permanent controls added
+
+| Failure mode | Correction | Regression control |
+| --- | --- | --- |
+| Invented curve for missing evidence | Deleted the generic Tg-anchored Å curve; no evidence returns no estimate | Node test asserts missing evidence returns no value or crossing |
+| First point mislabeled as crossing | Added explicit left-censored result | Python and Node boundary tests |
+| Two endpoints treated as a curve | Series with fewer than three accepted observations are `observations_only` | Artifact and Node tests reject interpolation |
+| PALS cavity presented as transport opening | Renamed UI to PALS local-cavity visual comparison and separated POLLY-MAP branding | Artifact target and web-copy assertions |
+| Correlated residuals treated as conformal cases | One maximum residual per held-out group; descriptive empirical band only | Artifact text and group-score-count tests |
+| Invalid holdout topology/rank | Require ten groups, at least three per topology, full-rank scaled design, and finite condition number | Synthetic fit and rejection tests |
+| Tiny metric changes implied to be real | Added paired 95% record-bootstrap intervals | Model-card schema and model tests |
+| “Fine-tuning” overstates ridge reweighting | Renamed to PU sample reweighting / weighted refit | Generated artifact schema and UI fields |
+| Artifact “validation” was a field check | Execute packaged Draft 2020-12 JSON Schemas | Negative schema test and static build |
+| Python-only CI missed browser bug | Added dependency lock and Node built-in tests | Quality and Pages workflows |
+| Deployment could bypass tests | Pages build runs Python and Node tests before upload | Single gated Pages build job |
+| Tg artifacts could drift from training data | CI downloads the checksummed source and retrains for comparison | `window-light-polymer-artifact-audit` |
+| Documentation drift | Handover, glossary, README, roadmap, curation report, and private disclosure reconciled together | Release checklist in handover |
+| Significance copy derived from a point threshold | UI classifies gain/loss only when the paired 95% interval excludes zero | Pure browser-logic tests cover improved, worsened, uncertain and unavailable states |
+| Author-cautioned PALS points remained interpolatable in an audit collection | Accepted `points` and non-interpolatable `excluded_points` are structurally separated in every series | Artifact invariant and schema tests |
+| Reused static output retained obsolete files; an initial staged-replacement fix could target an unsafe directory | Build into a fresh sibling directory, cleanly replace only sentinel-marked generated output, and reject project/source/input ancestors and unmarked nonempty directories | Pre-populated-output, protected-target, and unmarked-directory regression tests |
+| A group label could inflate nominal independence | Enforce one polymer and topology per group and one group per polymer identifier | Synthetic rejection tests |
+| Descriptor inference silently selected the weighted model on typos | Reject every model kind except `base` and `pu-weighted` | Negative inference test |
+| Shallow schemas accepted semantically incomplete nested artifacts | Type closed nested structures, source links, series metadata, evaluations and reproducibility fields | Executed Draft 2020-12 validation |
+| Version pins and movable Action tags left supply-chain drift | Hash-lock Python distributions and pin Actions to release commit SHAs | CI installs with `--require-hashes` |
+
+## Remaining evidence gaps—not software bugs
+
+- The 123 PU Tg rows are all from one source and are not formulation records.
+- The descriptor-tail holdout is one deterministic descriptor-distance split, not a laboratory- or chemistry-family-held-out benchmark.
+- The PALS set contains four papers and seven correlated temperature series; it is not connected-opening training data.
+- Existing digitized observations retain figure locators and tolerances but not the original pixel calibration projects. Exact independent redigitization still requires those projects or renewed access to the source figures.
+- No validated MD connected-pore, additive diffusion, partition, or migrated-mass dataset exists in this repository.
+- The public repository’s source-available license remains a product-owner decision; changing legal reuse rights requires an explicit license choice.
+
+These gaps must remain visible. They should be closed with new evidence, not with synthetic precision or stronger wording.
