@@ -103,7 +103,21 @@
         "kind": {"enum": ["reported_text", "reported_table", "figure_digitized", "abstract_only"]},
         "locator": {"type": "string", "minLength": 1},
         "digitization_tolerance": {"type": ["number", "null"], "minimum": 0},
-        "digitization_tolerance_unit": {"type": ["string", "null"]}
+        "digitization_tolerance_unit": {"type": ["string", "null"]},
+        "digitization_project": {
+          "type": ["object", "null"],
+          "description": "Required for future exact redigitization claims; current legacy records may be null.",
+          "required": ["source_image_sha256", "image_dimensions_px", "axis_calibration", "points_file", "software", "operator_date"],
+          "properties": {
+            "source_image_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+            "image_dimensions_px": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}], "minItems": 2, "maxItems": 2},
+            "axis_calibration": {"type": "object"},
+            "points_file": {"type": "string", "minLength": 1},
+            "software": {"type": "string", "minLength": 1},
+            "operator_date": {"type": "string", "format": "date"}
+          },
+          "additionalProperties": false
+        }
       }
     },
     "eligibility": {

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://window-light.local/schemas/polly-pals-evidence-v3.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "name", "status", "target", "unit", "method", "data", "reproducibility", "curves", "evidence_series", "missing_curves", "claim_boundary"],
+  "properties": {
+    "schema_version": {"const": 3},
+    "name": {"const": "Polly literature PALS evidence"},
+    "status": {"type": "string", "minLength": 1},
+    "target": {"const": "PALS spherical-equivalent local cavity diameter"},
+    "unit": {"const": "angstrom"},
+    "method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["curve", "extrapolation", "uncertainty", "series_selection"],
+      "properties": {
+        "curve": {"type": "string", "minLength": 1},
+        "extrapolation": {"const": "disabled"},
+        "uncertainty": {"type": "string", "minLength": 1},
+        "series_selection": {"type": "string", "minLength": 1}
+      }
+    },
+    "data": {
+      "type": "object",
+      "required": ["curated_records_scanned", "displayed_points", "points_in_interpolated_series", "numeric_surrogate_points", "independent_surrogate_sources", "independent_polymer_series", "curves", "figure_digitized_records", "archived_digitization_projects"],
+      "additionalProperties": false,
+      "properties": {
+        "curated_records_scanned": {"type": "integer", "minimum": 1},
+        "displayed_points": {"type": "integer", "minimum": 0},
+        "points_in_interpolated_series": {"type": "integer", "minimum": 0},
+        "numeric_surrogate_points": {"type": "integer", "minimum": 0},
+        "independent_surrogate_sources": {"type": "integer", "minimum": 0},
+        "independent_polymer_series": {"type": "integer", "minimum": 0},
+        "curves": {"type": "integer", "minimum": 0},
+        "figure_digitized_records": {"type": "integer", "minimum": 0},
+        "archived_digitization_projects": {"type": "integer", "minimum": 0}
+      }
+    },
+    "reproducibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["numeric_table_versioned", "exact_independent_redigitization_ready", "gap"],
+      "properties": {
+        "numeric_table_versioned": {"type": "boolean"},
+        "exact_independent_redigitization_ready": {"type": "boolean"},
+        "gap": {"type": ["string", "null"]}
+      }
+    },
+    "curves": {"type": "object", "additionalProperties": {"$ref": "#/$defs/curve"}},
+    "evidence_series": {"type": "array", "items": {"$ref": "#/$defs/curve"}},
+    "missing_curves": {"type": "array", "items": {"type": "string"}},
+    "claim_boundary": {"type": "string", "minLength": 1}
+  },
+  "$defs": {
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["temperature_k", "diameter_a", "diameter_uncertainty_a", "record_id", "extraction_kind"],
+      "properties": {
+        "temperature_k": {"type": "number", "exclusiveMinimum": 0},
+        "diameter_a": {"type": "number", "exclusiveMinimum": 0},
+        "diameter_uncertainty_a": {"type": ["number", "null"], "minimum": 0},
+        "record_id": {"type": "string", "minLength": 1},
+        "extraction_kind": {"enum": ["reported_text", "reported_table", "figure_digitized", "abstract_only"]},
+        "o_ps_lifetime_ns": {"type": "number", "exclusiveMinimum": 0},
+        "reliability": {"enum": ["within_author_recommended_range", "author_caution_above_limit"]}
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "citation", "doi", "url"],
+      "properties": {
+        "source_id": {"type": "string", "minLength": 1},
+        "citation": {"type": "string", "minLength": 1},
+        "doi": {"type": ["string", "null"]},
+        "url": {"type": "string", "format": "uri"}
+      }
+    },
+    "availableSeries": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["series_id", "label", "observations", "excluded_observations", "source_id"],
+      "properties": {
+        "series_id": {"type": "string", "minLength": 1},
+        "label": {"type": "string", "minLength": 1},
+        "observations": {"type": "integer", "minimum": 2},
+        "excluded_observations": {"type": "integer", "minimum": 0},
+        "source_id": {"type": "string", "minLength": 1}
+      }
+    },
+    "curve": {
+      "type": "object",
+      "required": ["series_id", "curve_key", "topology", "family", "label", "label_kind", "temperature_range_k", "tg_k", "points", "excluded_points", "excluded_observations_from_live_interpolation", "display_mode", "interpolation", "extrapolation", "sources"],
+      "properties": {
+        "series_id": {"type": "string", "minLength": 1},
+        "curve_key": {"type": "string", "pattern": "^(thermoplastic|thermoset):(polyether|polyester|polycaprolactone|polycarbonate)$"},
+        "topology": {"enum": ["thermoplastic", "thermoset"]},
+        "family": {"enum": ["polyether", "polyester", "polycaprolactone", "polycarbonate"]},
+        "label": {"type": "string", "minLength": 1},
+        "label_kind": {"const": "PALS spherical-equivalent local-cavity observation"},
+        "temperature_range_k": {
+          "type": "array",
+          "prefixItems": [{"type": "number", "exclusiveMinimum": 0}, {"type": "number", "exclusiveMinimum": 0}],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "tg_k": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "selection_priority": {"type": "number"},
+        "pals_reliability_limit_k": {"type": ["number", "null"], "exclusiveMinimum": 0},
+        "display_mode": {"enum": ["piecewise_linear", "observations_only"]},
+        "points": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/point"}},
+        "excluded_points": {"type": "array", "items": {"$ref": "#/$defs/point"}},
+        "excluded_observations_from_live_interpolation": {"type": "integer", "minimum": 0},
+        "interpolation": {"type": "string", "minLength": 1},
+        "extrapolation": {"const": "disabled"},
+        "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/source"}},
+        "selection_reason": {"type": "string", "minLength": 1},
+        "available_series": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/availableSeries"}},
+        "is_live_default": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    }
+  }
+}

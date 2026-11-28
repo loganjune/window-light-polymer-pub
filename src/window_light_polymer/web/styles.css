@@ -231,6 +231,7 @@ dd { margin: 0; max-width: 55%; font-size: 0.875rem; font-weight: 800; text-alig
 #thermal-canvas .chart-axis-labels text { fill: #9fb0a7; font-size: 12px; }
 #thermal-canvas .opening-band { fill: rgba(158, 232, 193, 0.16); stroke: none; }
 #thermal-canvas .opening-curve { fill: none; stroke: var(--mint); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+#thermal-canvas .evidence-point { fill: var(--mint); stroke: var(--white); stroke-width: 2; }
 #thermal-canvas .tg-line { stroke: rgba(255, 255, 255, 0.38); stroke-width: 2; stroke-dasharray: 5 7; }
 #thermal-canvas .additive-line { stroke: var(--acid); stroke-width: 3; stroke-dasharray: 10 6; }
 #thermal-canvas .additive-line-label { fill: var(--acid); font-weight: 800; }
@@ -247,6 +248,8 @@ dd { margin: 0; max-width: 55%; font-size: 0.875rem; font-weight: 800; text-alig
 .method-alpha span { display: block; color: var(--acid); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; }
 .method-alpha strong { display: block; margin-top: 10px; line-height: 1.45; }
 .method-alpha p { margin: 8px 0 0; color: #b8c8bf; font-size: 0.8125rem; line-height: 1.55; }
+.method-alpha .source-links { padding-top: 10px; border-top: 1px solid rgba(216, 255, 82, 0.22); }
+.source-links a { color: var(--acid); text-underline-offset: 3px; }
 .thermal-boundary { margin: 18px 0 0; color: #b8c8bf; font-size: 0.8125rem; line-height: 1.55; }
 .thermal-boundary strong { color: var(--white); }
 .evidence-grid { margin-top: 18px; display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.65fr); gap: 18px; }

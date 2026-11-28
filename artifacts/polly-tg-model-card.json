@@ -37,110 +37,124 @@
         "records": 663,
         "rmse_k": 59.194533
       },
-      "fine_tuned": {
+      "mae_change_95_ci_k": [
+        -0.486685,
+        1.405366
+      ],
+      "mae_change_k": 0.464188,
+      "pu_weighted_refit": {
         "mae_k": 44.878905,
         "r2": 0.700873,
         "records": 663,
         "rmse_k": 60.247016
-      },
-      "mae_change_k": 0.464188
+      }
     },
-    "polyurethane_ood_test": {
+    "polyurethane_descriptor_tail_holdout": {
       "base": {
         "mae_k": 26.753196,
         "r2": 0.785532,
         "records": 25,
         "rmse_k": 32.870507
       },
-      "fine_tuned": {
+      "mae_change_95_ci_k": [
+        -5.979206,
+        6.642638
+      ],
+      "mae_change_k": 0.055532,
+      "pu_weighted_refit": {
         "mae_k": 26.808729,
         "r2": 0.782989,
         "records": 25,
         "rmse_k": 33.064817
-      },
-      "mae_change_k": 0.055532
+      }
     }
   },
   "examples": [
     {
       "base_prediction_k": 407.1898,
-      "fine_tuned_prediction_k": 377.3613,
       "psmiles": "[*]CCOC(=O)NCC1(C)CC(NC(=O)OCCN([*])c2ccc(/N=N/c3ccc(B(c4c(C)cc(C)cc4C)c4c(C)cc(C)cc4C)cc3)cc2)CC(C)(C)C1",
+      "pu_weighted_prediction_k": 377.3613,
       "truth_k": 419.15
     },
     {
       "base_prediction_k": 403.0105,
-      "fine_tuned_prediction_k": 400.2463,
       "psmiles": "[*]CCOC(=O)Nc1ccc(C)c(NC(=O)OCCN([*])c2ccc(/N=N/c3ccc(-c4nc5ccc([N+](=O)[O-])cc5n4CC)cc3)cc2)c1",
+      "pu_weighted_prediction_k": 400.2463,
       "truth_k": 431.15
     },
     {
       "base_prediction_k": 398.0363,
-      "fine_tuned_prediction_k": 393.3029,
       "psmiles": "[*]CCOC(=O)Nc1ccc(C)c(NC(=O)OCCN([*])c2ccc(/N=N/c3ccc(/C=C/c4nc5ccc([N+](=O)[O-])cc5n4CC)cc3)cc2)c1",
+      "pu_weighted_prediction_k": 393.3029,
       "truth_k": 444.15
     },
     {
       "base_prediction_k": 361.7148,
-      "fine_tuned_prediction_k": 362.0409,
       "psmiles": "[*]CCOC(=O)Nc1ccc(C)c(NC(=O)OCCN([*])c2ccc(/N=N/c3ccc(/N=N/c4cc(OC)c(/N=N/c5ccc([N+](=O)[O-])cc5)cc4OC)c(C)c3)cc2)c1",
+      "pu_weighted_prediction_k": 362.0409,
       "truth_k": 421.15
     },
     {
       "base_prediction_k": 296.2027,
-      "fine_tuned_prediction_k": 280.7558,
       "psmiles": "[*]CNC(=O)OCC([*])C",
+      "pu_weighted_prediction_k": 280.7558,
       "truth_k": 313.15
     },
     {
       "base_prediction_k": 358.8801,
-      "fine_tuned_prediction_k": 343.1778,
       "psmiles": "[*]COC(=O)N1CCN(C(=O)OCC([*])(C)C)CC1",
+      "pu_weighted_prediction_k": 343.1778,
       "truth_k": 343.15
     },
     {
       "base_prediction_k": 393.9027,
-      "fine_tuned_prediction_k": 370.9767,
       "psmiles": "[*]NC(=O)OCCN(CCOC(=O)NCC1(C)CC([*])CC(C)(C)C1)c1ccc(C=C(C#N)C#N)cc1",
+      "pu_weighted_prediction_k": 370.9767,
       "truth_k": 418.15
     },
     {
       "base_prediction_k": 428.8022,
-      "fine_tuned_prediction_k": 414.7633,
       "psmiles": "[*]NC(=O)OCCN(CCOC(=O)Nc1ccc(C)c([*])c1)c1ccc(-c2nc3ccc([N+](=O)[O-])cc3o2)cc1",
+      "pu_weighted_prediction_k": 414.7633,
       "truth_k": 429.15
     }
   ],
   "limitations": [
     "All 123 polyurethane records come from the GREA source and carry the black reliability label.",
+    "The black label denotes uncertain or single-source provenance in PolyMetriX; it is not the red unreliable class.",
     "The target is Tg only; no formulation, cure, morphology or measurement-condition fields are modeled.",
     "The model uses precomputed descriptors and cannot predict directly from a new formulation.",
-    "The OOD split measures descriptor distance, not disorder, temperature extremes or thermoset stability.",
+    "The descriptor-tail holdout measures distance from one descriptor centroid, not disorder, temperature extremes or thermoset stability.",
+    "The sealed PU examples include specialized azo/chromophore repeat units and are not representative commodity TPU formulations.",
+    "Only one deterministic descriptor-distance split is reported; laboratory- and chemistry-family-held-out benchmarks are still required.",
     "Columns containing the word distance are graph descriptors, not 3D interatomic distances.",
     "Tg can anchor a qualitative softening regime, but this dataset cannot train an angstrom-distance predictor.",
-    "This benchmark is not suitable for formulation, processing, safety or experimental decisions."
+    "This benchmark is not suitable for formulation, processing, safety or experimental decisions.",
+    "Paired bootstrap intervals describe only these sealed records and do not overcome single-source dependence."
   ],
   "model": {
-    "family": "standardized ridge regression with polyurethane-weighted fine-tuning",
+    "family": "standardized ridge regression with polyurethane sample reweighting",
     "features": 28,
     "name": "Polly Tg transfer baseline",
     "target": "experimental glass-transition temperature",
     "unit": "K"
   },
   "reproducibility": {
+    "bootstrap_draws": 5000,
+    "bootstrap_seed": 20261127,
     "command": "window-light-polymer-train",
     "numpy": "2.0.2",
     "python": "3.9.6",
     "scikit_learn": "1.6.1",
     "split_seed": "SHA-256 salts polly-general-v1 and polly-pu-v1"
   },
-  "schema_version": 1,
+  "schema_version": 2,
   "scientific_questions": {
-    "disorder_and_unusual_conditions": "not answered: descriptor-space OOD is not physical disorder",
-    "fine_tuning_tradeoff": "measured on a sealed general-polymer audit split",
+    "disorder_and_unusual_conditions": "not answered: a descriptor-tail holdout is not physical disorder",
     "meaningful_downstream_task": "partial: held-out polyurethane Tg prediction",
     "physical_stability": "not answered: no energy, force or dynamics model",
-    "reproducibility": "data DOI, checksum, deterministic splits, command and model coefficients recorded"
+    "reproducibility": "data DOI, checksum, deterministic splits, command and model coefficients recorded",
+    "sample_reweighting_tradeoff": "measured on sealed PU and general-polymer splits with paired record-bootstrap intervals"
   },
   "selection": {
     "base_alpha": 10.0,
@@ -249,8 +263,8 @@
     "general_audit": 663,
     "general_guard": 731,
     "general_train": 5850,
-    "polyurethane_ood_rule": "20% farthest from the polyurethane descriptor centroid; labels unused",
-    "polyurethane_ood_test": 25,
+    "polyurethane_descriptor_tail_holdout": 25,
+    "polyurethane_descriptor_tail_rule": "20% farthest from the polyurethane descriptor centroid; labels unused",
     "polyurethane_train": 78,
     "polyurethane_validation": 20
   }

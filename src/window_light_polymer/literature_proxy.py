@@ -1,4 +1,4 @@
-"""Build an auditable PALS proxy layer from curated literature evidence."""
+"""Build an auditable PALS evidence layer from curated literature records."""
 
 from __future__ import annotations
 
@@ -7,6 +7,8 @@ from collections import defaultdict
 from math import pi, sin
 from pathlib import Path
 from typing import Any, Iterable
+
+from jsonschema import Draft202012Validator, FormatChecker
 
 
 SUPPORTED_FAMILIES = frozenset({"polyether", "polyester", "polycaprolactone", "polycarbonate"})
@@ -38,7 +40,12 @@ def tao_eldrup_radius_angstrom(lifetime_ns: float, delta_r_angstrom: float = 1.6
     return (lower + upper) / 2.0
 
 
-def read_evidence(path: Path) -> list[dict[str, Any]]:
+def read_evidence(path: Path, schema_path: Path | None = None) -> list[dict[str, Any]]:
+    schema_path = schema_path or path.with_name("pu-free-volume-evidence.schema.json")
+    if not schema_path.exists():
+        raise ValueError(f"Evidence schema not found: {schema_path}")
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    validator = Draft202012Validator(schema, format_checker=FormatChecker())
     records: list[dict[str, Any]] = []
     with path.open(encoding="utf-8") as handle:
         for line_number, line in enumerate(handle, start=1):
@@ -50,6 +57,11 @@ def read_evidence(path: Path) -> list[dict[str, Any]]:
                 raise ValueError(f"Invalid evidence JSON on line {line_number}: {exc}") from exc
             if not isinstance(value, dict) or not value.get("record_id"):
                 raise ValueError(f"Evidence line {line_number} must be an object with record_id")
+            errors = sorted(validator.iter_errors(value), key=lambda error: list(error.absolute_path))
+            if errors:
+                error = errors[0]
+                location = ".".join(str(part) for part in error.absolute_path) or "<root>"
+                raise ValueError(f"Evidence schema error on line {line_number} at {location}: {error.message}")
             records.append(value)
     return records
 
@@ -79,6 +91,15 @@ def _series_id(record: dict[str, Any]) -> str:
     return f"{record['source_id']}::{record['polymer_id']}"
 
 
+def _display_label(record: dict[str, Any]) -> str:
+    """Disambiguate source abbreviations without rewriting the source record."""
+
+    label = str(record["polymer_id"])
+    if record.get("family") == "polycaprolactone" and label.startswith("PCU "):
+        return f"PCL-PU {label[4:]}"
+    return label
+
+
 def _diameter_uncertainty(record: dict[str, Any]) -> float | None:
     derived = record.get("derived") or {}
     explicit = derived.get("spherical_equivalent_diameter_uncertainty_a")
@@ -99,7 +120,7 @@ def _diameter_uncertainty(record: dict[str, Any]) -> float | None:
     return None
 
 
-def _proxy_points(group: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def _evidence_points(group: list[dict[str, Any]]) -> list[dict[str, Any]]:
     limits = [
         float(record["validity"]["max_reliable_temperature_k"])
         for record in group
@@ -127,8 +148,14 @@ def _proxy_points(group: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return points
 
 
+def _display_mode(points: list[dict[str, Any]]) -> str:
+    """Only interpolate series with enough observations to reveal nonlinearity."""
+
+    return "piecewise_linear" if len(points) >= 3 else "observations_only"
+
+
 def build_pals_proxy_artifact(records: list[dict[str, Any]]) -> dict[str, Any]:
-    """Convert eligible local PALS diameters into interpolation-only proxy curves."""
+    """Convert eligible local PALS diameters into an evidence display artifact."""
 
     grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     eligible_records: list[dict[str, Any]] = []
@@ -151,8 +178,8 @@ def build_pals_proxy_artifact(records: list[dict[str, Any]]) -> dict[str, Any]:
     evidence_series: list[dict[str, Any]] = []
     by_key: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for (key, series_id), group in sorted(grouped.items()):
-        points = _proxy_points(group)
-        if len(points) < 2:
+        all_points = _evidence_points(group)
+        if len(all_points) < 2:
             continue
         topology, family = key.split(":", maxsplit=1)
         tg_values = [
@@ -167,22 +194,42 @@ def build_pals_proxy_artifact(records: list[dict[str, Any]]) -> dict[str, Any]:
             for record in group
             if isinstance((record.get("validity") or {}).get("max_reliable_temperature_k"), (int, float))
         ]
+        reliability_limit = min(reliability_limits) if reliability_limits else None
+        points = [
+            point
+            for point in all_points
+            if reliability_limit is None or point["temperature_k"] <= reliability_limit
+        ]
+        excluded_points = [
+            point
+            for point in all_points
+            if reliability_limit is not None and point["temperature_k"] > reliability_limit
+        ]
+        if len(points) < 2:
+            continue
         series = {
             "series_id": series_id,
             "curve_key": key,
             "topology": topology,
             "family": family,
-            "label": str(group[0]["polymer_id"]),
-            "label_kind": "PALS spherical-equivalent cavity diameter proxy",
+            "label": _display_label(group[0]),
+            "label_kind": "PALS spherical-equivalent local-cavity observation",
             "temperature_range_k": [points[0]["temperature_k"], points[-1]["temperature_k"]],
             "tg_k": tg_values[0] if len(tg_values) == 1 else None,
             "selection_priority": max(
                 float((record.get("composition") or {}).get("live_proxy_priority", 0))
                 for record in group
             ),
-            "pals_reliability_limit_k": min(reliability_limits) if reliability_limits else None,
+            "pals_reliability_limit_k": reliability_limit,
             "points": points,
-            "interpolation": "piecewise linear between literature observations",
+            "excluded_points": excluded_points,
+            "excluded_observations_from_live_interpolation": len(excluded_points),
+            "display_mode": _display_mode(points),
+            "interpolation": (
+                "piecewise linear between observations"
+                if _display_mode(points) == "piecewise_linear"
+                else "disabled; fewer than three observations"
+            ),
             "extrapolation": "disabled",
             "sources": _source_summary(group),
         }
@@ -200,20 +247,6 @@ def build_pals_proxy_artifact(records: list[dict[str, Any]]) -> dict[str, Any]:
             ),
         )
         curve = dict(selected)
-        reliability_limit = curve.get("pals_reliability_limit_k")
-        if isinstance(reliability_limit, (int, float)):
-            curve["points"] = [
-                point for point in selected["points"] if point["temperature_k"] <= reliability_limit
-            ]
-            curve["excluded_observations_from_live_interpolation"] = (
-                len(selected["points"]) - len(curve["points"])
-            )
-            curve["temperature_range_k"] = [
-                curve["points"][0]["temperature_k"],
-                curve["points"][-1]["temperature_k"],
-            ]
-        else:
-            curve["excluded_observations_from_live_interpolation"] = 0
         curve["selection_reason"] = (
             "most temperature-resolved matched series; an auditable curation priority breaks ties; "
             "chemistries are not pooled"
@@ -223,6 +256,7 @@ def build_pals_proxy_artifact(records: list[dict[str, Any]]) -> dict[str, Any]:
                 "series_id": series["series_id"],
                 "label": series["label"],
                 "observations": len(series["points"]),
+                "excluded_observations": len(series["excluded_points"]),
                 "source_id": series["sources"][0]["source_id"],
             }
             for series in sorted(series_group, key=lambda item: item["series_id"])
@@ -233,25 +267,49 @@ def build_pals_proxy_artifact(records: list[dict[str, Any]]) -> dict[str, Any]:
     for series in evidence_series:
         series["is_live_default"] = series["series_id"] in default_series_ids
 
+    digitized_records = [record for record in records if (record.get("extraction") or {}).get("kind") == "figure_digitized"]
+    archived_digitization_projects = [
+        record for record in digitized_records if (record.get("extraction") or {}).get("digitization_project")
+    ]
+
     return {
-        "schema_version": 2,
-        "name": "POLLY-MAP literature PALS proxy",
-        "status": "literature proxy; not calibrated for connected openings, diffusion, leaching or safety decisions",
+        "schema_version": 3,
+        "name": "Polly literature PALS evidence",
+        "status": "local-cavity evidence display; not a connected-opening, migration, leaching or safety model",
         "target": "PALS spherical-equivalent local cavity diameter",
         "unit": "angstrom",
         "method": {
-            "curve": "piecewise linear interpolation within one matched polymer series; chemistries and papers are not pooled",
+            "curve": (
+                "piecewise-linear display only for matched series with at least three accepted observations; "
+                "sparser series show observations only; chemistries and papers are not pooled"
+            ),
             "extrapolation": "disabled",
             "uncertainty": "reported uncertainty when available; figure-digitization tolerance otherwise; absent values remain null",
             "series_selection": "the most temperature-resolved series is shown for each topology/family key; an auditable curation priority breaks ties; every eligible series remains auditable",
         },
         "data": {
             "curated_records_scanned": len(records),
-            "proxy_points": sum(len(curve["points"]) for curve in curves.values()),
+            "displayed_points": sum(len(curve["points"]) for curve in curves.values()),
+            "points_in_interpolated_series": sum(
+                len(curve["points"])
+                for curve in curves.values()
+                if curve["display_mode"] == "piecewise_linear"
+            ),
             "numeric_surrogate_points": len(eligible_records),
             "independent_surrogate_sources": len({str(record["source_id"]) for record in eligible_records}),
             "independent_polymer_series": len(evidence_series),
             "curves": len(curves),
+            "figure_digitized_records": len(digitized_records),
+            "archived_digitization_projects": len(archived_digitization_projects),
+        },
+        "reproducibility": {
+            "numeric_table_versioned": True,
+            "exact_independent_redigitization_ready": len(digitized_records) == len(archived_digitization_projects),
+            "gap": (
+                "Existing figure locators and tolerances are recorded, but original pixel calibration projects are not archived."
+                if digitized_records and not archived_digitization_projects
+                else None
+            ),
         },
         "curves": curves,
         "evidence_series": evidence_series,
@@ -265,7 +323,8 @@ def build_pals_proxy_artifact(records: list[dict[str, Any]]) -> dict[str, Any]:
             if key not in curves
         ],
         "claim_boundary": (
-            "PALS local cavity diameter is a structural proxy. A size-line crossing does not establish a connected path, "
-            "diffusion, partitioning, migrated mass, leaching, or safety."
+            "PALS local-cavity diameter and an additive effective diameter are not automatically equivalent physical "
+            "quantities. Their visual comparison does not establish a connected path, diffusion, partitioning, migrated "
+            "mass, leaching, or safety."
         ),
     }

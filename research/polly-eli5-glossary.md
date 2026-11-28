@@ -1,8 +1,8 @@
 # Polly, explained plainly
 
-Polly is a small research prototype for thinking about polyurethane structure, heat, and additive movement. Today, Polly has one trained benchmark: it estimates **glass-transition temperature (Tg)** from 28 precomputed polymer descriptors and measures how well that estimate transfers to unusual polyurethane records. The website also draws a temperature-versus-opening chart, but that chart is currently an **illustrative scenario**, not a learned measurement of real openings.
+Polly is a small research prototype for thinking about polyurethane structure, heat, and additive movement. Today, Polly has one trained benchmark: it estimates **glass-transition temperature (Tg)** from 28 precomputed polymer descriptors and measures how well that estimate transfers to unusual polyurethane records. Separately, the website displays matched temperature-dependent **PALS local-cavity observations**. It shows no chart when matched evidence is absent and does not invent an Å-scale fallback curve.
 
-Polly does **not** yet predict additive leaching. Its POLLY-MAP code is a trainable framework for a future geometric screen: given suitable experimental or simulation data, it can learn an opening-size curve and show when an additive-sized probe might fit through the uncertain opening band. Fitting through is only one requirement for migration. The additive must also move at a useful rate and prefer the receiving material enough to leave the polymer.
+Polly does **not** yet predict additive leaching. Its separate POLLY-MAP code is a research scaffold for a future connected-path model: given suitable validated simulation or experimental connectivity data, it can learn an opening-size curve and compare it with an additive-sized probe. Fitting through is only one requirement for migration. The additive must also move at a useful rate and prefer the receiving material enough to leave the polymer.
 
 One important wording correction: this is not about “subatomic distances becoming too small during melting.” Subatomic means smaller than an atom. Bond lengths also do not normally collapse to release an additive. The useful scale is **nanoscale free-volume pathways between moving polymer segments**. As temperature rises, those pathways may become larger or connect more often.
 
@@ -48,9 +48,11 @@ An estimate of how wide a connected route through the polymer is for a probe of 
 
 A simplified effective size for the additive, expressed in ångströms. One ångström (Å) is `0.1` nanometre. A real molecule changes shape and interacts with its surroundings, so its effective kinetic or hydrodynamic diameter is more useful than the longest distance between two atoms. Size alone says nothing about chemical attraction.
 
-### Crossing interval
+### Visual size comparison and future crossing band
 
-The temperature range in which an additive-size line crosses Polly’s uncertain opening curve. POLLY-MAP reports:
+The live PALS chart places a user-supplied effective-diameter line beside local-cavity observations. These are not automatically equivalent physical quantities, so the comparison is not called a migration threshold. If the first observation is already above the line, Polly reports that the result is **left-censored**: the comparison threshold occurred at or below the lower evidence boundary and was not observed.
+
+A future connected-opening POLLY-MAP model could report:
 
 - **earliest crossing:** the optimistic upper edge of the opening band reaches the additive size;
 - **median crossing:** the middle prediction reaches it;
@@ -92,11 +94,11 @@ An experimental method that uses positrons to estimate tiny free-volume hole siz
 
 ### Chemistry-group holdout
 
-A tougher test in which all records from one chemistry family are left out together, the model learns from the other families, and then it is tested on the missing family. This is more honest than randomly mixing nearly related records between training and testing. POLLY-MAP requires at least three chemistry groups and repeats this leave-one-group-out process to build its uncertainty estimate.
+A tougher test in which all records from one chemistry or formulation group are left out together, the model learns from the other groups, and then it is tested on the missing group. Repeated temperatures from that group stay together. Polly’s scaffold requires at least ten independent groups, including at least three thermoplastic and three thermoset groups, and rejects rank-deficient designs.
 
-### Conformal uncertainty
+### Group-held-out empirical error band
 
-A data-driven error band. POLLY-MAP first predicts groups it was not trained on, collects the absolute misses, and chooses a miss size that corresponds to the requested coverage, such as 90%. It then places that radius above and below future opening predictions. This makes the interval auditable, but the coverage is only meaningful when the calibration groups are sufficiently independent and representative. It is not a guarantee for completely different materials.
+A descriptive error band. POLLY-MAP first predicts each group it was not trained on and records one worst-case residual for the complete held-out trajectory. It then chooses an empirical quantile of those group scores. This avoids pretending that correlated temperature points are independent, but it does **not** provide a conformal finite-sample coverage guarantee. A validated hierarchical or group-level conformal method remains future work.
 
 ### MAE, or mean absolute error
 
@@ -106,15 +108,15 @@ The average size of the model’s misses, ignoring whether each miss is high or 
 
 A structured report saved beside a model. Polly’s Tg model card records the dataset identity and checksum, split rules, candidate settings, selected settings, evaluation results, software versions, and limitations. The web server reads this card instead of hiding the benchmark numbers inside the page.
 
-### OOD, or out of distribution
+### Descriptor-tail holdout
 
-Data that differ from the examples used for fitting. Polly’s Tg benchmark makes a polyurethane OOD test by selecting the 20% of polyurethane records farthest from the polyurethane descriptor center, without using their Tg labels to choose them. That tests unusual descriptor combinations. It does **not** test real-world disorder, extreme temperatures, new laboratories, or thermoset stability.
+Polly’s Tg benchmark selects the 20% of polyurethane records farthest from the polyurethane descriptor center, without using their Tg labels to choose them. That tests the tail of this descriptor distribution; it is not a general out-of-distribution test. Several sealed examples are specialized azo/chromophore repeat units, not representative commodity TPU formulations. The split does **not** test real-world disorder, extreme temperatures, new laboratories, or thermoset stability.
 
 ## How the code moves information through Polly
 
 ### 1. Download and verify the Tg data
 
-`src/window_light_polymer/data.py` downloads the published PolyMetriX CSV, checks its MD5 checksum, and reads 7,367 polymer records. Each record contains an experimental Tg label, polymer metadata, and 28 numeric full-polymer descriptors. There are 123 records labeled as polyurethanes. All 123 come from the `GREA` source and carry the dataset’s `black` reliability label, so this is a first benchmark rather than a broad formulation dataset.
+`src/window_light_polymer/data.py` downloads the published PolyMetriX CSV, checks its MD5 checksum, and reads 7,367 polymer records. Each record contains an experimental Tg label, polymer metadata, and 28 numeric full-polymer descriptors. There are 123 records labeled as polyurethanes. All 123 come from the `GREA` source and carry the dataset’s `black` reliability label, meaning uncertain or single-source provenance in PolyMetriX. `Red`, not black, is the unreliable class. This is a first benchmark rather than a broad formulation dataset.
 
 ### 2. Train and audit the Tg baseline
 
@@ -124,29 +126,30 @@ The code:
 
 1. puts non-polyurethane records into a broad training split, a guard split, and a sealed audit split using repeatable SHA-256 buckets;
 2. selects the ridge regularization strength on the guard split;
-3. reserves 25 unusual polyurethane records as an OOD test using descriptor distance, then divides the remaining polyurethane records into training and validation sets;
+3. reserves 25 unusual polyurethane records as a descriptor-tail holdout, then divides the remaining polyurethane records into training and validation sets;
 4. tries different polyurethane training weights;
 5. rejects a candidate if it worsens general guard MAE by more than 5%;
 6. selects the allowed weight with the best polyurethane validation MAE; and
-7. evaluates the broad and fine-tuned models on the sealed polyurethane OOD test and general-polymer audit.
+7. evaluates the broad and PU-weighted refits on the sealed polyurethane descriptor-tail holdout and general-polymer audit; and
+8. uses a paired record bootstrap to show uncertainty around the MAE change.
 
-`src/window_light_polymer/train.py` writes the learned coefficients to `artifacts/polly-tg-model.json` and the evidence report to `artifacts/polly-tg-model-card.json`. The current polyurethane OOD MAE is `26.75 K` for the broad model and `26.81 K` after polyurethane weighting. The general audit MAE also rises from `44.41 K` to `44.88 K`. In other words, the fine-tuning helped the validation set but did not improve the sealed unusual-polyurethane test.
+`src/window_light_polymer/train.py` writes the learned coefficients to `artifacts/polly-tg-model.json` and the evidence report to `artifacts/polly-tg-model-card.json`. The current polyurethane descriptor-tail MAE is `26.75 K` for the broad model and `26.81 K` after polyurethane sample reweighting. The paired 95% interval for the change is approximately `-5.98 to +6.64 K`. The general audit changes from `44.41 K` to `44.88 K`, with an interval of about `-0.49 to +1.41 K`. Both intervals include zero; neither change is established.
 
 ### 3. Serve the evidence to the browser
 
-`src/window_light_polymer/server.py` serves the HTML, CSS, and JavaScript. Its `/api/model-card` endpoint returns the Tg model card, and `/api/health` reports whether that card is available. This is a local educational server, not a production prediction service.
+`src/window_light_polymer/server.py` serves the HTML, CSS, JavaScript, and schema-validated artifacts for local use. The static build bundles the same artifacts under relative `data/` URLs for GitHub Pages. Compatibility API routes remain available locally, but the browser uses the bundled relative files in both modes. This is an educational preview, not a production prediction service.
 
 ### 4. Draw the structure explorer and current chart
 
 `src/window_light_polymer/web/app.js` draws schematic TPU chains or a thermoset network. The “Apply heat” control changes the drawing and explanatory text; it does not run molecular simulation.
 
-The browser loads the model card, uses the observed polyurethane median Tg (`335.15 K`) as the chart’s bend, and draws a provisional opening curve. The current formula assumes a `5 Å` opening at Tg, a slope of `0.003 Å/K` below Tg, an above-Tg slope of `0.012 Å/K` for TPU or `0.006 Å/K` for thermoset, and a fixed `±0.8 Å` band. Those numbers are hand-set display assumptions, not values learned from the Tg data or POLLY-MAP. The user’s additive diameter becomes a horizontal line, and the page calculates where that scenario crosses the line.
+The browser loads the PALS evidence artifact and selects one explicitly named formulation series without pooling papers or formulations. Series with at least three accepted observations receive a visibly labeled piecewise-linear display interpolation. The two-point PCL-PU series shows observations only because an interpolated line would cross a reported material transition. Missing selections, including polycarbonate-PU, show “not available.” The user’s diameter remains a visual reference line, not a validated transport threshold.
 
 ### 5. Train POLLY-MAP when opening data exist
 
-`research/pu-migrate-opening.schema.json` defines one temperature-indexed training record. It includes polymer and chemistry-group IDs, topology, temperature, Tg, hard-segment fraction, crosslink density, median opening diameter, and whether the value came from experiment or simulation.
+`research/pu-migrate-opening.schema.json` defines one temperature-indexed training record. It includes polymer and chemistry-group IDs, topology, temperature, Tg, hard-segment fraction, crosslink density, pressure, humidity, morphology state, probe definition, replicate count, target uncertainty, median opening diameter, and whether the value came from experiment or simulation.
 
-`src/window_light_polymer/migration.py` implements the POLLY-MAP research model. It fits separate nonnegative temperature and above-Tg slopes for thermoplastic and thermoset records, while also using hard-segment fraction and crosslink density. It repeatedly leaves out a whole chemistry group to measure its errors, converts those errors into a conformal interval, and can calculate earliest, median, and latest size-line crossings.
+`src/window_light_polymer/migration.py` implements the POLLY-MAP research scaffold. It fits separate nonnegative temperature and above-Tg slopes for thermoplastic and thermoset records while also using hard-segment fraction and crosslink density. It repeatedly leaves out a whole chemistry group, reduces the correlated trajectory to one worst-case group score, and builds a descriptive empirical error band. It rejects inconsistent group identities and too-small, rank-deficient, or ill-conditioned designs; predicted medians cannot be negative and carry fitted-domain warnings. The extra condition and uncertainty fields are audited but are not yet learned effects.
 
 `src/window_light_polymer/migration_train.py` reads newline-delimited records that follow the schema and writes a model artifact. The algorithm is implemented and unit-tested with synthetic data. There is no real calibrated POLLY-MAP artifact today, so its code is a research framework rather than evidence of migration accuracy.
 
@@ -157,9 +160,9 @@ The browser loads the model card, uses the observed polyurethane median Tg (`335
 | TPU and thermoset structure drawings | Implemented educational diagrams | Explains chain versus network topology; not a molecular simulation |
 | PolyMetriX Tg dataset pipeline | Implemented and checksum-verified | Reproducible source for the Tg benchmark |
 | Tg ridge-regression benchmark | Trained, audited, and saved | Measures descriptor-to-Tg transfer; not a formulation or safety predictor |
-| Tg fine-tuning result | Measured negative transfer result | Validation improved, but sealed PU OOD performance did not |
-| Website opening chart | Implemented as a labeled scenario | Useful for explaining a size-line crossing; not calibrated geometry |
-| POLLY-MAP algorithm and data schema | Implemented; synthetic tests only | Ready to train when independent PALS/MD opening records exist |
+| Tg sample-reweighting result | Measured, uncertain transfer result | Sealed PU and general changes are small and both 95% intervals include zero |
+| Website PALS chart | Matched observations plus limited display interpolation | Local-cavity evidence only; missing evidence remains missing |
+| POLLY-MAP algorithm and data schema | Implemented; synthetic tests only | Requires validated connected-opening records; local PALS cavities are ineligible without a connectivity mapping |
 | Temperature-dependent opening predictions | Research plan | Requires several independent chemistry groups and physical validation |
 | Additive diffusion prediction | Research plan | Requires additives or probe classes, trajectories, and diffusion validation |
 | Partitioning and product-scale leaching | Research plan | Requires receiving-phase data, transport conditions, and migration experiments |

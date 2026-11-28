@@ -11,20 +11,38 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
+from jsonschema import Draft202012Validator
+
 
 CONTENT_TYPES = {
     ".html": "text/html; charset=utf-8",
     ".css": "text/css; charset=utf-8",
     ".js": "text/javascript; charset=utf-8",
+    ".mjs": "text/javascript; charset=utf-8",
 }
-WEB_ASSETS = frozenset({"index.html", "styles.css", "app.js"})
+WEB_ASSETS = frozenset({"index.html", "styles.css", "app.js", "web_logic.mjs"})
 DEFAULT_MODEL_CARD_PATH = Path("artifacts/polly-tg-model-card.json")
-DEFAULT_MIGRATION_PROXY_PATH = Path("artifacts/polly-map-pals-proxy.json")
+DEFAULT_PALS_EVIDENCE_PATH = Path("artifacts/polly-pals-evidence.json")
 MODEL_CARD_DATA_ROUTE = "/data/polly-tg-model-card.json"
-MIGRATION_PROXY_DATA_ROUTE = "/data/polly-map-pals-proxy.json"
+PALS_EVIDENCE_DATA_ROUTE = "/data/polly-pals-evidence.json"
+MODEL_CARD_SCHEMA = "polly-tg-model-card.schema.json"
+PALS_EVIDENCE_SCHEMA = "polly-pals-evidence.schema.json"
 
 
-def health_payload(model_ready: bool = False, migration_proxy_ready: bool = False) -> dict[str, Any]:
+def validate_bundled_artifact(value: Any, schema_name: str, source: Path) -> None:
+    """Run the packaged JSON Schema and report the first actionable error."""
+
+    schema_text = files("window_light_polymer").joinpath("schemas", schema_name).read_text(encoding="utf-8")
+    schema = json.loads(schema_text)
+    validator = Draft202012Validator(schema)
+    errors = sorted(validator.iter_errors(value), key=lambda error: list(error.absolute_path))
+    if errors:
+        error = errors[0]
+        location = ".".join(str(part) for part in error.absolute_path) or "<root>"
+        raise ValueError(f"Artifact schema validation failed for {source} at {location}: {error.message}")
+
+
+def health_payload(model_ready: bool = False, pals_evidence_ready: bool = False) -> dict[str, Any]:
     """Return a small, stable readiness record for local preview tooling."""
 
     return {
@@ -33,7 +51,7 @@ def health_payload(model_ready: bool = False, migration_proxy_ready: bool = Fals
         "guide": "Polly",
         "mode": "educational structure explorer",
         "model_ready": model_ready,
-        "migration_proxy_ready": migration_proxy_ready,
+        "pals_evidence_ready": pals_evidence_ready,
     }
 
 
@@ -52,34 +70,28 @@ def load_model_card(path: Path | None) -> dict[str, Any] | None:
         value = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise ValueError(f"Could not load model card {path}: {exc}") from exc
-    if not isinstance(value, dict) or value.get("schema_version") != 1:
-        raise ValueError(f"Unsupported model card schema in {path}")
+    validate_bundled_artifact(value, MODEL_CARD_SCHEMA, path)
     return value
 
 
-def load_migration_proxy(path: Path | None) -> dict[str, Any] | None:
+def load_pals_evidence(path: Path | None) -> dict[str, Any] | None:
     if path is None or not path.exists():
         return None
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
-        raise ValueError(f"Could not load migration proxy {path}: {exc}") from exc
-    if (
-        not isinstance(value, dict)
-        or value.get("schema_version") not in {1, 2}
-        or value.get("name") != "POLLY-MAP literature PALS proxy"
-    ):
-        raise ValueError(f"Unsupported migration proxy schema in {path}")
+        raise ValueError(f"Could not load PALS evidence {path}: {exc}") from exc
+    validate_bundled_artifact(value, PALS_EVIDENCE_SCHEMA, path)
     return value
 
 
 def make_handler(
     model_card_path: Path | None = DEFAULT_MODEL_CARD_PATH,
-    migration_proxy_path: Path | None = DEFAULT_MIGRATION_PROXY_PATH,
+    pals_evidence_path: Path | None = DEFAULT_PALS_EVIDENCE_PATH,
 ):
     web_root = files("window_light_polymer").joinpath("web")
     model_card = load_model_card(model_card_path)
-    migration_proxy = load_migration_proxy(migration_proxy_path)
+    pals_evidence = load_pals_evidence(pals_evidence_path)
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "WindowLightPolymer/0.1"
@@ -108,17 +120,17 @@ def make_handler(
                 else:
                     self.send_json(model_card)
                 return
-            if path == MIGRATION_PROXY_DATA_ROUTE:
-                if migration_proxy is None:
+            if path == PALS_EVIDENCE_DATA_ROUTE:
+                if pals_evidence is None:
                     self.send_json(
-                        {"error": "Bundled literature proxy unavailable. Run window-light-polymer-literature-proxy."},
+                        {"error": "Bundled PALS evidence unavailable. Run window-light-polymer-literature-proxy."},
                         HTTPStatus.SERVICE_UNAVAILABLE,
                     )
                 else:
-                    self.send_json(migration_proxy)
+                    self.send_json(pals_evidence)
                 return
             if path == "/api/health":
-                self.send_json(health_payload(model_card is not None, migration_proxy is not None))
+                self.send_json(health_payload(model_card is not None, pals_evidence is not None))
                 return
             if path == "/api/model-card":
                 if model_card is None:
@@ -129,14 +141,14 @@ def make_handler(
                 else:
                     self.send_json(model_card)
                 return
-            if path == "/api/polly-map-proxy":
-                if migration_proxy is None:
+            if path == "/api/pals-evidence":
+                if pals_evidence is None:
                     self.send_json(
-                        {"error": "Literature proxy unavailable. Run window-light-polymer-literature-proxy."},
+                        {"error": "PALS evidence unavailable. Run window-light-polymer-literature-proxy."},
                         HTTPStatus.SERVICE_UNAVAILABLE,
                     )
                 else:
-                    self.send_json(migration_proxy)
+                    self.send_json(pals_evidence)
                 return
 
             asset_name = resolve_asset(path)
@@ -160,13 +172,13 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--host", default="127.0.0.1")
     parser.add_argument("--port", type=int, default=4175)
     parser.add_argument("--model-card", type=Path, default=DEFAULT_MODEL_CARD_PATH)
-    parser.add_argument("--migration-proxy", type=Path, default=DEFAULT_MIGRATION_PROXY_PATH)
+    parser.add_argument("--pals-evidence", type=Path, default=DEFAULT_PALS_EVIDENCE_PATH)
     return parser
 
 
 def main() -> None:
     args = build_parser().parse_args()
-    server = ThreadingHTTPServer((args.host, args.port), make_handler(args.model_card, args.migration_proxy))
+    server = ThreadingHTTPServer((args.host, args.port), make_handler(args.model_card, args.pals_evidence))
     print(f"Window Light Polymer: http://{args.host}:{args.port}")
     try:
         server.serve_forever()

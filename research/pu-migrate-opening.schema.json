@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://window-light.local/schemas/pu-migrate-opening-v1.json",
-  "title": "POLLY-MAP temperature-indexed opening record",
-  "description": "One independently sourced PALS or MD estimate of median connected probe-accessible opening diameter.",
+  "$id": "https://window-light.local/schemas/pu-connected-opening-v3.json",
+  "title": "POLLY-MAP connected-opening record",
+  "description": "One validated estimate of median connected probe-accessible opening diameter. Local PALS cavity diameters are not eligible without an independently validated connectivity mapping.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -13,17 +13,29 @@
     "tg_k",
     "hard_segment_fraction",
     "crosslink_density_mol_l",
+    "pressure_kpa",
+    "relative_humidity_fraction",
+    "morphology_state",
+    "probe_definition",
+    "replicate_count",
+    "opening_uncertainty_a",
     "opening_p50_a",
     "provenance_kind"
   ],
   "properties": {
-    "polymer_id": {"type": "string", "minLength": 1},
-    "chemistry_group": {"type": "string", "minLength": 1},
+    "polymer_id": {"type": "string", "minLength": 1, "description": "Stable formulation identifier shared across its temperature trajectory."},
+    "chemistry_group": {"type": "string", "minLength": 1, "description": "Independent held-out chemistry/formulation group; repeated temperatures from one group remain correlated."},
     "topology": {"enum": ["thermoplastic", "thermoset"]},
     "temperature_k": {"type": "number", "exclusiveMinimum": 0},
     "tg_k": {"type": "number", "exclusiveMinimum": 0},
     "hard_segment_fraction": {"type": "number", "minimum": 0, "maximum": 1},
     "crosslink_density_mol_l": {"type": "number", "minimum": 0},
+    "pressure_kpa": {"type": "number", "exclusiveMinimum": 0},
+    "relative_humidity_fraction": {"type": "number", "minimum": 0, "maximum": 1},
+    "morphology_state": {"type": "string", "minLength": 1},
+    "probe_definition": {"type": "string", "minLength": 1},
+    "replicate_count": {"type": "integer", "minimum": 1},
+    "opening_uncertainty_a": {"type": "number", "minimum": 0},
     "opening_p50_a": {"type": "number", "exclusiveMinimum": 0},
     "provenance_kind": {"enum": ["experiment", "simulation"]}
   }

@@ -1,8 +1,10 @@
 import unittest
+import json
+import tempfile
 from importlib.resources import files
 from pathlib import Path
 
-from window_light_polymer.server import health_payload, load_migration_proxy, load_model_card, resolve_asset
+from window_light_polymer.server import health_payload, load_model_card, load_pals_evidence, resolve_asset
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -15,10 +17,10 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(payload["guide"], "Polly")
         self.assertTrue(payload["ready"])
         self.assertFalse(payload["model_ready"])
-        self.assertFalse(payload["migration_proxy_ready"])
+        self.assertFalse(payload["pals_evidence_ready"])
 
         self.assertTrue(health_payload(model_ready=True)["model_ready"])
-        self.assertTrue(health_payload(migration_proxy_ready=True)["migration_proxy_ready"])
+        self.assertTrue(health_payload(pals_evidence_ready=True)["pals_evidence_ready"])
 
     def test_home_page_contains_both_polyurethane_families(self):
         page = files("window_light_polymer").joinpath("web", "index.html").read_text()
@@ -26,9 +28,9 @@ class ServerTests(unittest.TestCase):
         self.assertIn("Thermoset", page)
         self.assertIn("Meet Polly", page)
         self.assertIn("POLLY'S FIRST TRAINABLE MODEL", page)
-        self.assertIn("Temperature vs accessible opening", page)
+        self.assertIn("Temperature vs local PALS cavity", page)
         self.assertIn("additive-size", page)
-        self.assertIn("POLLY-MAP ALPHA", page)
+        self.assertIn("PALS EVIDENCE LAYER", page)
         self.assertIn("Polycaprolactone", page)
         self.assertIn("Loading literature evidence", page)
         self.assertIn("polymer-canvas", page)
@@ -40,18 +42,35 @@ class ServerTests(unittest.TestCase):
         self.assertIsNotNone(card)
         self.assertEqual(card["dataset"]["polyurethane_records"], 123)
         self.assertFalse(card["dataset"]["geometry_targets"]["available"])
-        self.assertEqual(card["evaluation"]["polyurethane_ood_test"]["base"]["records"], 25)
+        self.assertEqual(card["evaluation"]["polyurethane_descriptor_tail_holdout"]["base"]["records"], 25)
 
-    def test_literature_proxy_is_loadable(self):
-        proxy = load_migration_proxy(PROJECT_ROOT / "artifacts" / "polly-map-pals-proxy.json")
-        self.assertIsNotNone(proxy)
-        self.assertEqual(proxy["data"]["proxy_points"], 23)
-        self.assertEqual(proxy["data"]["numeric_surrogate_points"], 39)
-        self.assertEqual(proxy["target"], "PALS spherical-equivalent local cavity diameter")
+    def test_pals_evidence_is_loadable(self):
+        evidence = load_pals_evidence(PROJECT_ROOT / "artifacts" / "polly-pals-evidence.json")
+        self.assertIsNotNone(evidence)
+        self.assertEqual(evidence["data"]["displayed_points"], 23)
+        self.assertEqual(evidence["data"]["numeric_surrogate_points"], 39)
+        self.assertEqual(evidence["target"], "PALS spherical-equivalent local cavity diameter")
+
+    def test_artifact_schema_rejects_a_structurally_incomplete_card(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "bad-card.json"
+            path.write_text(json.dumps({"schema_version": 2}), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Artifact schema validation failed"):
+                load_model_card(path)
+
+    def test_pals_schema_rejects_an_incomplete_nested_source(self):
+        evidence = json.loads((PROJECT_ROOT / "artifacts" / "polly-pals-evidence.json").read_text())
+        del evidence["curves"]["thermoplastic:polyether"]["sources"][0]["citation"]
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "bad-evidence.json"
+            path.write_text(json.dumps(evidence), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Artifact schema validation failed"):
+                load_pals_evidence(path)
 
     def test_unknown_assets_are_not_served(self):
         self.assertEqual(resolve_asset("/"), "index.html")
         self.assertEqual(resolve_asset("/styles.css?version=1"), "styles.css")
+        self.assertEqual(resolve_asset("/web_logic.mjs"), "web_logic.mjs")
         self.assertIsNone(resolve_asset("/../pyproject.toml"))
 
 

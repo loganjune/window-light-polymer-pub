@@ -5,10 +5,10 @@ The first Tg transfer baseline is intentionally narrow. It establishes a reprodu
 | Scientific question | First model | Serious-modeling requirement | Evidence needed before claiming success |
 | --- | --- | --- | --- |
 | Chemically meaningful downstream task | Held-out polyurethane Tg prediction | Add tensile strength, modulus, elongation, DMA, swelling/gel fraction, density and decomposition targets | Chemistry-family and laboratory-held-out results with uncertainty |
-| Disorder and unusual conditions | Descriptor-distance OOD split only | Atomistic or coarse-grained ensembles across temperature, humidity, strain, morphology and cure states | Performance by condition and distance from training distribution |
+| Disorder and unusual conditions | Descriptor-tail holdout only | Atomistic or coarse-grained ensembles across temperature, humidity, strain, morphology and cure states | Performance by condition and distance from training distribution |
 | Physical stability | Not modeled | Energy/force model or validated MD with bond, density, clash, drift and long-trajectory checks | Stability audits and comparison with experimental observables |
-| Fine-tuning helps one regime without harming another | PU validation plus sealed general-polymer audit | Matrix across TPU, foams, coatings, elastomers and thermosets | Before/after metrics and uncertainty for every regime |
-| Reproducibility | DOI, checksum, deterministic splits, coefficients and commands | Versioned raw/processed schemas, container, hardware record, seeds and archived artifacts | Independent rerun reproducing splits and metrics within tolerance |
+| Sample reweighting helps one regime without harming another | PU validation plus sealed general-polymer audit and paired record-bootstrap intervals | Matrix across TPU, foams, coatings, elastomers and thermosets | Before/after metrics and uncertainty for every regime |
+| Reproducibility | DOI, checksum, deterministic splits, locked dependencies, executed schemas, coefficients, commands and train-from-source artifact audit | Container, hardware record and archived raw digitization projects | Independent rerun reproducing splits and metrics within tolerance |
 
 ## Data representation required for thermosets
 
@@ -22,13 +22,28 @@ A repeat-unit SMILES is not enough. Each serious record should include:
 - network descriptors such as gel fraction and crosslink density;
 - the measurement method and conditions attached to every target.
 
+## State-of-the-art comparison
+
+The ridge model is a transparent baseline, not a state-of-the-art polymer representation. A serious benchmark should compare it with:
+
+- PolyMetriX hierarchy-aware features with its implemented `TgSplitter`, plus the MOFDScribe Kennard–Stone and LOCO splitters documented by PolyMetriX, followed by a Polly-specific chemistry-family and laboratory grouping layer: <https://lamalab-org.github.io/PolyMetriX/> and <https://lamalab-org.github.io/PolyMetriX/splitters/>;
+- pretrained polymer representations such as [TransPolymer](https://www.nature.com/articles/s41524-023-01016-5) and [polyBERT](https://doi.org/10.1038/s41467-023-39868-6);
+- graph, tree, and pretrained baselines on modern multi-property benchmarks such as [PolyBench26](https://arxiv.org/abs/2609.27036);
+- automated polymer MD workflows such as [RadonPy](https://www.nature.com/articles/s41524-022-00906-4);
+- connected-pore analysis that distinguishes largest local cavity from largest traversable free sphere, as in [Zeo++](https://doi.org/10.1016/j.micromeso.2011.08.020); and
+- integrated simulation, Bayesian optimization, and experimental validation workflows such as [SPACIER](https://doi.org/10.1038/s41524-024-01492-3).
+
+Any future calibrated uncertainty should use a justified hierarchical or group-level method rather than treating temperatures from one formulation as independent. One relevant reference is [Dunn, Wasserman, and Ramdas on distribution-free prediction sets with random effects](https://doi.org/10.1080/01621459.2022.2060112).
+
 ## Proposed phases
 
 1. Curate a polyurethane formulation schema and 50–100 fully sourced pilot records.
-2. Add RadonPy or another validated MD workflow for amorphous TPU disorder tests.
-3. Build a reactant-graph plus process-condition model for formulations.
-4. Add thermoset network construction and physical-stability audits.
-5. Run laboratory- and chemistry-family-held-out evaluation, then archive the entire benchmark.
+2. Rebenchmark Tg with PolyMetriX `TgSplitter`, the documented MOFDScribe Kennard–Stone and LOCO splitters, plus explicit chemistry-family/laboratory grouping, tree/graph/pretrained baselines, and confidence intervals.
+3. Run one validated MD pilot before scaling: one precisely defined formulation per selected family, 5–10 independently initialized cells per formulation, a temperature grid, and density/Tg/PALS/RDF stability checks.
+4. Calculate per-frame connected largest-free-sphere or pore-limiting-diameter metrics, retain complete trajectories as evaluation groups, and analyze pathway lifetimes and rare/transient opening events rather than treating static per-frame pore size as transport.
+5. Simulate one or two known additives plus a small size/interaction probe grid; estimate diffusion and partitioning separately.
+6. Add thermoset network construction and physical-stability audits.
+7. Compare against independent migrated-mass experiments, then run laboratory- and chemistry-family-held-out evaluation and archive the benchmark.
 
 ## Data contract for temperature-dependent distances
 

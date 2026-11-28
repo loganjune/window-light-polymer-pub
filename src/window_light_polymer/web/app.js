@@ -1,6 +1,14 @@
+import {
+  classifyPairedMaeChange,
+  evaluateSizeComparison,
+  formatPairedMaeChange,
+  formatSizeComparison,
+  interpolateEvidence,
+} from "./web_logic.mjs";
+
 const SVG_NS = "http://www.w3.org/2000/svg";
 const MODEL_CARD_URL = new URL("./data/polly-tg-model-card.json", document.baseURI);
-const MIGRATION_PROXY_URL = new URL("./data/polly-map-pals-proxy.json", document.baseURI);
+const PALS_EVIDENCE_URL = new URL("./data/polly-pals-evidence.json", document.baseURI);
 
 const modes = {
   thermoplastic: {
@@ -60,6 +68,7 @@ const heatButton = document.querySelector("#heat-button");
 const segmentSelect = document.querySelector("#soft-segment");
 const temperatureSlider = document.querySelector("#temperature-slider");
 const temperatureOutput = document.querySelector("#temperature-output");
+const tgLabel = document.querySelector("#tg-label");
 const tgAnchor = document.querySelector("#tg-anchor");
 const additiveSizeInput = document.querySelector("#additive-size");
 const additiveSizeOutput = document.querySelector("#additive-size-output");
@@ -72,6 +81,7 @@ const additiveLine = document.querySelector("#additive-line");
 const additiveLineLabel = document.querySelector("#additive-line-label");
 const temperatureCursor = document.querySelector("#temperature-cursor");
 const temperaturePoint = document.querySelector("#temperature-point");
+const evidencePoints = document.querySelector("#evidence-points");
 const temperatureMinLabel = document.querySelector("#temperature-min-label");
 const temperatureTgLabel = document.querySelector("#temperature-tg-label");
 const temperatureMaxLabel = document.querySelector("#temperature-max-label");
@@ -81,6 +91,7 @@ const mapStatusCopy = document.querySelector("#map-status-copy");
 const thermalBoundaryCopy = document.querySelector("#thermal-boundary-copy");
 const diameterYLabel = document.querySelector("#diameter-y-label");
 const thermalSvgDescription = document.querySelector("#thermal-svg-description");
+const mapSourceLinks = document.querySelector("#map-source-links");
 
 let polyurethaneTgAnchor = null;
 let defaultTgAnchor = null;
@@ -270,56 +281,18 @@ function metricK(value) {
   return `${Number(value).toFixed(1)} K`;
 }
 
-function genericScenarioOpening(temperature) {
-  const delta = temperature - polyurethaneTgAnchor;
-  const slopeAboveTg = state.mode === "thermoplastic" ? 0.012 : 0.006;
-  return 5 + (delta < 0 ? 0.003 * delta : slopeAboveTg * delta);
-}
-
 function selectedProxyCurve() {
   if (!palsProxyArtifact) return null;
   return palsProxyArtifact.curves[`${state.mode}:${state.segment}`] || null;
 }
 
-function interpolateProxy(curve, temperature) {
-  const points = curve.points;
-  if (!points.length || temperature < points[0].temperature_k || temperature > points[points.length - 1].temperature_k) {
-    return null;
-  }
-  if (temperature === points[0].temperature_k) return points[0];
-  for (let index = 1; index < points.length; index += 1) {
-    const right = points[index];
-    const left = points[index - 1];
-    if (temperature <= right.temperature_k) {
-      const fraction = (temperature - left.temperature_k) / (right.temperature_k - left.temperature_k);
-      const uncertainty = left.diameter_uncertainty_a === null || right.diameter_uncertainty_a === null
-        ? null
-        : left.diameter_uncertainty_a + fraction * (right.diameter_uncertainty_a - left.diameter_uncertainty_a);
-      return {
-        temperature_k: temperature,
-        diameter_a: left.diameter_a + fraction * (right.diameter_a - left.diameter_a),
-        diameter_uncertainty_a: uncertainty,
-      };
-    }
-  }
-  return points[points.length - 1];
-}
-
 function openingAt(temperature) {
   const curve = selectedProxyCurve();
-  const proxy = curve ? interpolateProxy(curve, temperature) : null;
-  if (proxy) {
-    return {
-      diameter: proxy.diameter_a,
-      uncertainty: proxy.diameter_uncertainty_a,
-      kind: "pals_proxy",
-    };
-  }
-  return {
-    diameter: genericScenarioOpening(temperature),
-    uncertainty: 0.8,
-    kind: "generic_scenario",
-  };
+  const observation = curve ? interpolateEvidence(curve, temperature) : null;
+  return observation ? {
+    diameter: observation.diameter_a,
+    uncertainty: observation.diameter_uncertainty_a,
+  } : null;
 }
 
 function configureThermalRange() {
@@ -328,23 +301,44 @@ function configureThermalRange() {
     temperatureSlider.min = String(Math.floor(curve.temperature_range_k[0]));
     temperatureSlider.max = String(Math.ceil(curve.temperature_range_k[1]));
     polyurethaneTgAnchor = curve.tg_k === null ? null : Number(curve.tg_k);
+    temperatureSlider.disabled = false;
   } else {
     temperatureSlider.min = String(defaultTemperatureRange.minimum);
     temperatureSlider.max = String(defaultTemperatureRange.maximum);
-    polyurethaneTgAnchor = defaultTgAnchor;
+    polyurethaneTgAnchor = null;
+    temperatureSlider.disabled = true;
   }
   const minimum = Number(temperatureSlider.min);
   const maximum = Number(temperatureSlider.max);
   const current = Number(temperatureSlider.value);
-  temperatureSlider.value = String(
-    current < minimum || current > maximum || !Number.isFinite(current)
+  temperatureSlider.value = String(curve?.display_mode === "observations_only"
+    ? curve.points[0].temperature_k
+    : current < minimum || current > maximum || !Number.isFinite(current)
       ? Math.round((minimum + maximum) / 2)
-      : current
-  );
+      : current);
 }
 
 function chartPath(points) {
   return points.map((point, index) => `${index === 0 ? "M" : "L"} ${point.x.toFixed(2)} ${point.y.toFixed(2)}`).join(" ");
+}
+
+function renderSourceLinks(curve) {
+  mapSourceLinks.replaceChildren();
+  if (!curve || !Array.isArray(curve.sources) || !curve.sources.length) {
+    mapSourceLinks.textContent = "No matched source for this selection.";
+    return;
+  }
+  mapSourceLinks.append("Source: ");
+  curve.sources.forEach((source, index) => {
+    if (index) mapSourceLinks.append(" · ");
+    const link = document.createElement("a");
+    link.href = source.doi ? `https://doi.org/${source.doi}` : source.url;
+    link.target = "_blank";
+    link.rel = "noreferrer";
+    link.textContent = source.doi ? `DOI ${source.doi}` : source.source_id;
+    link.title = source.citation;
+    mapSourceLinks.append(link);
+  });
 }
 
 function updateThermalProxy() {
@@ -355,44 +349,76 @@ function updateThermalProxy() {
   const chart = { left: 78, right: 680, top: 40, bottom: 300, minimumOpening: 2, maximumOpening: 12 };
   const x = (value) => chart.left + (value - minimumTemperature) / (maximumTemperature - minimumTemperature) * (chart.right - chart.left);
   const y = (value) => chart.bottom - (value - chart.minimumOpening) / (chart.maximumOpening - chart.minimumOpening) * (chart.bottom - chart.top);
-  const samples = Array.from({ length: 81 }, (_, index) => minimumTemperature + (maximumTemperature - minimumTemperature) * index / 80);
+  const additiveY = y(additiveSize);
+  const curve = selectedProxyCurve();
+  additiveSizeOutput.textContent = `${additiveSize.toFixed(1)} Å`;
+  additiveLine.setAttribute("y1", String(additiveY));
+  additiveLine.setAttribute("y2", String(additiveY));
+  additiveLineLabel.setAttribute("y", String(Math.max(chart.top + 14, Math.min(chart.bottom - 6, additiveY - 8))));
+  additiveLineLabel.textContent = `${additiveSize.toFixed(1)} Å size reference`;
+
+  if (!curve) {
+    temperatureOutput.textContent = "No evidence";
+    openingNow.textContent = "Not available";
+    sizeCrossing.textContent = "Not available · no matched evidence";
+    openingCurve.setAttribute("d", "");
+    openingBand.setAttribute("d", "");
+    evidencePoints.replaceChildren();
+    tgLine.setAttribute("visibility", "hidden");
+    temperatureCursor.setAttribute("visibility", "hidden");
+    temperaturePoint.setAttribute("visibility", "hidden");
+    temperatureMinLabel.textContent = "—";
+    temperatureMaxLabel.textContent = "—";
+    temperatureTgLabel.textContent = "No matched curve";
+    tgLabel.textContent = "Tg for this selection";
+    tgAnchor.textContent = "Not reported for this selection";
+    openingLabel.textContent = "PALS local-cavity observation now";
+    diameterYLabel.textContent = "PALS local-cavity diameter (Å)";
+    thermalSvgDescription.textContent = "No matched temperature-resolved PALS evidence is available for this selection.";
+    mapStatusTitle.textContent = "No matched PALS evidence";
+    mapStatusCopy.textContent = "Polly does not invent a fallback curve. Add a traceable matched series before making a temperature comparison.";
+    thermalBoundaryCopy.textContent = "No opening or crossing is estimated without matched evidence.";
+    renderSourceLinks(null);
+    return;
+  }
+
+  const samples = curve.display_mode === "piecewise_linear"
+    ? Array.from({ length: 81 }, (_, index) => minimumTemperature + (maximumTemperature - minimumTemperature) * index / 80)
+    : [];
   const sampleOpenings = samples.map((value) => openingAt(value));
   const middle = samples.map((value, index) => ({ x: x(value), y: y(sampleOpenings[index].diameter) }));
-  const hasCompleteUncertainty = sampleOpenings.every((opening) => opening.uncertainty !== null);
-  const upper = samples.map((value, index) => ({ x: x(value), y: y(sampleOpenings[index].diameter + (sampleOpenings[index].uncertainty || 0)) }));
+  const hasCompleteUncertainty = sampleOpenings.length > 0
+    && sampleOpenings.every((opening) => opening.uncertainty !== null);
+  const upper = samples.map((value, index) => ({ x: x(value), y: y(sampleOpenings[index].diameter + sampleOpenings[index].uncertainty) }));
   const lower = [...samples].reverse().map((value, reverseIndex) => {
     const index = samples.length - 1 - reverseIndex;
-    return { x: x(value), y: y(sampleOpenings[index].diameter - (sampleOpenings[index].uncertainty || 0)) };
+    return { x: x(value), y: y(sampleOpenings[index].diameter - sampleOpenings[index].uncertainty) };
   });
   const currentOpening = openingAt(temperature);
-  let crossingTemperature = null;
-  for (let index = 0; index < sampleOpenings.length; index += 1) {
-    if (sampleOpenings[index].diameter >= additiveSize) {
-      if (index === 0) {
-        crossingTemperature = samples[0];
-      } else {
-        const previousOpening = sampleOpenings[index - 1].diameter;
-        const denominator = sampleOpenings[index].diameter - previousOpening;
-        const fraction = denominator === 0 ? 0 : (additiveSize - previousOpening) / denominator;
-        crossingTemperature = samples[index - 1] + fraction * (samples[index] - samples[index - 1]);
-      }
-      break;
-    }
-  }
-  const additiveY = y(additiveSize);
+  const comparison = evaluateSizeComparison(curve, additiveSize);
   const cursorX = x(temperature);
-  const pointY = y(currentOpening.diameter);
-  const curve = selectedProxyCurve();
-  const isProxy = currentOpening.kind === "pals_proxy";
 
   temperatureOutput.textContent = metricK(temperature);
-  additiveSizeOutput.textContent = `${additiveSize.toFixed(1)} Å`;
-  openingNow.textContent = `${currentOpening.diameter.toFixed(2)} Å · ${isProxy ? "PALS proxy" : "scenario"}`;
-  sizeCrossing.textContent = crossingTemperature === null
-    ? `No crossing from ${Math.round(minimumTemperature)}–${Math.round(maximumTemperature)} K`
-    : `≈ ${Math.round(crossingTemperature)} K · ${isProxy ? "local-cavity proxy" : "geometric scenario"}`;
-  openingCurve.setAttribute("d", chartPath(middle));
+  openingNow.textContent = currentOpening
+    ? `${currentOpening.diameter.toFixed(2)} Å · ${curve.display_mode === "piecewise_linear" ? "PALS display interpolation" : "reported observation"}`
+    : "Not observed at this temperature";
+  sizeCrossing.textContent = formatSizeComparison(comparison, minimumTemperature, maximumTemperature);
+  openingCurve.setAttribute("d", middle.length > 1 ? chartPath(middle) : "");
   openingBand.setAttribute("d", hasCompleteUncertainty ? `${chartPath(upper)} ${chartPath(lower).replace(/^M/, "L")} Z` : "");
+  evidencePoints.replaceChildren(...curve.points.map((point) => svg("circle", {
+    cx: x(point.temperature_k),
+    cy: y(point.diameter_a),
+    r: 5,
+    class: "evidence-point",
+  })));
+  temperatureCursor.setAttribute("visibility", "visible");
+  temperatureCursor.setAttribute("x1", String(cursorX));
+  temperatureCursor.setAttribute("x2", String(cursorX));
+  temperaturePoint.setAttribute("visibility", currentOpening ? "visible" : "hidden");
+  if (currentOpening) {
+    temperaturePoint.setAttribute("cx", String(cursorX));
+    temperaturePoint.setAttribute("cy", String(y(currentOpening.diameter)));
+  }
   if (polyurethaneTgAnchor === null) {
     tgLine.setAttribute("visibility", "hidden");
     temperatureTgLabel.textContent = "Tg not reported";
@@ -406,54 +432,38 @@ function updateThermalProxy() {
     temperatureTgLabel.textContent = `Tg ${Math.round(polyurethaneTgAnchor)} K`;
     tgAnchor.textContent = metricK(polyurethaneTgAnchor);
   }
-  additiveLine.setAttribute("y1", String(additiveY));
-  additiveLine.setAttribute("y2", String(additiveY));
-  additiveLineLabel.setAttribute("y", String(Math.max(chart.top + 14, Math.min(chart.bottom - 6, additiveY - 8))));
-  additiveLineLabel.textContent = `${additiveSize.toFixed(1)} Å additive`;
-  temperatureCursor.setAttribute("x1", String(cursorX));
-  temperatureCursor.setAttribute("x2", String(cursorX));
-  temperaturePoint.setAttribute("cx", String(cursorX));
-  temperaturePoint.setAttribute("cy", String(pointY));
+  tgLabel.textContent = "Reported Tg for selected series";
   temperatureMinLabel.textContent = `${Math.round(minimumTemperature)} K`;
   temperatureMaxLabel.textContent = `${Math.round(maximumTemperature)} K`;
-  openingLabel.textContent = isProxy ? "PALS proxy cavity diameter now" : "Scenario opening now";
-  if (isProxy) {
-    const evidence = palsProxyArtifact.data;
-    const excluded = Number(curve.excluded_observations_from_live_interpolation || 0);
-    const seriesCount = Array.isArray(curve.available_series) ? curve.available_series.length : 1;
-    diameterYLabel.textContent = "PALS local cavity diameter proxy (Å)";
-    thermalSvgDescription.textContent = "A literature PALS spherical-equivalent cavity-diameter proxy with an additive-size line and temperature cursor.";
-    mapStatusTitle.textContent = "Literature PALS evidence is live";
-    mapStatusCopy.textContent = `${curve.points.length} live observations · ${curve.label}. Evidence set: ${evidence.numeric_surrogate_points} numeric PALS points, ${evidence.independent_polymer_series} polymer series, ${evidence.independent_surrogate_sources} independent papers. ${seriesCount > 1 ? `${seriesCount} matched series are kept separate; Polly displays the most temperature-resolved one and uses recorded curation priority only to break ties. ` : ""}${excluded ? `${excluded} higher-temperature points are retained for audit but excluded from interpolation under the authors' reliability warning. ` : ""}Interpolation stops at the accepted source limits.`;
-    thermalBoundaryCopy.textContent = "This curve is data-anchored to PALS local cavity diameters, not connected openings. A crossing does not establish diffusion, partitioning, migrated mass, leaching, or safety.";
-  } else {
-    diameterYLabel.textContent = "scenario accessible opening diameter (Å)";
-    thermalSvgDescription.textContent = "A provisional polyurethane opening scenario with an additive-size line and temperature cursor.";
-    mapStatusTitle.textContent = "No matched PALS curve yet";
-    mapStatusCopy.textContent = "Polly is showing the original Tg-anchored scenario for this family and topology. It is not literature calibrated.";
-    thermalBoundaryCopy.textContent = "Tg is data-anchored; the Å curve is a generic scenario for this selection. Replace it with matched PALS or MD evidence before treating the crossing as quantitative.";
-  }
+  openingLabel.textContent = "PALS local-cavity observation now";
+  const evidence = palsProxyArtifact.data;
+  const reproducibility = palsProxyArtifact.reproducibility;
+  const excluded = Number(curve.excluded_observations_from_live_interpolation || 0);
+  const seriesCount = Array.isArray(curve.available_series) ? curve.available_series.length : 1;
+  diameterYLabel.textContent = "PALS local-cavity diameter (Å)";
+  thermalSvgDescription.textContent = "Literature PALS spherical-equivalent local-cavity observations with a user-supplied size reference.";
+  mapStatusTitle.textContent = "Literature PALS observations are shown";
+  mapStatusCopy.textContent = `${curve.points.length} accepted observations · ${curve.label}. Evidence set: ${evidence.numeric_surrogate_points} numeric PALS observations, ${evidence.independent_polymer_series} polymer series, ${evidence.independent_surrogate_sources} independent papers. ${curve.display_mode === "observations_only" ? "The series is too sparse for interpolation, so only reported endpoints are drawn. " : "Lines between observations are display interpolation, not model predictions. "}${seriesCount > 1 ? `${seriesCount} matched series are kept separate; Polly displays the most temperature-resolved one and uses recorded curation priority only to break ties. ` : ""}${excluded ? `${excluded} higher-temperature observations are retained for audit but excluded under the authors' reliability warning. ` : ""}${reproducibility?.exact_independent_redigitization_ready ? "" : "Legacy digitized points retain locators and tolerances, but their pixel-calibration projects were not archived."}`;
+  thermalBoundaryCopy.textContent = "A PALS spherical-equivalent local cavity and an additive effective diameter are not automatically comparable transport quantities. This visual comparison does not establish connectivity, diffusion, partitioning, migrated mass, leaching, or safety.";
+  renderSourceLinks(curve);
 }
 
 async function loadModelCard() {
   const response = await fetch(MODEL_CARD_URL);
   if (!response.ok) throw new Error("Bundled model data are unavailable. Rebuild the static site.");
   const card = await response.json();
-  const polyurethane = card.evaluation.polyurethane_ood_test;
+  const polyurethane = card.evaluation.polyurethane_descriptor_tail_holdout;
   const general = card.evaluation.general_polymer_audit;
-  const puChange = Number(polyurethane.mae_change_k);
   const generalChange = Number(general.mae_change_k);
 
   document.querySelector("#pu-mae-base").textContent = metricK(polyurethane.base.mae_k);
-  document.querySelector("#pu-mae-tuned").textContent = metricK(polyurethane.fine_tuned.mae_k);
+  document.querySelector("#pu-mae-tuned").textContent = metricK(polyurethane.pu_weighted_refit.mae_k);
   document.querySelector("#general-mae-delta").textContent = `${generalChange >= 0 ? "+" : ""}${generalChange.toFixed(1)} K`;
   document.querySelector("#pu-test-count").textContent = `${polyurethane.base.records} unusual polyurethane records`;
   document.querySelector("#dataset-count").textContent = `${card.dataset.polyurethane_records} polyurethane records`;
-  document.querySelector("#pu-result").textContent = puChange < -0.5
-    ? `Improved the sealed test by ${Math.abs(puChange).toFixed(1)} K`
-    : puChange > 0.5
-      ? `Worsened the sealed test by ${puChange.toFixed(1)} K`
-      : "No meaningful gain on the sealed test";
+  document.querySelector("#pu-result").textContent = formatPairedMaeChange(
+    classifyPairedMaeChange(polyurethane),
+  );
 
   const tgSummary = card.dataset.polyurethane_tg_k;
   defaultTgAnchor = Number(tgSummary.median);
@@ -469,7 +479,7 @@ async function loadModelCard() {
 }
 
 async function loadMigrationProxy() {
-  const response = await fetch(MIGRATION_PROXY_URL);
+  const response = await fetch(PALS_EVIDENCE_URL);
   if (!response.ok) throw new Error("Bundled PALS evidence is unavailable. Rebuild the static site.");
   palsProxyArtifact = await response.json();
 }

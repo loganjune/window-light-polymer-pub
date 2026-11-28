@@ -1,0 +1,177 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://window-light.local/schemas/polly-tg-model-card-v2.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "model", "dataset", "splits", "selection", "evaluation", "scientific_questions", "limitations", "reproducibility", "examples"],
+  "properties": {
+    "schema_version": {"const": 2},
+    "model": {
+      "type": "object",
+      "required": ["name", "family", "target", "unit", "features"],
+      "additionalProperties": false,
+      "properties": {
+        "name": {"const": "Polly Tg transfer baseline"},
+        "family": {"type": "string", "minLength": 1},
+        "target": {"const": "experimental glass-transition temperature"},
+        "unit": {"const": "K"},
+        "features": {"const": 28}
+      }
+    },
+    "dataset": {
+      "type": "object",
+      "required": ["name", "doi", "license", "md5", "records", "polyurethane_records", "polyurethane_sources", "polyurethane_reliability", "polyurethane_tg_k", "geometry_targets"],
+      "properties": {
+        "records": {"type": "integer", "minimum": 1},
+        "polyurethane_records": {"type": "integer", "minimum": 1},
+        "name": {"type": "string", "minLength": 1},
+        "doi": {"type": "string", "minLength": 1},
+        "license": {"type": "string", "minLength": 1},
+        "md5": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+        "polyurethane_sources": {"$ref": "#/$defs/countMap"},
+        "polyurethane_reliability": {"$ref": "#/$defs/countMap"},
+        "polyurethane_tg_k": {"$ref": "#/$defs/fiveNumberSummary"},
+        "geometry_targets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["available", "missing"],
+          "properties": {
+            "available": {"const": false},
+            "missing": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}}
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "splits": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["general_train", "general_guard", "general_audit", "polyurethane_train", "polyurethane_validation", "polyurethane_descriptor_tail_holdout", "polyurethane_descriptor_tail_rule"],
+      "properties": {
+        "general_train": {"type": "integer", "minimum": 1},
+        "general_guard": {"type": "integer", "minimum": 1},
+        "general_audit": {"type": "integer", "minimum": 1},
+        "polyurethane_train": {"type": "integer", "minimum": 1},
+        "polyurethane_validation": {"type": "integer", "minimum": 1},
+        "polyurethane_descriptor_tail_holdout": {"type": "integer", "minimum": 1},
+        "polyurethane_descriptor_tail_rule": {"type": "string", "minLength": 1}
+      }
+    },
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base_alpha", "polyurethane_weight", "general_guard_degradation_ceiling", "candidates"],
+      "properties": {
+        "base_alpha": {"type": "number", "exclusiveMinimum": 0},
+        "polyurethane_weight": {"type": "number", "minimum": 0},
+        "general_guard_degradation_ceiling": {"type": "number", "minimum": 0},
+        "candidates": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/candidate"}}
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "required": ["polyurethane_descriptor_tail_holdout", "general_polymer_audit"],
+      "additionalProperties": false,
+      "properties": {
+        "polyurethane_descriptor_tail_holdout": {"$ref": "#/$defs/comparison"},
+        "general_polymer_audit": {"$ref": "#/$defs/comparison"}
+      }
+    },
+    "scientific_questions": {
+      "type": "object",
+      "required": ["meaningful_downstream_task", "disorder_and_unusual_conditions", "physical_stability", "sample_reweighting_tradeoff", "reproducibility"],
+      "additionalProperties": false,
+      "properties": {
+        "meaningful_downstream_task": {"type": "string", "minLength": 1},
+        "disorder_and_unusual_conditions": {"type": "string", "minLength": 1},
+        "physical_stability": {"type": "string", "minLength": 1},
+        "sample_reweighting_tradeoff": {"type": "string", "minLength": 1},
+        "reproducibility": {"type": "string", "minLength": 1}
+      }
+    },
+    "limitations": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+    "reproducibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["command", "python", "numpy", "scikit_learn", "split_seed", "bootstrap_seed", "bootstrap_draws"],
+      "properties": {
+        "command": {"const": "window-light-polymer-train"},
+        "python": {"type": "string", "minLength": 1},
+        "numpy": {"type": "string", "minLength": 1},
+        "scikit_learn": {"type": "string", "minLength": 1},
+        "split_seed": {"type": "string", "minLength": 1},
+        "bootstrap_seed": {"type": "integer"},
+        "bootstrap_draws": {"type": "integer", "minimum": 100}
+      }
+    },
+    "examples": {"type": "array", "items": {"$ref": "#/$defs/example"}}
+  },
+  "$defs": {
+    "countMap": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "integer", "minimum": 1}
+    },
+    "fiveNumberSummary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["minimum", "first_quartile", "median", "third_quartile", "maximum"],
+      "properties": {
+        "minimum": {"type": "number"},
+        "first_quartile": {"type": "number"},
+        "median": {"type": "number"},
+        "third_quartile": {"type": "number"},
+        "maximum": {"type": "number"}
+      }
+    },
+    "metrics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["records", "mae_k", "rmse_k", "r2"],
+      "properties": {
+        "records": {"type": "integer", "minimum": 1},
+        "mae_k": {"type": "number", "minimum": 0},
+        "rmse_k": {"type": "number", "minimum": 0},
+        "r2": {"type": "number"}
+      }
+    },
+    "comparison": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base", "pu_weighted_refit", "mae_change_k", "mae_change_95_ci_k"],
+      "properties": {
+        "base": {"$ref": "#/$defs/metrics"},
+        "pu_weighted_refit": {"$ref": "#/$defs/metrics"},
+        "mae_change_k": {"type": "number"},
+        "mae_change_95_ci_k": {
+          "type": "array",
+          "prefixItems": [{"type": "number"}, {"type": "number"}],
+          "minItems": 2,
+          "maxItems": 2
+        }
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["polyurethane_weight", "allowed", "pu_validation", "general_guard"],
+      "properties": {
+        "polyurethane_weight": {"type": "number", "minimum": 0},
+        "allowed": {"type": "boolean"},
+        "pu_validation": {"$ref": "#/$defs/metrics"},
+        "general_guard": {"$ref": "#/$defs/metrics"}
+      }
+    },
+    "example": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["psmiles", "truth_k", "base_prediction_k", "pu_weighted_prediction_k"],
+      "properties": {
+        "psmiles": {"type": "string", "minLength": 1},
+        "truth_k": {"type": "number"},
+        "base_prediction_k": {"type": "number"},
+        "pu_weighted_prediction_k": {"type": "number"}
+      }
+    }
+  }
+}

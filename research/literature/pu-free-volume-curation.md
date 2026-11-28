@@ -6,15 +6,15 @@ Status: curated evidence set v3. It contains 63 traceable records, including 39 
 
 | Polly family | Target topology | Best evidence in this pass | Current readiness |
 | --- | --- | --- | --- |
-| Polyether | Linear thermoplastic | Three PTMG-rich segmented-PU PALS/WVP series; two commercial polyether-PU NO diffusion datasets | Temperature-resolved PALS surrogate and transport validation ready; an independent non-PEG-blended replication is still needed |
+| Polyether | Linear thermoplastic | Three PTMG-rich segmented-PU PALS/WVP series; two commercial polyether-PU NO diffusion datasets | Temperature-resolved PALS evidence plus family-level transport context; not matched transport validation; an independent non-PEG-blended replication is still needed |
 | Polyester | Linear thermoplastic | Independent amorphous polybutylene-adipate TPU PALS series with 17 digitized temperatures, plus reported endpoints for a second PBA-PU | Temperature-resolved PALS surrogate ready below the source's 300 K reliability boundary; not connected-opening ready |
-| Polycaprolactone | Linear thermoplastic | PCL-PU PALS radius endpoints from 140-350 K; independent PCL-PU PALS/WVP study | Coarse PALS surrogate ready, not connected-opening ready |
-| Polycarbonate | Linear/commercial PU | Bionate 80A NO diffusion at 298 and 310 K | Downstream transport check ready; no direct PCU PALS temperature curve found |
+| Polycaprolactone | Linear thermoplastic | PCL-PU PALS radius endpoints from 140-350 K; independent PCL-PU PALS/WVP study | Two observations are displayed without interpolation across the reported transition; not connected-opening ready |
+| Polycarbonate | Linear/commercial PU | Bionate 80A NO diffusion at 298 and 310 K | Family-level transport context only; no direct polycarbonate-PU PALS temperature curve found |
 | Polyether | Crosslinked | PPO/PCL urethane/urea PALS series at 298, 310 and 324 K; qualitative plasticized crosslinked-polyether PALS study | Mixed-chemistry surrogate only; a neat crosslinked-polyether series is still required |
 
 ## What was curated
 
-The machine-readable staging dataset is [`pu-free-volume-evidence.jsonl`](./pu-free-volume-evidence.jsonl), governed by [`pu-free-volume-evidence.schema.json`](./pu-free-volume-evidence.schema.json). Every observation records its source, chemistry family, topology, condition, extraction method, and whether it can be used as a POLLY-MAP opening label or only as transport validation.
+The machine-readable staging dataset is [`pu-free-volume-evidence.jsonl`](./pu-free-volume-evidence.jsonl), governed by [`pu-free-volume-evidence.schema.json`](./pu-free-volume-evidence.schema.json). The build now executes that schema for every record. Every observation records its source, chemistry family, topology, condition, extraction method, and whether it is only a local-cavity surrogate or separate transport context. None of the current PALS records is eligible as a connected-opening training label.
 
 Key numeric observations:
 
@@ -58,8 +58,12 @@ This matters because the PPO/PCL study found only a weak relationship between to
 
 1. Plot a **PALS spherical-equivalent cavity diameter** evidence layer for polyether, polyester, PCL, and the mixed crosslinked PPO/PCL material, with a visible surrogate label and source-specific reliability boundary.
 2. Add the polyether and polycarbonate NO diffusion values as a separate downstream-validation panel.
-3. Obtain the licensed figures from Wang et al. (2004) as an independent matched-family replication, digitize all three 30 wt% hard-segment curves, and keep the raw pixel calibration plus uncertainty.
+3. Obtain the licensed figures from Wang et al. (2004) as an independent matched-family replication, digitize all three 30 wt% hard-segment curves, and keep the raw pixel calibration, source-image checksum, axis transform, extracted points, software version, and uncertainty.
 4. Commission or locate a neat crosslinked PPO/PPG polyurethane PALS temperature series with full formulation, crosslink density, and replicate uncertainty.
 5. Generate MD probe-accessibility curves for the same formulations, then calibrate PALS local-hole measures against connected probe-accessible openings before training POLLY-MAP.
 
 Until steps 3-5 are complete, the honest output is a literature evidence chart, not a calibrated additive-leaching predictor.
+
+## Digitization reproducibility debt
+
+The current figure-derived records preserve source, figure locator, and digitization tolerance, but the original pixel calibration projects were not archived. The numeric table is reproducible as committed data, while exact independent redigitization from the original figures is not yet reproducible. Future figure extraction must archive a source-image checksum, image dimensions, axis calibration, point coordinates, extraction software/version, operator/date, and exported table. Existing points should not be described as independently redigitizable until those materials are recovered or recreated.
