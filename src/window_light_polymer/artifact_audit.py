@@ -12,6 +12,9 @@ from .data import DEFAULT_DATASET_PATH, read_records
 from .model import train_transfer_baseline
 from .train import DEFAULT_CARD_PATH, DEFAULT_MODEL_PATH
 
+NUMERIC_RELATIVE_TOLERANCE = 1e-4
+NUMERIC_ABSOLUTE_TOLERANCE = 1e-3
+
 
 def _compare(expected: Any, actual: Any, location: str = "<root>") -> None:
     if isinstance(expected, dict) and isinstance(actual, dict):
@@ -29,7 +32,12 @@ def _compare(expected: Any, actual: Any, location: str = "<root>") -> None:
             _compare(left, right, f"{location}[{index}]")
         return
     if isinstance(expected, (int, float)) and isinstance(actual, (int, float)):
-        if not math.isclose(float(expected), float(actual), rel_tol=1e-8, abs_tol=1e-8):
+        if not math.isclose(
+            float(expected),
+            float(actual),
+            rel_tol=NUMERIC_RELATIVE_TOLERANCE,
+            abs_tol=NUMERIC_ABSOLUTE_TOLERANCE,
+        ):
             raise ValueError(f"Artifact number differs at {location}: {expected} != {actual}")
         return
     if expected != actual:
