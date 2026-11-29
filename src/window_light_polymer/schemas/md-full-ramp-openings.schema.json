@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/window-light-polymer/md-full-ramp-openings.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "analysis_date",
+    "status",
+    "source",
+    "physical_stability",
+    "uncertainty",
+    "systems",
+    "crosslink_endpoint_comparison",
+    "probe_size_interpretation",
+    "migration_literature_comparison",
+    "fit_boundary",
+    "claim_boundary"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "analysis_date": {"type": "string", "format": "date"},
+    "status": {"const": "exploratory_descriptive_model; physical_stability_failed"},
+    "source": {
+      "type": "object",
+      "required": ["doi", "connected_opening_method", "temperatures_per_crosslink_endpoint", "sampled_frames"],
+      "properties": {
+        "doi": {"const": "10.5281/zenodo.21986975"},
+        "temperatures_per_crosslink_endpoint": {"const": 17},
+        "sampled_frames": {"const": 102}
+      }
+    },
+    "physical_stability": {
+      "type": "object",
+      "required": ["status", "finding"],
+      "properties": {"status": {"const": "failed"}, "finding": {"type": "string", "minLength": 80}}
+    },
+    "uncertainty": {
+      "type": "object",
+      "required": ["temporal", "grid_resolution", "independent_cells"],
+      "properties": {
+        "grid_resolution": {
+          "type": "object",
+          "required": ["observations", "observed_lower_bound_range_a", "interpretation"],
+          "properties": {
+            "observations": {"type": "array", "minItems": 3, "maxItems": 3},
+            "observed_lower_bound_range_a": {"type": "number", "exclusiveMinimum": 0}
+          }
+        }
+      }
+    },
+    "systems": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "crosslink_density_percent",
+          "physical_stability_eligible",
+          "independent_network_realizations_per_condition",
+          "temporally_correlated_frames_per_temperature",
+          "temperature_points",
+          "packing_temperature_points",
+          "overall_all_axis_percolating_frame_fraction_by_probe_diameter_a"
+        ],
+        "properties": {
+          "crosslink_density_percent": {"enum": [20, 100]},
+          "physical_stability_eligible": {"type": "boolean"},
+          "independent_network_realizations_per_condition": {"const": 1},
+          "temporally_correlated_frames_per_temperature": {"const": 3},
+          "temperature_points": {"type": "array", "minItems": 17, "maxItems": 17},
+          "packing_temperature_points": {"type": "array", "minItems": 17, "maxItems": 17}
+        }
+      }
+    },
+    "crosslink_endpoint_comparison": {
+      "type": "object",
+      "required": ["confirmatory_inference_allowed", "reason", "paired_descriptive_differences"],
+      "properties": {
+        "confirmatory_inference_allowed": {"const": false},
+        "paired_descriptive_differences": {"type": "array", "minItems": 17, "maxItems": 17}
+      }
+    },
+    "probe_size_interpretation": {"type": "object"},
+    "migration_literature_comparison": {
+      "type": "object",
+      "required": ["curated_observations", "matched_quantitative_validation_available", "finding"],
+      "properties": {
+        "curated_observations": {"const": 15},
+        "matched_quantitative_validation_available": {"const": false}
+      }
+    },
+    "fit_boundary": {"type": "string", "minLength": 80},
+    "claim_boundary": {"type": "string", "minLength": 80}
+  }
+}

@@ -20,6 +20,7 @@ class StaticSiteTests(unittest.TestCase):
             self.assertIn("./data/polly-tg-model-card.json", script)
             self.assertIn("./data/polly-pals-evidence.json", script)
             self.assertIn("./data/scientific-validation-status.json", script)
+            self.assertIn("./data/md-full-ramp-openings.json", script)
             self.assertTrue((output / "web_logic.mjs").exists())
             self.assertNotIn('fetch("/api/', script)
 
@@ -28,16 +29,23 @@ class StaticSiteTests(unittest.TestCase):
             validation = json.loads(
                 (output / "data" / "scientific-validation-status.json").read_text(encoding="utf-8")
             )
+            md_openings = json.loads(
+                (output / "data" / "md-full-ramp-openings.json").read_text(encoding="utf-8")
+            )
             self.assertEqual(model_card["dataset"]["polyurethane_records"], 123)
             self.assertEqual(proxy["data"]["numeric_surrogate_points"], 39)
             physical = next(row for row in validation["checks"] if row["check_id"] == "physical_stability")
             self.assertEqual(physical["status"], "failed")
+            self.assertEqual(md_openings["source"]["sampled_frames"], 102)
+            self.assertEqual(md_openings["physical_stability"]["status"], "failed")
 
     def test_build_requires_both_artifacts(self):
         with tempfile.TemporaryDirectory() as temporary_directory:
             missing = Path(temporary_directory) / "missing.json"
             with self.assertRaisesRegex(ValueError, "Model card not found"):
                 build_static_site(Path(temporary_directory) / "site", model_card_path=missing)
+            with self.assertRaisesRegex(ValueError, "MD connected-opening artifact not found"):
+                build_static_site(Path(temporary_directory) / "site", md_openings_path=missing)
 
     def test_build_cleanly_replaces_stale_output(self):
         with tempfile.TemporaryDirectory() as temporary_directory:

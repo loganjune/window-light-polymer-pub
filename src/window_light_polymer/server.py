@@ -24,12 +24,15 @@ WEB_ASSETS = frozenset({"index.html", "styles.css", "app.js", "web_logic.mjs"})
 DEFAULT_MODEL_CARD_PATH = Path("artifacts/polly-tg-model-card.json")
 DEFAULT_PALS_EVIDENCE_PATH = Path("artifacts/polly-pals-evidence.json")
 DEFAULT_VALIDATION_STATUS_PATH = Path("research/scientific-validation-status.json")
+DEFAULT_MD_OPENINGS_PATH = Path("artifacts/md-full-ramp-openings.json")
 MODEL_CARD_DATA_ROUTE = "/data/polly-tg-model-card.json"
 PALS_EVIDENCE_DATA_ROUTE = "/data/polly-pals-evidence.json"
 VALIDATION_STATUS_DATA_ROUTE = "/data/scientific-validation-status.json"
+MD_OPENINGS_DATA_ROUTE = "/data/md-full-ramp-openings.json"
 MODEL_CARD_SCHEMA = "polly-tg-model-card.schema.json"
 PALS_EVIDENCE_SCHEMA = "polly-pals-evidence.schema.json"
 VALIDATION_STATUS_SCHEMA = "scientific-validation-status.schema.json"
+MD_OPENINGS_SCHEMA = "md-full-ramp-openings.schema.json"
 
 
 def validate_bundled_artifact(value: Any, schema_name: str, source: Path) -> None:
@@ -45,7 +48,11 @@ def validate_bundled_artifact(value: Any, schema_name: str, source: Path) -> Non
         raise ValueError(f"Artifact schema validation failed for {source} at {location}: {error.message}")
 
 
-def health_payload(model_ready: bool = False, pals_evidence_ready: bool = False) -> dict[str, Any]:
+def health_payload(
+    model_ready: bool = False,
+    pals_evidence_ready: bool = False,
+    md_openings_ready: bool = False,
+) -> dict[str, Any]:
     """Return a small, stable readiness record for local preview tooling."""
 
     return {
@@ -55,6 +62,7 @@ def health_payload(model_ready: bool = False, pals_evidence_ready: bool = False)
         "mode": "educational structure explorer",
         "model_ready": model_ready,
         "pals_evidence_ready": pals_evidence_ready,
+        "md_openings_ready": md_openings_ready,
     }
 
 
@@ -99,15 +107,28 @@ def load_validation_status(path: Path | None) -> dict[str, Any] | None:
     return value
 
 
+def load_md_openings(path: Path | None) -> dict[str, Any] | None:
+    if path is None or not path.exists():
+        return None
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Could not load MD openings artifact {path}: {exc}") from exc
+    validate_bundled_artifact(value, MD_OPENINGS_SCHEMA, path)
+    return value
+
+
 def make_handler(
     model_card_path: Path | None = DEFAULT_MODEL_CARD_PATH,
     pals_evidence_path: Path | None = DEFAULT_PALS_EVIDENCE_PATH,
     validation_status_path: Path | None = DEFAULT_VALIDATION_STATUS_PATH,
+    md_openings_path: Path | None = DEFAULT_MD_OPENINGS_PATH,
 ):
     web_root = files("window_light_polymer").joinpath("web")
     model_card = load_model_card(model_card_path)
     pals_evidence = load_pals_evidence(pals_evidence_path)
     validation_status = load_validation_status(validation_status_path)
+    md_openings = load_md_openings(md_openings_path)
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "WindowLightPolymer/0.1"
@@ -154,8 +175,21 @@ def make_handler(
                 else:
                     self.send_json(validation_status)
                 return
+            if path == MD_OPENINGS_DATA_ROUTE:
+                if md_openings is None:
+                    self.send_json(
+                        {"error": "MD connected-opening artifact unavailable."},
+                        HTTPStatus.SERVICE_UNAVAILABLE,
+                    )
+                else:
+                    self.send_json(md_openings)
+                return
             if path == "/api/health":
-                self.send_json(health_payload(model_card is not None, pals_evidence is not None))
+                self.send_json(health_payload(
+                    model_card is not None,
+                    pals_evidence is not None,
+                    md_openings is not None,
+                ))
                 return
             if path == "/api/model-card":
                 if model_card is None:
@@ -174,6 +208,15 @@ def make_handler(
                     )
                 else:
                     self.send_json(pals_evidence)
+                return
+            if path == "/api/md-openings":
+                if md_openings is None:
+                    self.send_json(
+                        {"error": "MD connected-opening artifact unavailable."},
+                        HTTPStatus.SERVICE_UNAVAILABLE,
+                    )
+                else:
+                    self.send_json(md_openings)
                 return
 
             asset_name = resolve_asset(path)
@@ -199,6 +242,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--model-card", type=Path, default=DEFAULT_MODEL_CARD_PATH)
     parser.add_argument("--pals-evidence", type=Path, default=DEFAULT_PALS_EVIDENCE_PATH)
     parser.add_argument("--validation-status", type=Path, default=DEFAULT_VALIDATION_STATUS_PATH)
+    parser.add_argument("--md-openings", type=Path, default=DEFAULT_MD_OPENINGS_PATH)
     return parser
 
 
@@ -206,7 +250,7 @@ def main() -> None:
     args = build_parser().parse_args()
     server = ThreadingHTTPServer(
         (args.host, args.port),
-        make_handler(args.model_card, args.pals_evidence, args.validation_status),
+        make_handler(args.model_card, args.pals_evidence, args.validation_status, args.md_openings),
     )
     print(f"Window Light Polymer: http://{args.host}:{args.port}")
     try:
