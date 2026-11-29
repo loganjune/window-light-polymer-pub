@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "updated": "2026-11-28",
-  "status": "source_assets_recovered_calibration_projects_missing",
+  "status": "calibration_projects_reconstructed_and_audited",
   "redistribution_policy": "Checksums, dimensions, and provenance metadata may be public; downloaded papers and extracted source images remain outside both Git repositories unless their licenses are reviewed for redistribution.",
   "source_documents": [
     {
@@ -35,7 +35,7 @@
       "sha256": "2da7adcc920349d5683c433c587aaf21c74ba23c14d716cb3ffe38557a9c5e7e",
       "image_dimensions_px": [1500, 1500],
       "covered_figure_locators": ["Figure 4"],
-      "provenance_note": "Recovered from the prior private curation workspace; extraction software and the original pixel selections were not recorded.",
+      "provenance_note": "Recovered from the prior private curation workspace; a new independent pixel-calibration project is committed and machine-audited.",
       "availability": "private_workspace_not_redistributed"
     },
     {
@@ -66,10 +66,5 @@
       "availability": "private_workspace_not_redistributed"
     }
   ],
-  "missing_calibration_metadata": [
-    "axis_calibration_pixels",
-    "selected_point_pixels",
-    "extraction_software_version",
-    "operator_and_date"
-  ]
+  "missing_calibration_metadata": []
 }

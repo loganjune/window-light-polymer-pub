@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-11-28",
+  "source_id": "pinto-2026-crosslinked-pu-md",
+  "archive": {"name": "CROSSLINKED_PU.zip", "md5": "95915b6be1ab42263050449010c43a75"},
+  "current_status": "registered_not_downloaded",
+  "scope": {
+    "crosslink_density_percent": [20, 40, 60, 80, 100],
+    "temperature_ramp_endpoints": [20, 100],
+    "independent_source_studies": 1
+  },
+  "temperature_ramp": [50.15, 75.15, 100.15, 125.15, 150.15, 175.15, 200.15, 225.15, 250.15, 275.15, 300.15, 325.15, 350.15, 375.15, 400.15, 425.15, 450.15],
+  "acceptance_checks": [
+    {"check_id": "inventory", "criterion": "Every analyzed coordinate, topology, and trajectory file is inventoried with a cryptographic checksum.", "status": "pending_archive_analysis"},
+    {"check_id": "trajectory_integrity", "criterion": "Frame counts, atom counts, time ordering, periodic cells, and finite coordinates are consistent across each trajectory.", "status": "pending_archive_analysis"},
+    {"check_id": "physical_stability", "criterion": "Density remains finite and plausible, bonded geometry has no catastrophic excursions, and no unrecoverable atom overlaps occur.", "status": "pending_archive_analysis"},
+    {"check_id": "structural_reproduction", "criterion": "Density, radial-distribution functions, and reported temperature trends are reproduced before deriving free-volume labels.", "status": "pending_archive_analysis"},
+    {"check_id": "thermal_endpoint_reproduction", "criterion": "The 20 and 100 percent crosslinked temperature ramps are analyzed independently with trajectory-level uncertainty.", "status": "pending_archive_analysis"},
+    {"check_id": "connected_opening_sensitivity", "criterion": "Probe radius, grid resolution, periodic connectivity, and transient-path lifetime sensitivity are reported.", "status": "pending_archive_analysis"},
+    {"check_id": "grouped_evaluation", "criterion": "Complete trajectories and network realizations, never random frames, define evaluation groups.", "status": "pending_archive_analysis"}
+  ],
+  "claim_boundary": "Passing this single-study pilot can support a crosslinked-polyether computational case study; it cannot establish transfer to polyester, polycaprolactone, polycarbonate, or independent laboratories, and it cannot validate additive leaching without matched diffusion, partition, and migrated-mass data."
+}

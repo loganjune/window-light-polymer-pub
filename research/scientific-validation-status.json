@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-11-28",
+  "model_scope": "Current Tg benchmark, PALS local-cavity display, and uncalibrated POLLY-MAP research scaffold; not a validated leaching model.",
+  "checks": [
+    {
+      "check_id": "downstream_task",
+      "question": "Does it work on a chemically meaningful downstream task?",
+      "status": "not_tested",
+      "finding": "A real TDA/MDA migration study is curated, but it has no matched connected-opening trajectory and therefore cannot validate Polly's geometric proxy.",
+      "evidence": ["research/literature/pu-diamine-migration-evidence.json"],
+      "remaining_requirement": "Obtain matched formulation, temperature, geometry, diffusion or opening, partition, and migrated-mass observations."
+    },
+    {
+      "check_id": "disorder_and_unusual_conditions",
+      "question": "Does it generalize to disorder and unusual conditions?",
+      "status": "partial",
+      "finding": "A deterministic descriptor-tail Tg holdout exists, but it is not a disorder, laboratory-held-out, or chemistry-family-held-out test.",
+      "evidence": ["artifacts/polly-tg-model-card.json"],
+      "remaining_requirement": "Run family-, laboratory-, morphology-, and trajectory-held-out tests including amorphous disorder and out-of-range conditions."
+    },
+    {
+      "check_id": "physical_stability",
+      "question": "Does it remain physically stable?",
+      "status": "not_tested",
+      "finding": "No atomistic trajectory has been downloaded or analyzed; the executable MD pilot protocol defines but does not claim the stability checks.",
+      "evidence": ["research/md-pilot-protocol.json"],
+      "remaining_requirement": "Checksum and analyze the registered archive, reproduce density and structural observables, and test multiple independent cells."
+    },
+    {
+      "check_id": "regime_tradeoff",
+      "question": "Does fine-tuning improve one regime while damaging another?",
+      "status": "partial",
+      "finding": "Polyurethane reweighting was tested against a sealed general-polymer guard, but paired bootstrap intervals include zero for both changes.",
+      "evidence": ["artifacts/polly-tg-model-card.json"],
+      "remaining_requirement": "Repeat with independent formulation-level family and laboratory splits before claiming an improvement or absence of damage."
+    },
+    {
+      "check_id": "reproducibility",
+      "question": "Can someone else reproduce every test?",
+      "status": "partial",
+      "finding": "Code, schemas, model artifacts, source hashes, and 35 reconstructed plot points are auditable; large MD analysis and independent laboratory tests do not yet exist.",
+      "evidence": ["research/literature/pals-redigitization-projects.json", "research/external-evidence.json", ".github/workflows/ci.yml"],
+      "remaining_requirement": "Archive analyzed MD derivatives and environment details, then add independently produced experimental validation with raw replicate data."
+    }
+  ],
+  "overall_conclusion": "The repository now answers two questions partially and records three unresolved validation boundaries without upgrading proxies into evidence. It remains an exploratory, reproducible research scaffold rather than a validated additive-leaching predictor."
+}

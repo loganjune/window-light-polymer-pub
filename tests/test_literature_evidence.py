@@ -106,15 +106,8 @@ class LiteratureEvidenceTests(unittest.TestCase):
                 any(locator in record["extraction"]["locator"] for locator in covered),
                 f"No recovered source figure for {record['record_id']}",
             )
-        self.assertEqual(
-            {
-                "axis_calibration_pixels",
-                "selected_point_pixels",
-                "extraction_software_version",
-                "operator_and_date",
-            },
-            set(manifest["missing_calibration_metadata"]),
-        )
+        self.assertEqual("calibration_projects_reconstructed_and_audited", manifest["status"])
+        self.assertEqual([], manifest["missing_calibration_metadata"])
 
 
 if __name__ == "__main__":

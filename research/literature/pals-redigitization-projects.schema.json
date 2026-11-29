@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/window-light-polymer/pals-redigitization-projects.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "updated", "method", "projects"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "updated": {"type": "string", "format": "date"},
+    "method": {"type": "string", "minLength": 20},
+    "projects": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["project_id", "source_id", "figure", "source_image_sha256", "image_dimensions_px", "software", "operator_date", "axis_calibration", "x_tolerance", "points"],
+        "properties": {
+          "project_id": {"type": "string", "minLength": 3},
+          "source_id": {"type": "string", "minLength": 3},
+          "figure": {"type": "string", "minLength": 3},
+          "source_image_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "image_dimensions_px": {"type": "array", "prefixItems": [{"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}], "minItems": 2, "maxItems": 2},
+          "software": {"type": "string", "minLength": 3},
+          "operator_date": {"type": "string", "format": "date"},
+          "axis_calibration": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["x", "y"],
+            "properties": {
+              "x": {"$ref": "#/$defs/axis"},
+              "y": {"$ref": "#/$defs/axis"}
+            }
+          },
+          "x_tolerance": {"type": "number", "minimum": 0},
+          "points": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/point"}}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "axis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["unit", "pixel_1", "value_1", "pixel_2", "value_2", "scale"],
+      "properties": {
+        "unit": {"type": "string", "minLength": 1},
+        "pixel_1": {"type": "number"},
+        "value_1": {"type": "number"},
+        "pixel_2": {"type": "number"},
+        "value_2": {"type": "number"},
+        "scale": {"const": "linear"}
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_id", "x_px", "y_px"],
+      "properties": {
+        "record_id": {"type": "string", "minLength": 3},
+        "x_px": {"type": "number", "minimum": 0},
+        "y_px": {"type": "number", "minimum": 0}
+      }
+    }
+  }
+}
