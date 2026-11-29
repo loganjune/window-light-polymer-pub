@@ -9,6 +9,7 @@ const SVG_NS = "http://www.w3.org/2000/svg";
 const MODEL_CARD_URL = new URL("./data/polly-tg-model-card.json", document.baseURI);
 const PALS_EVIDENCE_URL = new URL("./data/polly-pals-evidence.json", document.baseURI);
 const VALIDATION_STATUS_URL = new URL("./data/scientific-validation-status.json", document.baseURI);
+const MD_OPENINGS_URL = new URL("./data/md-full-ramp-openings.json", document.baseURI);
 
 const modes = {
   thermoplastic: {
@@ -97,6 +98,17 @@ const linkedPalsSelection = document.querySelector("#linked-pals-selection");
 const curveSelectionTitle = document.querySelector("#curve-selection-title");
 const curveSelectionDetail = document.querySelector("#curve-selection-detail");
 const validationStatusBody = document.querySelector("#validation-status-body");
+const mdOpeningPlot = document.querySelector("#md-opening-plot");
+const mdChartDescription = document.querySelector("#md-chart-svg-description");
+const mdChartSummary = document.querySelector("#md-chart-summary");
+const mdProbeBars = document.querySelector("#md-probe-bars");
+const mdResultHeading = document.querySelector("#md-result-heading");
+const mdResultCopy = document.querySelector("#md-result-copy");
+const mdFailureCopy = document.querySelector("#md-failure-copy");
+const mdMethodCopy = document.querySelector("#md-method-copy");
+const mdGridSensitivity = document.querySelector("#md-grid-sensitivity");
+const mdReplication = document.querySelector("#md-replication");
+const mdExternalComparison = document.querySelector("#md-external-comparison");
 
 let polyurethaneTgAnchor = null;
 let defaultTgAnchor = null;
@@ -478,6 +490,101 @@ function updateThermalProxy() {
   renderSourceLinks(curve);
 }
 
+function formatProbePercent(value) {
+  const percent = Number(value) * 100;
+  return `${Number.isInteger(percent) ? percent.toFixed(0) : percent.toFixed(1)}%`;
+}
+
+function renderMdOpeningChart(cl20, cl100) {
+  const chart = { left: 76, right: 692, top: 34, bottom: 304, minimum: 0.5, maximum: 1.5 };
+  const temperatures = cl20.temperature_points.map((point) => Number(point.temperature_k));
+  const minimumTemperature = Math.min(...temperatures);
+  const maximumTemperature = Math.max(...temperatures);
+  const x = (value) => chart.left + (value - minimumTemperature) / (maximumTemperature - minimumTemperature) * (chart.right - chart.left);
+  const y = (value) => chart.bottom - (value - chart.minimum) / (chart.maximum - chart.minimum) * (chart.bottom - chart.top);
+  const nodes = [];
+
+  [0.5, 0.75, 1.0, 1.25, 1.5].forEach((tick) => {
+    nodes.push(svg("line", { x1: chart.left, y1: y(tick), x2: chart.right, y2: y(tick), class: "md-grid-line" }));
+    nodes.push(svg("text", { x: chart.left - 12, y: y(tick) + 4, "text-anchor": "end" }, `${tick.toFixed(2).replace(/0+$/, "").replace(/\.$/, "")} Å`));
+  });
+  cl20.temperature_points.forEach((point, index) => {
+    if (index % 4 !== 0 && index !== cl20.temperature_points.length - 1) return;
+    const tickX = x(Number(point.temperature_k));
+    nodes.push(svg("line", { x1: tickX, y1: chart.top, x2: tickX, y2: chart.bottom, class: "md-grid-line" }));
+    nodes.push(svg("text", { x: tickX, y: chart.bottom + 24, "text-anchor": "middle" }, `${Math.round(point.temperature_k)} K`));
+  });
+  nodes.push(svg("line", { x1: chart.left, y1: chart.top, x2: chart.left, y2: chart.bottom, class: "md-axis-line" }));
+  nodes.push(svg("line", { x1: chart.left, y1: chart.bottom, x2: chart.right, y2: chart.bottom, class: "md-axis-line" }));
+  nodes.push(svg("text", { x: (chart.left + chart.right) / 2, y: 354, "text-anchor": "middle" }, "temperature (K)"));
+  nodes.push(svg("text", { transform: "translate(18 170) rotate(-90)", "text-anchor": "middle" }, "minimum-axis lower bound (Å)"));
+
+  const systemPoints = (system) => system.temperature_points.map((point) => ({
+    x: x(Number(point.temperature_k)),
+    y: y(Number(point.median_lower_bound_diameter_a)),
+  }));
+  const cl20Points = systemPoints(cl20);
+  const cl100Points = systemPoints(cl100);
+  nodes.push(svg("path", { d: chartPath(cl20Points), class: "md-cl20-path" }));
+  nodes.push(svg("path", { d: chartPath(cl100Points), class: "md-cl100-path" }));
+  cl20Points.forEach((point) => nodes.push(svg("circle", { cx: point.x, cy: point.y, r: 4, class: "md-cl20-point" })));
+  cl100Points.forEach((point) => nodes.push(svg("circle", { cx: point.x, cy: point.y, r: 3.5, class: "md-cl100-point" })));
+  mdOpeningPlot.replaceChildren(...nodes);
+}
+
+function renderMdOpenings(artifact) {
+  const cl20 = artifact.systems.find((system) => Number(system.crosslink_density_percent) === 20);
+  const cl100 = artifact.systems.find((system) => Number(system.crosslink_density_percent) === 100);
+  if (!cl20 || !cl100) throw new Error("The MD artifact does not contain both CL20 and CL100 ramps.");
+  renderMdOpeningChart(cl20, cl100);
+
+  const cl20First = cl20.temperature_points[0];
+  const cl20Last = cl20.temperature_points[cl20.temperature_points.length - 1];
+  const cl100First = cl100.temperature_points[0];
+  const cl100Last = cl100.temperature_points[cl100.temperature_points.length - 1];
+  mdChartDescription.textContent = `CL20 and diagnostic CL100 median minimum-axis connected-opening lower bounds from ${cl20First.temperature_k.toFixed(2)} to ${cl20Last.temperature_k.toFixed(2)} kelvin.`;
+  mdChartSummary.textContent = `CL20 rises from ${cl20First.median_lower_bound_diameter_a.toFixed(3)} Å at ${Math.round(cl20First.temperature_k)} K to ${cl20Last.median_lower_bound_diameter_a.toFixed(3)} Å at ${Math.round(cl20Last.temperature_k)} K. CL100 runs from ${cl100First.median_lower_bound_diameter_a.toFixed(3)} to ${cl100Last.median_lower_bound_diameter_a.toFixed(3)} Å, but remains diagnostic because its stability check failed.`;
+
+  const probeFractions = Object.entries(cl20.overall_all_axis_percolating_frame_fraction_by_probe_diameter_a)
+    .sort(([left], [right]) => Number(left) - Number(right));
+  mdProbeBars.replaceChildren(...probeFractions.map(([diameter, fraction]) => {
+    const row = document.createElement("div");
+    const label = document.createElement("span");
+    const track = document.createElement("div");
+    const fill = document.createElement("i");
+    const value = document.createElement("strong");
+    row.className = "md-probe-row";
+    label.textContent = `${Number(diameter).toFixed(2)} Å`;
+    track.className = "md-probe-track";
+    fill.className = "md-probe-fill";
+    fill.style.width = `${Math.max(0, Math.min(100, Number(fraction) * 100))}%`;
+    track.append(fill);
+    value.textContent = formatProbePercent(fraction);
+    row.append(label, track, value);
+    return row;
+  }));
+
+  mdResultHeading.textContent = "The stable-eligible CL20 bound grew across the temperature ramp.";
+  mdResultCopy.textContent = `The median conservative lower bound increased from ${cl20First.median_lower_bound_diameter_a.toFixed(3)} to ${cl20Last.median_lower_bound_diameter_a.toFixed(3)} Å between ${cl20First.temperature_k.toFixed(2)} and ${cl20Last.temperature_k.toFixed(2)} K. The line is a descriptive ramp in one simulated chemistry—not a trained cross-chemistry prediction. CL100 follows a similar descriptive trend, but no confirmatory crosslink-density inference is allowed.`;
+  mdFailureCopy.textContent = artifact.physical_stability.finding;
+
+  const grid = artifact.uncertainty.grid_resolution;
+  const gridObservations = grid.observations
+    .map((observation) => `${observation.requested_grid_spacing_nm.toFixed(3).replace(/0+$/, "").replace(/\.$/, "")} nm → ${observation.minimum_axis_lower_diameter_a.toFixed(3)} Å`)
+    .join("; ");
+  mdMethodCopy.textContent = `Atoms are represented by half their Lennard-Jones sigma on a periodic six-neighbour clearance grid. A path must cross x, y, and z; the reported scalar is the smallest axis-specific lower bound.`;
+  mdGridSensitivity.textContent = `${gridObservations}. The ${grid.observed_lower_bound_range_a.toFixed(3)} Å spread is material, so the 0.05 nm production results are lower bounds—not converged pore diameters or confidence intervals.`;
+  mdReplication.textContent = `${artifact.uncertainty.temporal} ${artifact.uncertainty.independent_cells}`;
+  const literature = artifact.migration_literature_comparison;
+  mdExternalComparison.textContent = `${literature.curated_observations} migration observations are curated, but matched quantitative validation is unavailable. ${literature.finding}`;
+}
+
+async function loadMdOpenings() {
+  const response = await fetch(MD_OPENINGS_URL);
+  if (!response.ok) throw new Error("Bundled MD connected-opening data are unavailable. Rebuild the static site.");
+  renderMdOpenings(await response.json());
+}
+
 async function loadModelCard() {
   const response = await fetch(MODEL_CARD_URL);
   if (!response.ok) throw new Error("Bundled model data are unavailable. Rebuild the static site.");
@@ -600,6 +707,15 @@ async function initializeModels() {
     cell.textContent = error.message;
     row.append(cell);
     validationStatusBody.append(row);
+  }
+  try {
+    await loadMdOpenings();
+  } catch (error) {
+    mdChartSummary.textContent = error.message;
+    mdProbeBars.textContent = error.message;
+    mdResultHeading.textContent = "MD result unavailable";
+    mdResultCopy.textContent = error.message;
+    mdFailureCopy.textContent = error.message;
   }
   configureThermalRange();
   updateThermalProxy();

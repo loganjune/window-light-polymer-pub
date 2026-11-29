@@ -101,7 +101,7 @@ Open <http://127.0.0.1:4175>.
 
 ## Build the static research preview
 
-Polly can be published without a Python server. The static build executes packaged Draft 2020-12 JSON Schemas and bundles the Tg model card and literature PALS evidence alongside the browser assets:
+Polly can be published without a Python server. The static build executes packaged Draft 2020-12 JSON Schemas and bundles the Tg model card, literature PALS evidence, scientific validation status, and full-ramp MD connected-opening artifact alongside the browser assets:
 
 ```bash
 window-light-polymer-static-build --output _site

@@ -6,6 +6,7 @@ from pathlib import Path
 
 from window_light_polymer.server import (
     health_payload,
+    load_md_openings,
     load_model_card,
     load_pals_evidence,
     load_validation_status,
@@ -24,9 +25,11 @@ class ServerTests(unittest.TestCase):
         self.assertTrue(payload["ready"])
         self.assertFalse(payload["model_ready"])
         self.assertFalse(payload["pals_evidence_ready"])
+        self.assertFalse(payload["md_openings_ready"])
 
         self.assertTrue(health_payload(model_ready=True)["model_ready"])
         self.assertTrue(health_payload(pals_evidence_ready=True)["pals_evidence_ready"])
+        self.assertTrue(health_payload(md_openings_ready=True)["md_openings_ready"])
 
     def test_home_page_contains_both_polyurethane_families(self):
         page = files("window_light_polymer").joinpath("web", "index.html").read_text()
@@ -63,7 +66,9 @@ class ServerTests(unittest.TestCase):
         self.assertIn("04</span><strong>POLLY OPENINGS", page)
         self.assertIn("Connected-opening analysis", page)
         self.assertIn("PHYSICAL STABILITY", page)
-        self.assertIn("md-full-ramp-openings-report.md", page)
+        self.assertIn("md-full-ramp-opening-report.md", page)
+        self.assertIn("md-opening-chart", page)
+        self.assertIn("md-probe-bars", page)
         self.assertNotIn("SERIOUS MODELING · ON DECK", page)
 
     def test_structure_linked_pals_panel_precedes_fixed_tg_benchmark(self):
@@ -92,6 +97,13 @@ class ServerTests(unittest.TestCase):
         self.assertIsNotNone(status)
         physical = next(row for row in status["checks"] if row["check_id"] == "physical_stability")
         self.assertEqual(physical["status"], "failed")
+
+    def test_md_openings_is_loadable_and_preserves_failed_stability(self):
+        artifact = load_md_openings(PROJECT_ROOT / "artifacts" / "md-full-ramp-openings.json")
+        self.assertIsNotNone(artifact)
+        self.assertEqual(artifact["physical_stability"]["status"], "failed")
+        self.assertEqual(artifact["source"]["sampled_frames"], 102)
+        self.assertEqual(len(artifact["systems"]), 2)
 
     def test_artifact_schema_rejects_a_structurally_incomplete_card(self):
         with tempfile.TemporaryDirectory() as directory:

@@ -342,15 +342,47 @@
           <article><span>SAMPLED FRAMES</span><strong>102</strong><small>Three final-window frames per trajectory</small></article>
           <article class="md-failure"><span>PHYSICAL STABILITY</span><strong>FAILED</strong><small>Persistent CL100 topology/coordinate bond mismatch</small></article>
         </div>
+        <div class="md-failure-detail" role="note">
+          <strong>Why CL100 failed</strong>
+          <p id="md-failure-copy">Loading the recorded topology/coordinate finding…</p>
+        </div>
+
+        <div class="md-results-grid">
+          <section class="md-chart-panel" aria-labelledby="md-chart-title">
+            <div class="md-panel-heading">
+              <div>
+                <p class="eyebrow">MEASURED RAMP</p>
+                <h3 id="md-chart-title">Temperature vs connected-opening lower bound</h3>
+              </div>
+              <div class="md-chart-legend" aria-label="Chart legend">
+                <span><i class="cl20-line" aria-hidden="true"></i>CL20 · eligible</span>
+                <span><i class="cl100-line" aria-hidden="true"></i>CL100 · diagnostic only</span>
+              </div>
+            </div>
+            <svg id="md-opening-chart" viewBox="0 0 720 360" role="img" aria-labelledby="md-chart-svg-title md-chart-svg-description">
+              <title id="md-chart-svg-title">MD temperature ramp connected-opening lower bounds</title>
+              <desc id="md-chart-svg-description">Loading the validated MD connected-opening artifact.</desc>
+              <g id="md-opening-plot"></g>
+            </svg>
+            <p id="md-chart-summary" class="md-chart-summary">Loading the validated 17-temperature ramps…</p>
+          </section>
+
+          <section class="md-probe-panel" aria-labelledby="md-probe-title">
+            <p class="eyebrow">PROBE-SIZE SENSITIVITY · CL20</p>
+            <h3 id="md-probe-title">Fraction of frames with an all-axis path</h3>
+            <div id="md-probe-bars" class="md-probe-bars" aria-live="polite">Loading probe fractions…</div>
+            <p class="md-probe-note">
+              A frame counts only when the conservative path crosses all three cell axes. Zero observed 1.50 Å paths does
+              not prove that a similarly sized molecule cannot migrate.
+            </p>
+          </section>
+        </div>
 
         <div class="md-evidence">
           <div>
-            <p class="eyebrow">WHAT WAS TESTED</p>
-            <h3>Temperature, probe size, and crosslink density.</h3>
-            <p>
-              The completed ramp measures static connected-opening lower bounds and carries the CL100 anomaly through
-              every summary. A three-grid sensitivity check also found material resolution dependence.
-            </p>
+            <p class="eyebrow">WHAT THE RAMP FOUND</p>
+            <h3 id="md-result-heading">Loading the measured trend…</h3>
+            <p id="md-result-copy">Reading the machine-validated MD artifact.</p>
           </div>
           <div class="md-boundary">
             <p class="eyebrow">WHAT IT CANNOT CLAIM</p>
@@ -359,10 +391,33 @@
               migrated mass, leaching, exposure, or safety. CL100 is not eligible as a stability-qualified training label.
             </p>
             <div class="md-links">
-              <a href="https://github.com/loganjune/window-light-polymer-pub/blob/main/research/md-full-ramp-openings-report.md" target="_blank" rel="noreferrer">Read the MD report</a>
+              <a href="https://github.com/loganjune/window-light-polymer-pub/blob/main/research/md-full-ramp-opening-report.md" target="_blank" rel="noreferrer">Read the MD report</a>
               <a href="https://github.com/loganjune/window-light-polymer-pub/blob/main/artifacts/md-full-ramp-openings.json" target="_blank" rel="noreferrer">Inspect the machine-readable artifact</a>
             </div>
           </div>
+        </div>
+
+        <div class="md-method-grid">
+          <article>
+            <span>METHOD</span>
+            <h3>What “opening” means here</h3>
+            <p id="md-method-copy">Loading method details…</p>
+          </article>
+          <article>
+            <span>NUMERICAL SENSITIVITY</span>
+            <h3>Grid resolution materially changes the bound</h3>
+            <p id="md-grid-sensitivity">Loading the three-grid check…</p>
+          </article>
+          <article>
+            <span>REPLICATION LIMIT</span>
+            <h3>One network cell per condition</h3>
+            <p id="md-replication">Loading uncertainty limits…</p>
+          </article>
+          <article>
+            <span>EXTERNAL COMPARISON</span>
+            <h3>Migration records are not matched validation</h3>
+            <p id="md-external-comparison">Loading the literature comparison…</p>
+          </article>
         </div>
       </section>
 
