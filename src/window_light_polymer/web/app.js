@@ -1,5 +1,6 @@
 import {
   classifyPairedMaeChange,
+  diameterChartDomain,
   evaluateSizeComparison,
   formatPairedMaeChange,
   formatSizeComparison,
@@ -82,6 +83,7 @@ const additiveLineLabel = document.querySelector("#additive-line-label");
 const temperatureCursor = document.querySelector("#temperature-cursor");
 const temperaturePoint = document.querySelector("#temperature-point");
 const evidencePoints = document.querySelector("#evidence-points");
+const diameterTickLabels = [...document.querySelectorAll("[data-diameter-tick]")];
 const temperatureMinLabel = document.querySelector("#temperature-min-label");
 const temperatureTgLabel = document.querySelector("#temperature-tg-label");
 const temperatureMaxLabel = document.querySelector("#temperature-max-label");
@@ -92,6 +94,9 @@ const thermalBoundaryCopy = document.querySelector("#thermal-boundary-copy");
 const diameterYLabel = document.querySelector("#diameter-y-label");
 const thermalSvgDescription = document.querySelector("#thermal-svg-description");
 const mapSourceLinks = document.querySelector("#map-source-links");
+const linkedPalsSelection = document.querySelector("#linked-pals-selection");
+const curveSelectionTitle = document.querySelector("#curve-selection-title");
+const curveSelectionDetail = document.querySelector("#curve-selection-detail");
 
 let polyurethaneTgAnchor = null;
 let defaultTgAnchor = null;
@@ -346,16 +351,42 @@ function updateThermalProxy() {
   const additiveSize = Math.min(12, Math.max(2, Number(additiveSizeInput.value) || 5));
   const minimumTemperature = Number(temperatureSlider.min);
   const maximumTemperature = Number(temperatureSlider.max);
-  const chart = { left: 78, right: 680, top: 40, bottom: 300, minimumOpening: 2, maximumOpening: 12 };
+  const curve = selectedProxyCurve();
+  const diameterDomain = diameterChartDomain(curve);
+  const chart = {
+    left: 78,
+    right: 680,
+    top: 40,
+    bottom: 300,
+    minimumOpening: diameterDomain.minimum,
+    maximumOpening: diameterDomain.maximum,
+  };
   const x = (value) => chart.left + (value - minimumTemperature) / (maximumTemperature - minimumTemperature) * (chart.right - chart.left);
   const y = (value) => chart.bottom - (value - chart.minimumOpening) / (chart.maximumOpening - chart.minimumOpening) * (chart.bottom - chart.top);
   const additiveY = y(additiveSize);
-  const curve = selectedProxyCurve();
+  const additiveBelowAxis = additiveSize < chart.minimumOpening;
+  const additiveAboveAxis = additiveSize > chart.maximumOpening;
+  const displayedAdditiveY = Math.max(chart.top, Math.min(chart.bottom, additiveY));
+  const selectionTitle = `${modes[state.mode].family} · ${segmentFamilies[state.segment].label}`;
+  linkedPalsSelection.textContent = selectionTitle;
+  curveSelectionTitle.textContent = selectionTitle;
+  curveSelectionDetail.textContent = curve
+    ? `Matched literature series: ${curve.label}`
+    : "No matched numeric PALS curve is available for this selection.";
+  diameterTickLabels.forEach((label, index) => {
+    const value = diameterDomain.ticks[index];
+    label.textContent = `${value.toFixed(2).replace(/\.00$/, "").replace(/(\.\d)0$/, "$1")}${index === diameterTickLabels.length - 1 ? " Å" : ""}`;
+  });
   additiveSizeOutput.textContent = `${additiveSize.toFixed(1)} Å`;
-  additiveLine.setAttribute("y1", String(additiveY));
-  additiveLine.setAttribute("y2", String(additiveY));
-  additiveLineLabel.setAttribute("y", String(Math.max(chart.top + 14, Math.min(chart.bottom - 6, additiveY - 8))));
-  additiveLineLabel.textContent = `${additiveSize.toFixed(1)} Å size reference`;
+  additiveLine.setAttribute("y1", String(displayedAdditiveY));
+  additiveLine.setAttribute("y2", String(displayedAdditiveY));
+  additiveLine.classList.toggle("offscale", additiveBelowAxis || additiveAboveAxis);
+  additiveLineLabel.setAttribute("y", String(Math.max(chart.top + 14, Math.min(chart.bottom - 8, displayedAdditiveY - 8))));
+  additiveLineLabel.textContent = additiveBelowAxis
+    ? `${additiveSize.toFixed(1)} Å reference ↓ below axis`
+    : additiveAboveAxis
+      ? `${additiveSize.toFixed(1)} Å reference ↑ above axis`
+      : `${additiveSize.toFixed(1)} Å size reference`;
 
   if (!curve) {
     temperatureOutput.textContent = "No evidence";
@@ -373,7 +404,7 @@ function updateThermalProxy() {
     tgLabel.textContent = "Tg for this selection";
     tgAnchor.textContent = "Not reported for this selection";
     openingLabel.textContent = "PALS local-cavity observation now";
-    diameterYLabel.textContent = "PALS local-cavity diameter (Å)";
+    diameterYLabel.textContent = "diameter (Å) · adaptive axis";
     thermalSvgDescription.textContent = "No matched temperature-resolved PALS evidence is available for this selection.";
     mapStatusTitle.textContent = "No matched PALS evidence";
     mapStatusCopy.textContent = "Polly does not invent a fallback curve. Add a traceable matched series before making a temperature comparison.";
@@ -440,8 +471,8 @@ function updateThermalProxy() {
   const reproducibility = palsProxyArtifact.reproducibility;
   const excluded = Number(curve.excluded_observations_from_live_interpolation || 0);
   const seriesCount = Array.isArray(curve.available_series) ? curve.available_series.length : 1;
-  diameterYLabel.textContent = "PALS local-cavity diameter (Å)";
-  thermalSvgDescription.textContent = "Literature PALS spherical-equivalent local-cavity observations with a user-supplied size reference.";
+  diameterYLabel.textContent = "diameter (Å) · adaptive axis";
+  thermalSvgDescription.textContent = "Literature PALS spherical-equivalent local-cavity observations and a user-supplied size reference on an adaptive shared diameter axis.";
   mapStatusTitle.textContent = "Literature PALS observations are shown";
   mapStatusCopy.textContent = `${curve.points.length} accepted observations · ${curve.label}. Evidence set: ${evidence.numeric_surrogate_points} numeric PALS observations, ${evidence.independent_polymer_series} polymer series, ${evidence.independent_surrogate_sources} independent papers. ${curve.display_mode === "observations_only" ? "The series is too sparse for interpolation, so only reported endpoints are drawn. " : "Lines between observations are display interpolation, not model predictions. "}${seriesCount > 1 ? `${seriesCount} matched series are kept separate; Polly displays the most temperature-resolved one and uses recorded curation priority only to break ties. ` : ""}${excluded ? `${excluded} higher-temperature observations are retained for audit but excluded under the authors' reliability warning. ` : ""}${reproducibility?.exact_independent_redigitization_ready ? "" : "Legacy digitized points retain locators and tolerances, but their pixel-calibration projects were not archived."}`;
   thermalBoundaryCopy.textContent = "A PALS spherical-equivalent local cavity and an additive effective diameter are not automatically comparable transport quantities. This visual comparison does not establish connectivity, diffusion, partitioning, migrated mass, leaching, or safety.";

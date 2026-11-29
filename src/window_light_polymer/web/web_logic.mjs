@@ -66,6 +66,35 @@ export function formatSizeComparison(result, minimumTemperature, maximumTemperat
   return "Not available · no matched evidence";
 }
 
+export function diameterChartDomain(curve) {
+  const points = Array.isArray(curve?.points) ? curve.points : [];
+  const values = [];
+  for (const point of points) {
+    const diameter = Number(point.diameter_a);
+    if (!Number.isFinite(diameter)) continue;
+    const reportedUncertainty = Number(point.diameter_uncertainty_a);
+    const uncertainty = Number.isFinite(reportedUncertainty) ? Math.abs(reportedUncertainty) : 0;
+    values.push(diameter - uncertainty, diameter + uncertainty);
+  }
+  if (!values.length) {
+    return { minimum: 2, maximum: 12, ticks: [2, 4.5, 7, 9.5, 12] };
+  }
+
+  const rawMinimum = Math.min(...values);
+  const rawMaximum = Math.max(...values);
+  const rawSpan = rawMaximum - rawMinimum;
+  const padding = Math.max(0.15, rawSpan * 0.1);
+  let minimum = Math.floor((rawMinimum - padding) * 10) / 10;
+  let maximum = Math.ceil((rawMaximum + padding) * 10) / 10;
+  if (maximum - minimum < 1) {
+    const centre = (minimum + maximum) / 2;
+    minimum = Math.floor((centre - 0.5) * 10) / 10;
+    maximum = Math.ceil((centre + 0.5) * 10) / 10;
+  }
+  const ticks = Array.from({ length: 5 }, (_, index) => minimum + (maximum - minimum) * index / 4);
+  return { minimum, maximum, ticks };
+}
+
 export function classifyPairedMaeChange(evaluation) {
   const change = Number(evaluation?.mae_change_k);
   const interval = evaluation?.mae_change_95_ci_k;
