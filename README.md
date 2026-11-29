@@ -55,6 +55,16 @@ The scaffold rejects fewer than ten independent groups, inconsistent polymer/gro
 
 The browser loads a separate **literature PALS local-cavity evidence layer**. The evidence set has 63 traceable records, including 39 numeric observations from 4 independent papers and 7 polymer series. Polly keeps papers and formulations separate. It displays 23 accepted observations by default: 5 from a specific PTMG/PEG polyether TPU, 13 from one amorphous polyester TPU below the authors' 300 K reliability boundary, 2 PCL-PU endpoints, and 3 mixed crosslinked PPO/PCL observations. The PCL-PU endpoints are not interpolated across their reported transition. Four higher-temperature polyester observations remain auditable but excluded. Polycarbonate-PU has no matched curve, so Polly displays no estimate rather than inventing a fallback. The PALS evidence is never passed to the connected-opening trainer.
 
+### Registered external evidence
+
+The machine-validated [external evidence registry](research/external-evidence.json) now records two concrete next-step sources: an open 25.1 GB atomistic crosslinked-PU trajectory deposit (five crosslink densities and a 17-temperature ramp) and a time-resolved TDA/MDA migration study in flexible polyether PU foams. Their access state, limitations, and archive checksums are explicit. Neither source is silently treated as training data: the trajectories have not been downloaded or converted into validated connected-opening labels, and the migration figures have not been extracted into censored numeric records.
+
+```bash
+window-light-polymer-external-evidence-audit
+# After a manual archive download:
+window-light-polymer-external-evidence-audit --archive-dir path/to/archives
+```
+
 ```bash
 window-light-polymer-literature-proxy
 
@@ -97,6 +107,7 @@ issue template so data suggestions and scientific criticism remain reproducible 
 python -m unittest discover -s tests -v
 node --test tests/web_logic.test.mjs
 window-light-polymer-artifact-audit
+window-light-polymer-external-evidence-audit
 ```
 
 CI uses the same hash-locked environment, pins GitHub Actions to immutable release commits, reruns both test suites, and retrains the Tg artifact from the checksummed source before accepting a change.
@@ -113,6 +124,7 @@ src/window_light_polymer/migration_train.py POLLY-MAP training command
 src/window_light_polymer/literature_proxy.py curated PALS evidence artifact builder
 src/window_light_polymer/static_site.py schema-validated static-site packager
 src/window_light_polymer/artifact_audit.py train-from-source artifact comparison
+src/window_light_polymer/external_evidence.py external-source registry and archive checksum audit
 src/window_light_polymer/predict.py descriptor-level Tg inference command
 src/window_light_polymer/web/       interactive structure explorer
 artifacts/                           model coefficients and complete model card

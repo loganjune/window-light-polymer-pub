@@ -23,10 +23,11 @@ git status --short
 .venv/bin/python -m unittest discover -s tests -v
 node --test tests/web_logic.test.mjs
 PYTHONPATH=src .venv/bin/python -m window_light_polymer.artifact_audit
+PYTHONPATH=src .venv/bin/python -m window_light_polymer.external_evidence
 .venv/bin/window-light-polymer
 ```
 
-Expected local regression result at this revision: **36 Python tests and 4 Node browser-logic tests pass**. The artifact audit retrains the explicitly converged LSQR Tg benchmark from the checksummed source and compares it with the committed model and model card, allowing only documented `1e-6` relative/`1e-5` absolute numeric tolerance for cross-platform linear-algebra noise.
+Expected local regression result at this revision: **39 Python tests and 4 Node browser-logic tests pass**. The artifact audit retrains the explicitly converged LSQR Tg benchmark from the checksummed source and compares it with the committed model and model card, allowing only documented `1e-6` relative/`1e-5` absolute numeric tolerance for cross-platform linear-algebra noise. The external-evidence audit executes its schema and can checksum any manually downloaded registered archives; it never auto-downloads the 25.1 GB MD deposit.
 
 ## What is implemented
 
@@ -38,6 +39,7 @@ Expected local regression result at this revision: **36 Python tests and 4 Node 
 - Direct DOI/source links in the evidence panel.
 - Descriptor-level Tg inference through `window-light-polymer-predict`; it requires all 28 precomputed descriptors and is not formulation-level inference.
 - Hash-locked dependencies, immutable GitHub Action commits, executed JSON Schema checks, Python tests, Node browser-logic tests, and a staged clean static-site build.
+- A schema-validated external-evidence registry for a crosslinked-PU atomistic MD deposit and a time-resolved PU-foam diamine migration study. They are registered leads, not Polly training labels.
 
 ## Corrections made after executive review
 
@@ -72,6 +74,8 @@ The default live series are formulation-specific:
 - Polycarbonate-PU: no matched temperature-resolved PALS series; no curve is shown.
 
 PALS estimates local spherical-equivalent cavities. It does not establish a sample-spanning connected path. A serious migration model still needs validated connected-pore metrics, independent MD cells or experiments, additive/probe diffusion, partitioning, and measured migrated mass under defined geometry and boundary conditions.
+
+One suitable external atomistic trajectory deposit is now registered with official archive checksums but is not downloaded or analyzed. One experimental migrated-mass paper is registered but its censored time series is not yet source-faithfully extracted. These discoveries narrow the next work; they do not close the validation gaps.
 
 ## Public/private rule
 

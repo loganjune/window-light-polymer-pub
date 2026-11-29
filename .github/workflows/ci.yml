@@ -28,9 +28,10 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Run browser-logic regression checks
         run: node --test tests/web_logic.test.mjs
-      - name: Reproduce committed Tg artifacts
+      - name: Reproduce artifacts and validate external evidence registry
         run: |
           window-light-polymer-fetch
           window-light-polymer-artifact-audit
+          window-light-polymer-external-evidence-audit
       - name: Build schema-validated static site
         run: window-light-polymer-static-build --output _site

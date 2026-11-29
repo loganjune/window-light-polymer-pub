@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/window-light-polymer/external-evidence.schema.json",
+  "title": "Polly external evidence registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["registry_version", "updated", "scope_statement", "sources"],
+  "properties": {
+    "registry_version": {"const": "1.0"},
+    "updated": {"type": "string", "format": "date"},
+    "scope_statement": {"type": "string", "minLength": 20},
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/source"}
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id", "title", "evidence_type", "doi", "url", "license",
+        "access", "verified_on", "relevance", "training_status", "limitations"
+      ],
+      "properties": {
+        "source_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]+$"},
+        "title": {"type": "string", "minLength": 5},
+        "evidence_type": {
+          "enum": ["atomistic_md_trajectories", "experimental_migration_study"]
+        },
+        "doi": {"type": "string", "pattern": "^10\\.[0-9]{4,9}/\\S+$"},
+        "url": {"type": "string", "format": "uri"},
+        "license": {"type": "string", "minLength": 3},
+        "access": {"enum": ["open_download", "open_article"]},
+        "verified_on": {"type": "string", "format": "date"},
+        "relevance": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 5}
+        },
+        "training_status": {
+          "enum": ["registered_not_downloaded", "registered_not_extracted"]
+        },
+        "limitations": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"type": "string", "minLength": 10}
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "md5"],
+            "properties": {
+              "name": {"type": "string", "pattern": "^[^/]+$"},
+              "md5": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+              "size_display": {"type": "string", "minLength": 3}
+            }
+          }
+        },
+        "study_details": {
+          "type": "object",
+          "additionalProperties": {"type": ["string", "number", "boolean"]}
+        }
+      }
+    }
+  }
+}

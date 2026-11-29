@@ -23,6 +23,7 @@ window-light-polymer-migration-train = "window_light_polymer.migration_train:mai
 window-light-polymer-literature-proxy = "window_light_polymer.literature_proxy_train:main"
 window-light-polymer-static-build = "window_light_polymer.static_site:main"
 window-light-polymer-artifact-audit = "window_light_polymer.artifact_audit:main"
+window-light-polymer-external-evidence-audit = "window_light_polymer.external_evidence:main"
 window-light-polymer-predict = "window_light_polymer.predict:main"
 
 [tool.setuptools.packages.find]
