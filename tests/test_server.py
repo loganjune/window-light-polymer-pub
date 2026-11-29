@@ -4,7 +4,13 @@ import tempfile
 from importlib.resources import files
 from pathlib import Path
 
-from window_light_polymer.server import health_payload, load_model_card, load_pals_evidence, resolve_asset
+from window_light_polymer.server import (
+    health_payload,
+    load_model_card,
+    load_pals_evidence,
+    load_validation_status,
+    resolve_asset,
+)
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -57,6 +63,12 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(evidence["data"]["displayed_points"], 23)
         self.assertEqual(evidence["data"]["numeric_surrogate_points"], 39)
         self.assertEqual(evidence["target"], "PALS spherical-equivalent local cavity diameter")
+
+    def test_validation_status_is_loadable_and_records_failure(self):
+        status = load_validation_status(PROJECT_ROOT / "research" / "scientific-validation-status.json")
+        self.assertIsNotNone(status)
+        physical = next(row for row in status["checks"] if row["check_id"] == "physical_stability")
+        self.assertEqual(physical["status"], "failed")
 
     def test_artifact_schema_rejects_a_structurally_incomplete_card(self):
         with tempfile.TemporaryDirectory() as directory:

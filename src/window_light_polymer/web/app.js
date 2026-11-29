@@ -1,15 +1,14 @@
 import {
   classifyPairedMaeChange,
   diameterChartDomain,
-  evaluateSizeComparison,
   formatPairedMaeChange,
-  formatSizeComparison,
   interpolateEvidence,
 } from "./web_logic.mjs";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
 const MODEL_CARD_URL = new URL("./data/polly-tg-model-card.json", document.baseURI);
 const PALS_EVIDENCE_URL = new URL("./data/polly-pals-evidence.json", document.baseURI);
+const VALIDATION_STATUS_URL = new URL("./data/scientific-validation-status.json", document.baseURI);
 
 const modes = {
   thermoplastic: {
@@ -97,6 +96,7 @@ const mapSourceLinks = document.querySelector("#map-source-links");
 const linkedPalsSelection = document.querySelector("#linked-pals-selection");
 const curveSelectionTitle = document.querySelector("#curve-selection-title");
 const curveSelectionDetail = document.querySelector("#curve-selection-detail");
+const validationStatusBody = document.querySelector("#validation-status-body");
 
 let polyurethaneTgAnchor = null;
 let defaultTgAnchor = null;
@@ -426,14 +426,13 @@ function updateThermalProxy() {
     return { x: x(value), y: y(sampleOpenings[index].diameter - sampleOpenings[index].uncertainty) };
   });
   const currentOpening = openingAt(temperature);
-  const comparison = evaluateSizeComparison(curve, additiveSize);
   const cursorX = x(temperature);
 
   temperatureOutput.textContent = metricK(temperature);
   openingNow.textContent = currentOpening
     ? `${currentOpening.diameter.toFixed(2)} Å · ${curve.display_mode === "piecewise_linear" ? "PALS display interpolation" : "reported observation"}`
     : "Not observed at this temperature";
-  sizeCrossing.textContent = formatSizeComparison(comparison, minimumTemperature, maximumTemperature);
+  sizeCrossing.textContent = "No transport threshold can be inferred from a local-cavity/size overlay";
   openingCurve.setAttribute("d", middle.length > 1 ? chartPath(middle) : "");
   openingBand.setAttribute("d", hasCompleteUncertainty ? `${chartPath(upper)} ${chartPath(lower).replace(/^M/, "L")} Z` : "");
   evidencePoints.replaceChildren(...curve.points.map((point) => svg("circle", {
@@ -515,6 +514,36 @@ async function loadMigrationProxy() {
   palsProxyArtifact = await response.json();
 }
 
+function renderValidationStatus(status) {
+  const labels = {
+    pass: ["Pass", "yes"],
+    partial: ["Partial", "partial"],
+    failed: ["Failed", "no"],
+    not_tested: ["Not tested", "no"],
+  };
+  validationStatusBody.replaceChildren(...status.checks.map((check) => {
+    const row = document.createElement("tr");
+    const question = document.createElement("td");
+    const stateCell = document.createElement("td");
+    const finding = document.createElement("td");
+    const [label, className] = labels[check.status];
+    const badge = document.createElement("span");
+    question.textContent = check.question;
+    badge.className = `evidence-status ${className}`;
+    badge.textContent = label;
+    stateCell.append(badge);
+    finding.textContent = check.finding;
+    row.append(question, stateCell, finding);
+    return row;
+  }));
+}
+
+async function loadValidationStatus() {
+  const response = await fetch(VALIDATION_STATUS_URL);
+  if (!response.ok) throw new Error("Bundled scientific validation status is unavailable.");
+  renderValidationStatus(await response.json());
+}
+
 modeButtons.forEach((button) => {
   button.addEventListener("click", () => {
     state.mode = button.dataset.mode;
@@ -560,6 +589,17 @@ async function initializeModels() {
   } catch (error) {
     palsProxyArtifact = null;
     mapStatusCopy.textContent = error.message;
+  }
+  try {
+    await loadValidationStatus();
+  } catch (error) {
+    validationStatusBody.replaceChildren();
+    const row = document.createElement("tr");
+    const cell = document.createElement("td");
+    cell.colSpan = 3;
+    cell.textContent = error.message;
+    row.append(cell);
+    validationStatusBody.append(row);
   }
   configureThermalRange();
   updateThermalProxy();

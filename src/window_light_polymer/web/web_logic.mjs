@@ -25,47 +25,6 @@ export function interpolateEvidence(curve, temperature) {
   return null;
 }
 
-export function evaluateSizeComparison(curve, additiveDiameter) {
-  const points = Array.isArray(curve?.points) ? curve.points : [];
-  if (!points.length) return { status: "unavailable" };
-  if (points[0].diameter_a >= additiveDiameter) {
-    return { status: "left_censored", upper_bound_k: points[0].temperature_k };
-  }
-  if (curve.display_mode !== "piecewise_linear") {
-    return { status: "not_estimated" };
-  }
-
-  for (let index = 1; index < points.length; index += 1) {
-    const left = points[index - 1];
-    const right = points[index];
-    if (left.diameter_a < additiveDiameter && right.diameter_a >= additiveDiameter) {
-      const denominator = right.diameter_a - left.diameter_a;
-      const fraction = denominator === 0 ? 1 : (additiveDiameter - left.diameter_a) / denominator;
-      return {
-        status: "interpolated",
-        temperature_k: left.temperature_k + fraction * (right.temperature_k - left.temperature_k),
-      };
-    }
-  }
-  return { status: "not_observed" };
-}
-
-export function formatSizeComparison(result, minimumTemperature, maximumTemperature) {
-  if (result.status === "left_censored") {
-    return `Already above at the lower evidence boundary; comparison threshold is ≤ ${Math.round(result.upper_bound_k)} K`;
-  }
-  if (result.status === "interpolated") {
-    return `≈ ${Math.round(result.temperature_k)} K · visual interpolation only`;
-  }
-  if (result.status === "not_estimated") {
-    return "Not estimated · observations are too sparse to interpolate";
-  }
-  if (result.status === "not_observed") {
-    return `Not observed from ${Math.round(minimumTemperature)}–${Math.round(maximumTemperature)} K`;
-  }
-  return "Not available · no matched evidence";
-}
-
 export function diameterChartDomain(curve) {
   const points = Array.isArray(curve?.points) ? curve.points : [];
   const values = [];

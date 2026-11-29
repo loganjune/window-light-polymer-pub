@@ -192,7 +192,7 @@
             <div class="thermal-facts">
               <div><span id="tg-label">Reported Tg for selected series</span><strong id="tg-anchor">Loading…</strong></div>
               <div><span id="opening-label">PALS local-cavity observation now</span><strong id="opening-now">Loading…</strong></div>
-              <div><span>Visual size comparison</span><strong id="size-crossing">Loading…</strong></div>
+              <div><span>Size-reference interpretation</span><strong id="size-crossing">No transport threshold can be inferred</strong></div>
             </div>
             <div class="method-alpha">
               <span>PALS EVIDENCE LAYER</span>
@@ -245,12 +245,8 @@
             <table class="evidence-table">
               <caption>What this first model can honestly answer</caption>
               <thead><tr><th>Scientific question</th><th>Status</th><th>Evidence</th></tr></thead>
-              <tbody>
-                <tr><td>Meaningful downstream task</td><td><span class="evidence-status partial">Partial</span></td><td>Held-out polyurethane Tg prediction</td></tr>
-                <tr><td>Disorder and unusual conditions</td><td><span class="evidence-status no">Not yet</span></td><td>Descriptor-tail holdout only; no physical disorder test</td></tr>
-                <tr><td>Physical stability</td><td><span class="evidence-status no">Not yet</span></td><td>No energy, force or dynamics model</td></tr>
-                <tr><td>Sample-reweighting tradeoff</td><td><span class="evidence-status yes">Measured</span></td><td>Sealed PU/general audits plus paired bootstrap intervals</td></tr>
-                <tr><td>Reproducibility</td><td><span class="evidence-status yes">Code-level</span></td><td>Locked dependencies, schemas, tests and train-from-source audit; legacy digitization projects remain missing</td></tr>
+              <tbody id="validation-status-body">
+                <tr><td colspan="3">Loading the machine-readable scientific validation record…</td></tr>
               </tbody>
             </table>
           </div>
@@ -267,10 +263,10 @@
         <div class="next-model">
           <p class="eyebrow">SERIOUS MODELING · ON DECK</p>
           <p>
-            The additive-migration model will plot a temperature-dependent distribution of accessible free-volume
-            openings and overlay a user-supplied additive diameter. DFT can parameterize interactions; molecular
-            dynamics must generate the opening and diffusion curves. Crossing the size line is only a geometric
-            screen—partitioning and transport time are still required to predict leaching.
+            A 34-trajectory crosslinked-polyether MD ramp now supplies an exploratory connected-opening diagnostic.
+            The CL100 endpoint failed a persistent topology/coordinate bond check, and a three-grid test showed material
+            resolution sensitivity. These static lower bounds are not stability-qualified training labels or a migration
+            result. Independent cells, transient pathways, diffusion, partitioning, and migrated-mass validation remain required.
           </p>
         </div>
       </section>

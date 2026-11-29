@@ -16,6 +16,20 @@ from scipy.spatial import cKDTree
 
 DALTON_PER_NM3_TO_G_PER_CM3 = 0.00166053906660
 PILOT_TEMPERATURES_K = {50.15, 300.15, 450.15}
+FULL_RAMP_TEMPERATURES_K = {50.15 + 25.0 * index for index in range(17)}
+
+
+def classify_temperature_scope(observed: set[tuple[int, float]]) -> tuple[bool, bool, str]:
+    """Classify a trajectory inventory without treating a full ramp as an incomplete pilot."""
+
+    pilot_expected = {(crosslink, temperature) for crosslink in (20, 100) for temperature in PILOT_TEMPERATURES_K}
+    full_ramp_expected = {
+        (crosslink, temperature) for crosslink in (20, 100) for temperature in FULL_RAMP_TEMPERATURES_K
+    }
+    pilot_complete = pilot_expected.issubset(observed)
+    full_temperature_ramp_complete = observed == full_ramp_expected
+    analysis_scope = "full_17_temperature_ramp" if full_temperature_ramp_complete else "six_trajectory_pilot"
+    return pilot_complete, full_temperature_ramp_complete, analysis_scope
 
 
 def sha256_file(path: Path) -> str:
@@ -295,8 +309,7 @@ def analyze_directory(input_root: Path, output_path: Path) -> dict[str, Any]:
         result["topology"] = topology_record
         trajectories.append(result)
     observed = {(item["crosslink_density_percent"], item["temperature_k"]) for item in trajectories}
-    expected = {(crosslink, temperature) for crosslink in (20, 100) for temperature in PILOT_TEMPERATURES_K}
-    pilot_complete = observed == expected
+    pilot_complete, full_temperature_ramp_complete, analysis_scope = classify_temperature_scope(observed)
     temperature_trends = {}
     for crosslink in (20, 100):
         rows = sorted(
@@ -362,6 +375,8 @@ def analyze_directory(input_root: Path, output_path: Path) -> dict[str, Any]:
             "bond_threshold_preregistered": False,
         },
         "pilot_complete": pilot_complete,
+        "full_temperature_ramp_complete": full_temperature_ramp_complete,
+        "analysis_scope": analysis_scope,
         "independent_source_studies": 1,
         "independent_trajectory_realizations_per_condition": 1,
         "trajectories": trajectories,
@@ -371,8 +386,8 @@ def analyze_directory(input_root: Path, output_path: Path) -> dict[str, Any]:
                 "check_id": "inventory",
                 "status": "pass" if pilot_complete else "partial",
                 "finding": (
-                    "All six selected trajectory members plus both topology and initial-structure pairs have SHA-256 "
-                    "records; ZIP members were CRC32-checked during selective extraction."
+                    f"All {len(trajectories)} analyzed trajectory members plus both topology and initial-structure "
+                    "pairs have SHA-256 records; ZIP members were CRC32-checked during selective extraction."
                 ),
             },
             {
@@ -417,7 +432,12 @@ def analyze_directory(input_root: Path, output_path: Path) -> dict[str, Any]:
             {
                 "check_id": "thermal_endpoint_reproduction",
                 "status": "partial" if pilot_complete else "not_tested",
-                "finding": "Three pilot temperatures were analyzed per endpoint; 17 temperatures are required for Tg fitting.",
+                "finding": (
+                    "All 17 supplied temperatures were analyzed at both crosslink endpoints; this is still partial "
+                    "because one network realization cannot establish a transferable Tg model."
+                    if full_temperature_ramp_complete
+                    else "Three pilot temperatures were analyzed per endpoint; 17 temperatures are required for Tg fitting."
+                ),
             },
             {
                 "check_id": "connected_opening_sensitivity",
@@ -431,7 +451,11 @@ def analyze_directory(input_root: Path, output_path: Path) -> dict[str, Any]:
             },
         ],
         "trend_boundary": (
-            "Three pilot temperatures can test pipeline behavior and broad direction only. The queued 17-temperature "
+            "The complete 17-temperature ramps support within-system descriptive trends only; one network realization "
+            "per condition cannot establish transferable thermal-transition uncertainty, and spacing remains a packing "
+            "diagnostic rather than a connected opening."
+            if full_temperature_ramp_complete
+            else "Three pilot temperatures can test pipeline behavior and broad direction only. The queued 17-temperature "
             "ramps are required for a thermal-transition fit; the spacing curve remains a packing diagnostic."
         ),
         "claim_boundary": (

@@ -1,0 +1,34 @@
+{
+  "schema_version": "0.1",
+  "analysis_date": "2026-11-29",
+  "reference": {
+    "source_doi": "10.5281/zenodo.21986975",
+    "system": "CL20",
+    "temperature_k": 300.15,
+    "trajectory_frame": 1250,
+    "time_ps": 250000.0,
+    "neighbour_count_for_surface_clearance": 16,
+    "atom_radius_definition": "one half of each GROMACS Lennard-Jones sigma",
+    "connectivity": "six-neighbour grid with periodic transverse boundaries",
+    "reporting_precision": "diameters rounded to 0.001 angstrom from the completed reruns"
+  },
+  "observations": [
+    {
+      "requested_grid_spacing_nm": 0.1,
+      "minimum_axis_lower_diameter_a": 0.552,
+      "maximum_center_sampling_error_a": 0.861
+    },
+    {
+      "requested_grid_spacing_nm": 0.05,
+      "minimum_axis_lower_diameter_a": 0.9,
+      "maximum_center_sampling_error_a": 0.432
+    },
+    {
+      "requested_grid_spacing_nm": 0.025,
+      "minimum_axis_lower_diameter_a": 1.074,
+      "maximum_center_sampling_error_a": 0.216
+    }
+  ],
+  "finding": "The minimum-axis lower bound changes materially as the grid is refined. The 0.05 nm production values are conservative grid lower bounds and are not numerically converged pore diameters.",
+  "claim_boundary": "This single-frame resolution check is a numerical sensitivity diagnostic, not a calibrated uncertainty interval and not evidence of diffusion, migration, leaching, exposure, or safety."
+}

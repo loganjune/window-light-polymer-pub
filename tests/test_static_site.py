@@ -19,13 +19,19 @@ class StaticSiteTests(unittest.TestCase):
             self.assertIn('src="./app.js"', page)
             self.assertIn("./data/polly-tg-model-card.json", script)
             self.assertIn("./data/polly-pals-evidence.json", script)
+            self.assertIn("./data/scientific-validation-status.json", script)
             self.assertTrue((output / "web_logic.mjs").exists())
             self.assertNotIn('fetch("/api/', script)
 
             model_card = json.loads((output / "data" / "polly-tg-model-card.json").read_text(encoding="utf-8"))
             proxy = json.loads((output / "data" / "polly-pals-evidence.json").read_text(encoding="utf-8"))
+            validation = json.loads(
+                (output / "data" / "scientific-validation-status.json").read_text(encoding="utf-8")
+            )
             self.assertEqual(model_card["dataset"]["polyurethane_records"], 123)
             self.assertEqual(proxy["data"]["numeric_surrogate_points"], 39)
+            physical = next(row for row in validation["checks"] if row["check_id"] == "physical_stability")
+            self.assertEqual(physical["status"], "failed")
 
     def test_build_requires_both_artifacts(self):
         with tempfile.TemporaryDirectory() as temporary_directory:

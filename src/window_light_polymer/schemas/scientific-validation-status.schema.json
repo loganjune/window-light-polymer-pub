@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/window-light-polymer/scientific-validation-status.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "updated", "model_scope", "checks", "overall_conclusion"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "updated": {"type": "string", "format": "date"},
+    "model_scope": {"type": "string", "minLength": 20},
+    "checks": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["check_id", "question", "status", "finding", "evidence", "remaining_requirement"],
+        "properties": {
+          "check_id": {"enum": ["downstream_task", "disorder_and_unusual_conditions", "physical_stability", "regime_tradeoff", "reproducibility"]},
+          "question": {"type": "string", "minLength": 15},
+          "status": {"enum": ["pass", "partial", "failed", "not_tested"]},
+          "finding": {"type": "string", "minLength": 20},
+          "evidence": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 3}},
+          "remaining_requirement": {"type": "string", "minLength": 20}
+        }
+      }
+    },
+    "overall_conclusion": {"type": "string", "minLength": 40}
+  }
+}

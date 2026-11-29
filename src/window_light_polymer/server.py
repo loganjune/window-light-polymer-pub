@@ -23,10 +23,13 @@ CONTENT_TYPES = {
 WEB_ASSETS = frozenset({"index.html", "styles.css", "app.js", "web_logic.mjs"})
 DEFAULT_MODEL_CARD_PATH = Path("artifacts/polly-tg-model-card.json")
 DEFAULT_PALS_EVIDENCE_PATH = Path("artifacts/polly-pals-evidence.json")
+DEFAULT_VALIDATION_STATUS_PATH = Path("research/scientific-validation-status.json")
 MODEL_CARD_DATA_ROUTE = "/data/polly-tg-model-card.json"
 PALS_EVIDENCE_DATA_ROUTE = "/data/polly-pals-evidence.json"
+VALIDATION_STATUS_DATA_ROUTE = "/data/scientific-validation-status.json"
 MODEL_CARD_SCHEMA = "polly-tg-model-card.schema.json"
 PALS_EVIDENCE_SCHEMA = "polly-pals-evidence.schema.json"
+VALIDATION_STATUS_SCHEMA = "scientific-validation-status.schema.json"
 
 
 def validate_bundled_artifact(value: Any, schema_name: str, source: Path) -> None:
@@ -85,13 +88,26 @@ def load_pals_evidence(path: Path | None) -> dict[str, Any] | None:
     return value
 
 
+def load_validation_status(path: Path | None) -> dict[str, Any] | None:
+    if path is None or not path.exists():
+        return None
+    try:
+        value = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"Could not load scientific validation status {path}: {exc}") from exc
+    validate_bundled_artifact(value, VALIDATION_STATUS_SCHEMA, path)
+    return value
+
+
 def make_handler(
     model_card_path: Path | None = DEFAULT_MODEL_CARD_PATH,
     pals_evidence_path: Path | None = DEFAULT_PALS_EVIDENCE_PATH,
+    validation_status_path: Path | None = DEFAULT_VALIDATION_STATUS_PATH,
 ):
     web_root = files("window_light_polymer").joinpath("web")
     model_card = load_model_card(model_card_path)
     pals_evidence = load_pals_evidence(pals_evidence_path)
+    validation_status = load_validation_status(validation_status_path)
 
     class Handler(BaseHTTPRequestHandler):
         server_version = "WindowLightPolymer/0.1"
@@ -128,6 +144,15 @@ def make_handler(
                     )
                 else:
                     self.send_json(pals_evidence)
+                return
+            if path == VALIDATION_STATUS_DATA_ROUTE:
+                if validation_status is None:
+                    self.send_json(
+                        {"error": "Scientific validation status unavailable."},
+                        HTTPStatus.SERVICE_UNAVAILABLE,
+                    )
+                else:
+                    self.send_json(validation_status)
                 return
             if path == "/api/health":
                 self.send_json(health_payload(model_card is not None, pals_evidence is not None))
@@ -173,12 +198,16 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--port", type=int, default=4175)
     parser.add_argument("--model-card", type=Path, default=DEFAULT_MODEL_CARD_PATH)
     parser.add_argument("--pals-evidence", type=Path, default=DEFAULT_PALS_EVIDENCE_PATH)
+    parser.add_argument("--validation-status", type=Path, default=DEFAULT_VALIDATION_STATUS_PATH)
     return parser
 
 
 def main() -> None:
     args = build_parser().parse_args()
-    server = ThreadingHTTPServer((args.host, args.port), make_handler(args.model_card, args.pals_evidence))
+    server = ThreadingHTTPServer(
+        (args.host, args.port),
+        make_handler(args.model_card, args.pals_evidence, args.validation_status),
+    )
     print(f"Window Light Polymer: http://{args.host}:{args.port}")
     try:
         server.serve_forever()

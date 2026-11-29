@@ -4,10 +4,32 @@ from pathlib import Path
 
 import numpy as np
 
-from window_light_polymer.md_analysis import parse_gromacs_topology, temporal_block_summary
+from window_light_polymer.md_analysis import (
+    FULL_RAMP_TEMPERATURES_K,
+    PILOT_TEMPERATURES_K,
+    classify_temperature_scope,
+    parse_gromacs_topology,
+    temporal_block_summary,
+)
 
 
 class MdAnalysisTests(unittest.TestCase):
+    def test_full_ramp_is_not_mislabeled_as_an_incomplete_pilot(self):
+        observed = {
+            (crosslink, temperature)
+            for crosslink in (20, 100)
+            for temperature in FULL_RAMP_TEMPERATURES_K
+        }
+        self.assertEqual((True, True, "full_17_temperature_ramp"), classify_temperature_scope(observed))
+
+    def test_pilot_scope_remains_supported(self):
+        observed = {
+            (crosslink, temperature)
+            for crosslink in (20, 100)
+            for temperature in PILOT_TEMPERATURES_K
+        }
+        self.assertEqual((True, False, "six_trajectory_pilot"), classify_temperature_scope(observed))
+
     def test_parses_mass_and_short_range_exclusions(self):
         text = """
 [ atoms ]
