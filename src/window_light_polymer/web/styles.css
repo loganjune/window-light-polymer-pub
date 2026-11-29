@@ -195,7 +195,10 @@ dd { margin: 0; max-width: 55%; font-size: 0.875rem; font-weight: 800; text-alig
 .chemistry-strip code { font-size: 1rem; font-weight: 700; }
 .result-note { margin: auto 0 0; padding-top: 28px; color: var(--muted); font-size: 0.875rem; line-height: 1.55; }
 
-.model-section { max-width: 1180px; margin: 0 auto; padding: 0 5vw 120px; }
+.pals-section, .model-section { max-width: 1180px; margin: 0 auto; padding: 0 5vw 120px; }
+.pals-intro { display: grid; grid-template-columns: 1.3fr 1fr; gap: 6vw; align-items: end; }
+.pals-intro h2 { margin: 0; font-size: clamp(2.5rem, 5vw, 4.25rem); line-height: 0.98; }
+.pals-intro > p { margin: 0; color: #46574e; line-height: 1.7; }
 .model-intro { padding-top: 100px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1.3fr 1fr; gap: 6vw; align-items: end; }
 .model-intro h2 { margin: 0; font-size: clamp(2.8rem, 6vw, 4.8rem); line-height: 0.98; }
 .model-intro h2 em { color: #4f6359; font-weight: 400; }
@@ -363,7 +366,7 @@ footer { padding: 30px 5vw; border-top: 1px solid var(--line); color: var(--mute
 
 @media (max-width: 850px) {
   .hero { padding-top: 72px; }
-  .workspace, .section-intro, .chemistry-copy, .model-intro, .evidence-grid, .thermal-proxy, .feedback-section > div { grid-template-columns: 1fr; }
+  .workspace, .section-intro, .chemistry-copy, .pals-intro, .model-intro, .evidence-grid, .thermal-proxy, .feedback-section > div { grid-template-columns: 1fr; }
   .section-intro .eyebrow { grid-column: auto; }
   .result-card { min-height: 560px; }
   .model-stat-grid { grid-template-columns: 1fr; }
@@ -376,7 +379,7 @@ footer { padding: 30px 5vw; border-top: 1px solid var(--line); color: var(--mute
 @media (max-width: 620px) {
   .topbar { padding: 0 20px; }
   .status { max-width: 145px; overflow: hidden; white-space: nowrap; }
-  .hero, .workspace, .chemistry-section, .model-section { padding-left: 20px; padding-right: 20px; }
+  .hero, .workspace, .chemistry-section, .pals-section, .model-section { padding-left: 20px; padding-right: 20px; }
   .feedback-section { padding-left: 20px; padding-right: 20px; }
   .feedback-section > div { padding: 32px 24px; }
   h1 { font-size: clamp(3rem, 15vw, 4.7rem); }

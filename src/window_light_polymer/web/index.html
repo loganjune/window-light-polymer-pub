@@ -111,35 +111,16 @@
         </aside>
       </section>
 
-      <section class="model-section" aria-labelledby="model-title">
-        <div class="model-intro">
+      <section class="pals-section" aria-labelledby="thermal-title">
+        <div class="pals-intro">
           <div>
-            <p class="eyebrow">POLLY'S FIRST TRAINABLE MODEL</p>
-            <h2 id="model-title">A narrow Tg test.<br /><em>With the misses left visible.</em></h2>
+            <p class="eyebrow">LINKED TO THE STRUCTURE SELECTION</p>
+            <h2>The structure above chooses the PALS evidence below.</h2>
           </div>
           <p>
-            Polly first learns a transparent relationship between 28 polymer descriptors and experimental glass-transition
-            temperature. The broad model excludes polyurethanes; a second fit upweights polyurethane records, then both are
-            tested on the same unusual polyurethane structures that neither fit was allowed to see.
+            Thermoplastic and thermoset selections use different matched literature series. Changing either the architecture
+            or soft-segment family updates this PALS panel; it does not change the separate Tg benchmark that follows.
           </p>
-        </div>
-
-        <div class="model-stat-grid" aria-live="polite">
-          <article class="model-stat">
-            <span>PU descriptor-tail MAE · broad model</span>
-            <strong id="pu-mae-base">Loading…</strong>
-            <small id="pu-test-count">Held-out polyurethane test</small>
-          </article>
-          <article class="model-stat">
-            <span>PU descriptor-tail MAE · PU-weighted refit</span>
-            <strong id="pu-mae-tuned">Loading…</strong>
-            <small id="pu-result">Checking transfer…</small>
-          </article>
-          <article class="model-stat">
-            <span>General-polymer audit</span>
-            <strong id="general-mae-delta">Loading…</strong>
-            <small>MAE change after PU sample reweighting</small>
-          </article>
         </div>
 
         <div class="thermal-proxy" aria-labelledby="thermal-title">
@@ -223,6 +204,40 @@
               <strong>Model boundary:</strong> <span id="thermal-boundary-copy">Loading the curve provenance boundary.</span>
             </p>
           </div>
+        </div>
+
+      </section>
+
+      <section class="model-section" aria-labelledby="model-title">
+        <div class="model-intro">
+          <div>
+            <p class="eyebrow">SEPARATE, FIXED BENCHMARK</p>
+            <h2 id="model-title">A narrow Tg test.<br /><em>With the misses left visible.</em></h2>
+          </div>
+          <p>
+            This Tg benchmark does not change with the structure selector above. Polly learns a transparent relationship
+            between 28 polymer descriptors and experimental glass-transition temperature. The broad model excludes
+            polyurethanes; a second fit upweights polyurethane records, then both are tested on the same unusual
+            polyurethane structures that neither fit was allowed to see.
+          </p>
+        </div>
+
+        <div class="model-stat-grid" aria-live="polite">
+          <article class="model-stat">
+            <span>PU descriptor-tail MAE · broad model</span>
+            <strong id="pu-mae-base">Loading…</strong>
+            <small id="pu-test-count">Held-out polyurethane test</small>
+          </article>
+          <article class="model-stat">
+            <span>PU descriptor-tail MAE · PU-weighted refit</span>
+            <strong id="pu-mae-tuned">Loading…</strong>
+            <small id="pu-result">Checking transfer…</small>
+          </article>
+          <article class="model-stat">
+            <span>General-polymer audit</span>
+            <strong id="general-mae-delta">Loading…</strong>
+            <small>MAE change after PU sample reweighting</small>
+          </article>
         </div>
 
         <div class="evidence-grid">

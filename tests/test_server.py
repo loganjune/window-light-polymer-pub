@@ -27,7 +27,7 @@ class ServerTests(unittest.TestCase):
         self.assertIn("Thermoplastic", page)
         self.assertIn("Thermoset", page)
         self.assertIn("Meet Polly", page)
-        self.assertIn("POLLY'S FIRST TRAINABLE MODEL", page)
+        self.assertIn("SEPARATE, FIXED BENCHMARK", page)
         self.assertIn("Temperature vs local PALS cavity", page)
         self.assertIn("additive-size", page)
         self.assertIn("PALS EVIDENCE LAYER", page)
@@ -36,6 +36,13 @@ class ServerTests(unittest.TestCase):
         self.assertIn("polymer-canvas", page)
         self.assertIn("Exploratory PALS/free-volume proxy", page)
         self.assertIn("Share research feedback", page)
+
+    def test_structure_linked_pals_panel_precedes_fixed_tg_benchmark(self):
+        page = files("window_light_polymer").joinpath("web", "index.html").read_text()
+        pals_position = page.index("LINKED TO THE STRUCTURE SELECTION")
+        tg_position = page.index("SEPARATE, FIXED BENCHMARK")
+        self.assertLess(pals_position, tg_position)
+        self.assertIn("it does not change the separate Tg benchmark that follows", page)
 
     def test_generated_model_card_is_loadable(self):
         card = load_model_card(PROJECT_ROOT / "artifacts" / "polly-tg-model-card.json")
