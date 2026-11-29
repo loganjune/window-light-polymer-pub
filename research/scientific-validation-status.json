@@ -44,5 +44,5 @@
       "remaining_requirement": "Archive analyzed MD derivatives and environment details, then add independently produced experimental validation with raw replicate data."
     }
   ],
-  "overall_conclusion": "The repository now answers two questions partially and records three unresolved validation boundaries without upgrading proxies into evidence. It remains an exploratory, reproducible research scaffold rather than a validated additive-leaching predictor."
+  "overall_conclusion": "The repository now answers three questions partially and records two untested validation boundaries without upgrading proxies into evidence. It remains an exploratory, reproducible research scaffold rather than a validated additive-leaching predictor."
 }
