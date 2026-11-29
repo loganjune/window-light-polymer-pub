@@ -64,6 +64,10 @@
               </select>
             </span>
           </div>
+          <p class="selection-link-note">
+            These architecture and soft-segment selections also choose the PALS evidence curve below:
+            <strong id="linked-pals-selection">Thermoplastic polyurethane · Polyether</strong>
+          </p>
 
           <div class="canvas-wrap">
             <svg
@@ -139,6 +143,11 @@
         </div>
 
         <div class="thermal-proxy" aria-labelledby="thermal-title">
+          <div class="curve-selection-banner" aria-live="polite">
+            <span>PALS CURVE SHOWN FOR</span>
+            <strong id="curve-selection-title">Thermoplastic polyurethane · Polyether</strong>
+            <small id="curve-selection-detail">Loading the matched literature series…</small>
+          </div>
           <div class="thermal-copy">
             <p class="eyebrow">VISUAL SIZE COMPARISON</p>
             <h3 id="thermal-title">Temperature vs local PALS cavity.<br /><em>Add a size reference.</em></h3>
@@ -178,11 +187,11 @@
                 <line x1="78" y1="40" x2="680" y2="40"></line>
               </g>
               <g class="chart-axis-labels">
-                <text x="60" y="305" text-anchor="end">2</text>
-                <text x="60" y="240" text-anchor="end">4.5</text>
-                <text x="60" y="175" text-anchor="end">7</text>
-                <text x="60" y="110" text-anchor="end">9.5</text>
-                <text x="60" y="45" text-anchor="end">12 Å</text>
+                <text data-diameter-tick x="60" y="305" text-anchor="end">2</text>
+                <text data-diameter-tick x="60" y="240" text-anchor="end">4.5</text>
+                <text data-diameter-tick x="60" y="175" text-anchor="end">7</text>
+                <text data-diameter-tick x="60" y="110" text-anchor="end">9.5</text>
+                <text data-diameter-tick x="60" y="45" text-anchor="end">12 Å</text>
                 <text id="temperature-min-label" x="78" y="328" text-anchor="middle">—</text>
                 <text id="temperature-tg-label" x="379" y="328" text-anchor="middle">Tg</text>
                 <text id="temperature-max-label" x="680" y="328" text-anchor="middle">—</text>
@@ -198,6 +207,7 @@
               <line id="temperature-cursor" class="temperature-cursor" x1="0" y1="40" x2="0" y2="300"></line>
               <circle id="temperature-point" class="temperature-point" cx="0" cy="0" r="7"></circle>
             </svg>
+            <p class="chart-scale-note">The y-axis focuses on the PALS evidence and its reported uncertainty. An off-scale size reference is pinned to the nearest edge and labeled.</p>
             <div class="thermal-facts">
               <div><span id="tg-label">Reported Tg for selected series</span><strong id="tg-anchor">Loading…</strong></div>
               <div><span id="opening-label">PALS local-cavity observation now</span><strong id="opening-now">Loading…</strong></div>

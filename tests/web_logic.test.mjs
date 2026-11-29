@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 
 import {
   classifyPairedMaeChange,
+  diameterChartDomain,
   evaluateSizeComparison,
   formatPairedMaeChange,
   formatSizeComparison,
@@ -36,6 +37,20 @@ test("interpolation occurs only for evidence series with at least three accepted
 test("missing evidence produces no invented value or crossing", () => {
   assert.equal(interpolateEvidence(null, 300), null);
   assert.deepEqual(evaluateSizeComparison(null, 5.0), { status: "unavailable" });
+});
+
+test("diameter chart domain focuses on evidence and uncertainty without moving with the size reference", () => {
+  const domain = diameterChartDomain({
+    points: [
+      { diameter_a: 7.26, diameter_uncertainty_a: 0.08 },
+      { diameter_a: 7.54, diameter_uncertainty_a: 0.08 },
+    ],
+  });
+  assert.ok(domain.minimum > 6);
+  assert.ok(domain.minimum < 7.18);
+  assert.ok(domain.maximum > 7.62);
+  assert.ok(domain.maximum - domain.minimum <= 1.1);
+  assert.equal(domain.ticks.length, 5);
 });
 
 test("paired MAE claims are determined by the uncertainty interval, not a point threshold", () => {
