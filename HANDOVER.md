@@ -13,7 +13,7 @@ Polly is an exploratory polyurethane research-software prototype:
 - Local public checkout: `/Users/pjh/chat/chemical safety/window-light-polymer-pub`
 - Local preview: <http://127.0.0.1:4175/>
 
-The scientific status is deliberately narrow. Polly has a reproducible descriptor-to-Tg benchmark, a separate literature PALS local-cavity evidence display, and a completed six-trajectory crosslinked-polyether MD pilot. The MD pilot failed its physical-stability check because the CL100 topology and coordinates disagree on one persistent bond. Polly is not a connected-opening, additive-diffusion, migration, leaching, exposure, formulation, processing, or safety predictor.
+The scientific status is deliberately narrow. Polly has a reproducible descriptor-to-Tg benchmark, a separate literature PALS local-cavity evidence display, and a complete 34-trajectory crosslinked-polyether MD ramp with an exploratory 102-frame connected-opening diagnostic. Physical stability failed because the CL100 topology and coordinates disagree on one persistent bond at every temperature. Polly is not an additive-diffusion, migration, leaching, exposure, formulation, processing, or safety predictor.
 
 ## Reconnect commands
 
@@ -27,7 +27,7 @@ PYTHONPATH=src .venv/bin/python -m window_light_polymer.external_evidence
 .venv/bin/window-light-polymer
 ```
 
-Expected local regression result at this revision: **48 Python tests and 4 Node browser-logic tests pass**. The artifact audit retrains the explicitly converged LSQR Tg benchmark from the checksummed source and compares it with the committed model and model card, allowing only documented `1e-6` relative/`1e-5` absolute numeric tolerance for cross-platform linear-algebra noise. The evidence checks execute the registry, migration-curation, recovered PALS-source, MD protocol, and MD-result schemas. Unit tests never download the 25.1 GB MD deposit.
+Run the commands above to obtain the current test count; do not rely on a hand-maintained number. The artifact audit retrains the explicitly converged LSQR Tg benchmark from the checksummed source and compares it with the committed model and model card, allowing only documented `1e-6` relative/`1e-5` absolute numeric tolerance for cross-platform linear-algebra noise. The evidence checks execute the registry, migration-curation, recovered PALS-source, MD protocol, and MD-result schemas. Unit tests never download the 25.1 GB MD deposit.
 
 ## What is implemented
 
@@ -40,7 +40,7 @@ Expected local regression result at this revision: **48 Python tests and 4 Node 
 - Descriptor-level Tg inference through `window-light-polymer-predict`; it requires all 28 precomputed descriptors and is not formulation-level inference.
 - Hash-locked dependencies, immutable GitHub Action commits, executed JSON Schema checks, Python tests, Node browser-logic tests, and a staged clean static-site build.
 - A schema-validated external-evidence registry for a crosslinked-PU atomistic MD deposit and a time-resolved PU-foam diamine migration study. Fifteen explicitly reported migration observations are curated with exact/range/censored semantics, and remain excluded from POLLY-MAP training.
-- A reproducible ZIP64 range extractor and optional MDTraj analysis command. The local six-trajectory pilot covers CL20 and CL100 at 50.15, 300.15, and 450.15 K; raw trajectories are git-ignored, while checksums, summaries, and the failure report are public-safe.
+- A reproducible ZIP64 range extractor and MDTraj analysis command. The complete local ramp covers 17 temperatures each for CL20 and CL100. Raw trajectories are git-ignored; checksums, summaries, grid sensitivity, and the failure report are public-safe.
 - The official Europe PMC supplementary bundle was inspected; all six supplement PDFs matched the MD5 values declared in the publisher XML. The PDFs are not committed.
 
 ## Corrections made after executive review
@@ -77,7 +77,7 @@ The default live series are formulation-specific:
 
 PALS estimates local spherical-equivalent cavities. It does not establish a sample-spanning connected path. A serious migration model still needs validated connected-pore metrics, independent MD cells or experiments, additive/probe diffusion, partitioning, and measured migrated mass under defined geometry and boundary conditions.
 
-One suitable external atomistic trajectory deposit is registered with official archive checksums. Ten selected members totaling 2.14 GB were extracted and analyzed: CL20 and CL100 at 50.15, 300.15, and 450.15 K plus their topology/structure pairs. Inventory and basic trajectory integrity passed. Physical stability failed because CL100 bond 30,656–30,658 is defined at 0.13967 nm but remains near 0.26 nm in the supplied `.gro` and all sampled trajectories. The complete 17-temperature ramps, RDF reproduction, connected openings, and independent cells remain outstanding. See `research/md-pilot-report.md` and `artifacts/md-pilot-results.json`.
+One suitable external atomistic trajectory deposit is registered with official archive checksums. All 34 CL20/CL100 trajectories from 50.15 to 450.15 K were extracted and analyzed. Inventory and basic trajectory integrity passed. Physical stability failed because CL100 bond 30,656–30,658 is defined at 0.13967 nm but remains near 0.26 nm in the supplied `.gro` and all 17 trajectories. Static connected openings were sampled in 102 final-window frames, but a three-grid test showed material resolution sensitivity and no independent cells exist. RDF reproduction, grid convergence, transient-path analysis, independent cells, and experimental validation remain outstanding. See `research/md-full-ramp-opening-report.md` and `artifacts/md-full-ramp-openings.json`.
 
 The experimental paper's explicitly reported migration values are curated with censoring retained, but its raw replicate table is unavailable and it has no matched connected-opening measurements. The recovered PALS figures have been independently re-digitized into five machine-audited calibration projects covering all 35 figure-derived records. These changes close provenance and intake-process gaps, not the external validation gaps.
 

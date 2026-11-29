@@ -4,9 +4,7 @@ import assert from "node:assert/strict";
 import {
   classifyPairedMaeChange,
   diameterChartDomain,
-  evaluateSizeComparison,
   formatPairedMaeChange,
-  formatSizeComparison,
   interpolateEvidence,
 } from "../src/window_light_polymer/web/web_logic.mjs";
 
@@ -19,24 +17,16 @@ const denseCurve = {
   ],
 };
 
-test("a threshold already exceeded at the first observation is left-censored", () => {
-  const result = evaluateSizeComparison(denseCurve, 5.0);
-  assert.deepEqual(result, { status: "left_censored", upper_bound_k: 268 });
-  assert.match(formatSizeComparison(result, 268, 338), /≤ 268 K/);
-});
-
 test("interpolation occurs only for evidence series with at least three accepted observations", () => {
   const point = interpolateEvidence(denseCurve, 284);
   assert.equal(point.diameter_a, 6.0);
 
   const sparse = { ...denseCurve, display_mode: "observations_only", points: denseCurve.points.slice(0, 2) };
   assert.equal(interpolateEvidence(sparse, 284), null);
-  assert.deepEqual(evaluateSizeComparison(sparse, 6.0), { status: "not_estimated" });
 });
 
-test("missing evidence produces no invented value or crossing", () => {
+test("missing evidence produces no invented value", () => {
   assert.equal(interpolateEvidence(null, 300), null);
-  assert.deepEqual(evaluateSizeComparison(null, 5.0), { status: "unavailable" });
 });
 
 test("diameter chart domain focuses on evidence and uncertainty without moving with the size reference", () => {

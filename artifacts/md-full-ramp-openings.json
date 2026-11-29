@@ -1,0 +1,1029 @@
+{
+  "schema_version": "0.1",
+  "analysis_date": "2026-11-29",
+  "status": "exploratory_descriptive_model; physical_stability_failed",
+  "source": {
+    "doi": "10.5281/zenodo.21986975",
+    "connected_opening_method": "periodic six-neighbour clearance grid using half-LJ-sigma atom radii",
+    "temperatures_per_crosslink_endpoint": 17,
+    "sampled_frames": 102
+  },
+  "physical_stability": {
+    "status": "failed",
+    "finding": "CL100 topology bond 30,656-30,658 has equilibrium length 0.13967 nm but remains near 0.26 nm in the supplied structure and all 17 analyzed temperature trajectories. Results are retained as exploratory diagnostics and are not stability-qualified labels."
+  },
+  "uncertainty": {
+    "temporal": "Min, max, and MAD describe three correlated frames; they are not confidence intervals.",
+    "grid_resolution": {
+      "reference": {
+        "source_doi": "10.5281/zenodo.21986975",
+        "system": "CL20",
+        "temperature_k": 300.15,
+        "trajectory_frame": 1250,
+        "time_ps": 250000.0,
+        "neighbour_count_for_surface_clearance": 16,
+        "atom_radius_definition": "one half of each GROMACS Lennard-Jones sigma",
+        "connectivity": "six-neighbour grid with periodic transverse boundaries",
+        "reporting_precision": "diameters rounded to 0.001 angstrom from the completed reruns"
+      },
+      "observations": [
+        {
+          "requested_grid_spacing_nm": 0.1,
+          "minimum_axis_lower_diameter_a": 0.552,
+          "maximum_center_sampling_error_a": 0.861
+        },
+        {
+          "requested_grid_spacing_nm": 0.05,
+          "minimum_axis_lower_diameter_a": 0.9,
+          "maximum_center_sampling_error_a": 0.432
+        },
+        {
+          "requested_grid_spacing_nm": 0.025,
+          "minimum_axis_lower_diameter_a": 1.074,
+          "maximum_center_sampling_error_a": 0.216
+        }
+      ],
+      "observed_lower_bound_range_a": 0.522,
+      "interpretation": "The resolution effect is material and exceeds the binary-search bracket. Values are conservative grid lower bounds, not converged pore diameters or a calibrated uncertainty interval."
+    },
+    "independent_cells": "Unavailable: one network realization per condition, so no independent-cell interval exists."
+  },
+  "systems": [
+    {
+      "crosslink_density_percent": 20,
+      "physical_stability_eligible": true,
+      "independent_network_realizations_per_condition": 1,
+      "temporally_correlated_frames_per_temperature": 3,
+      "temperature_points": [
+        {
+          "temperature_k": 50.15,
+          "frame_lower_bound_diameters_a": [
+            0.692592,
+            0.652503,
+            0.638372
+          ],
+          "median_lower_bound_diameter_a": 0.652503,
+          "temporal_min_a": 0.638372,
+          "temporal_max_a": 0.692592,
+          "temporal_mad_a": 0.014131,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 0.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.652503
+        },
+        {
+          "temperature_k": 75.15,
+          "frame_lower_bound_diameters_a": [
+            0.662613,
+            0.641098,
+            0.67369
+          ],
+          "median_lower_bound_diameter_a": 0.662613,
+          "temporal_min_a": 0.641098,
+          "temporal_max_a": 0.67369,
+          "temporal_mad_a": 0.011077,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 0.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.662613
+        },
+        {
+          "temperature_k": 100.15,
+          "frame_lower_bound_diameters_a": [
+            0.689933,
+            0.708959,
+            0.705169
+          ],
+          "median_lower_bound_diameter_a": 0.705169,
+          "temporal_min_a": 0.689933,
+          "temporal_max_a": 0.708959,
+          "temporal_mad_a": 0.00379,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 0.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.705169
+        },
+        {
+          "temperature_k": 125.15,
+          "frame_lower_bound_diameters_a": [
+            0.696747,
+            0.730332,
+            0.705372
+          ],
+          "median_lower_bound_diameter_a": 0.705372,
+          "temporal_min_a": 0.696747,
+          "temporal_max_a": 0.730332,
+          "temporal_mad_a": 0.008625,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 0.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.705372
+        },
+        {
+          "temperature_k": 150.15,
+          "frame_lower_bound_diameters_a": [
+            0.749508,
+            0.757485,
+            0.715079
+          ],
+          "median_lower_bound_diameter_a": 0.749508,
+          "temporal_min_a": 0.715079,
+          "temporal_max_a": 0.757485,
+          "temporal_mad_a": 0.007977,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 0.333333,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.749508
+        },
+        {
+          "temperature_k": 175.15,
+          "frame_lower_bound_diameters_a": [
+            0.769296,
+            0.763614,
+            0.745913
+          ],
+          "median_lower_bound_diameter_a": 0.763614,
+          "temporal_min_a": 0.745913,
+          "temporal_max_a": 0.769296,
+          "temporal_mad_a": 0.005683,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 0.666667,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.763614
+        },
+        {
+          "temperature_k": 200.15,
+          "frame_lower_bound_diameters_a": [
+            0.776905,
+            0.786616,
+            0.759086
+          ],
+          "median_lower_bound_diameter_a": 0.776905,
+          "temporal_min_a": 0.759086,
+          "temporal_max_a": 0.786616,
+          "temporal_mad_a": 0.009711,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.776905
+        },
+        {
+          "temperature_k": 225.15,
+          "frame_lower_bound_diameters_a": [
+            0.811546,
+            0.809818,
+            0.767922
+          ],
+          "median_lower_bound_diameter_a": 0.809818,
+          "temporal_min_a": 0.767922,
+          "temporal_max_a": 0.811546,
+          "temporal_mad_a": 0.001728,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.807864
+        },
+        {
+          "temperature_k": 250.15,
+          "frame_lower_bound_diameters_a": [
+            0.80591,
+            0.79179,
+            0.823636
+          ],
+          "median_lower_bound_diameter_a": 0.80591,
+          "temporal_min_a": 0.79179,
+          "temporal_max_a": 0.823636,
+          "temporal_mad_a": 0.01412,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.807864
+        },
+        {
+          "temperature_k": 275.15,
+          "frame_lower_bound_diameters_a": [
+            0.878454,
+            0.810661,
+            0.854626
+          ],
+          "median_lower_bound_diameter_a": 0.854626,
+          "temporal_min_a": 0.810661,
+          "temporal_max_a": 0.878454,
+          "temporal_mad_a": 0.023827,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.854626
+        },
+        {
+          "temperature_k": 300.15,
+          "frame_lower_bound_diameters_a": [
+            0.840702,
+            0.89849,
+            0.899629
+          ],
+          "median_lower_bound_diameter_a": 0.89849,
+          "temporal_min_a": 0.840702,
+          "temporal_max_a": 0.899629,
+          "temporal_mad_a": 0.001139,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.89849
+        },
+        {
+          "temperature_k": 325.15,
+          "frame_lower_bound_diameters_a": [
+            0.980033,
+            0.918782,
+            0.927446
+          ],
+          "median_lower_bound_diameter_a": 0.927446,
+          "temporal_min_a": 0.918782,
+          "temporal_max_a": 0.980033,
+          "temporal_mad_a": 0.008665,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.927446
+        },
+        {
+          "temperature_k": 350.15,
+          "frame_lower_bound_diameters_a": [
+            0.991774,
+            0.988007,
+            1.020618
+          ],
+          "median_lower_bound_diameter_a": 0.991774,
+          "temporal_min_a": 0.988007,
+          "temporal_max_a": 1.020618,
+          "temporal_mad_a": 0.003768,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 0.333333,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.991774
+        },
+        {
+          "temperature_k": 375.15,
+          "frame_lower_bound_diameters_a": [
+            1.102204,
+            1.042478,
+            1.122417
+          ],
+          "median_lower_bound_diameter_a": 1.102204,
+          "temporal_min_a": 1.042478,
+          "temporal_max_a": 1.122417,
+          "temporal_mad_a": 0.020213,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 1.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 1.102204
+        },
+        {
+          "temperature_k": 400.15,
+          "frame_lower_bound_diameters_a": [
+            1.155658,
+            1.23521,
+            1.160505
+          ],
+          "median_lower_bound_diameter_a": 1.160505,
+          "temporal_min_a": 1.155658,
+          "temporal_max_a": 1.23521,
+          "temporal_mad_a": 0.004847,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 1.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 1.160505
+        },
+        {
+          "temperature_k": 425.15,
+          "frame_lower_bound_diameters_a": [
+            1.268728,
+            1.222866,
+            1.277057
+          ],
+          "median_lower_bound_diameter_a": 1.268728,
+          "temporal_min_a": 1.222866,
+          "temporal_max_a": 1.277057,
+          "temporal_mad_a": 0.008328,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 1.0,
+            "1.25": 0.666667,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 1.268728
+        },
+        {
+          "temperature_k": 450.15,
+          "frame_lower_bound_diameters_a": [
+            1.32697,
+            1.404259,
+            1.342554
+          ],
+          "median_lower_bound_diameter_a": 1.342554,
+          "temporal_min_a": 1.32697,
+          "temporal_max_a": 1.404259,
+          "temporal_mad_a": 0.015584,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 1.0,
+            "1.25": 1.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 1.342554
+        }
+      ],
+      "packing_temperature_points": [
+        {
+          "temperature_k": 50.15,
+          "density_g_cm3": 1.146086,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.503019
+        },
+        {
+          "temperature_k": 75.15,
+          "density_g_cm3": 1.141654,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.505798
+        },
+        {
+          "temperature_k": 100.15,
+          "density_g_cm3": 1.1345,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.51055
+        },
+        {
+          "temperature_k": 125.15,
+          "density_g_cm3": 1.128952,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.515555
+        },
+        {
+          "temperature_k": 150.15,
+          "density_g_cm3": 1.12264,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.520163
+        },
+        {
+          "temperature_k": 175.15,
+          "density_g_cm3": 1.116631,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.524168
+        },
+        {
+          "temperature_k": 200.15,
+          "density_g_cm3": 1.110296,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.526974
+        },
+        {
+          "temperature_k": 225.15,
+          "density_g_cm3": 1.104559,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.533845
+        },
+        {
+          "temperature_k": 250.15,
+          "density_g_cm3": 1.098156,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.534215
+        },
+        {
+          "temperature_k": 275.15,
+          "density_g_cm3": 1.090482,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.541144
+        },
+        {
+          "temperature_k": 300.15,
+          "density_g_cm3": 1.079088,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.55066
+        },
+        {
+          "temperature_k": 325.15,
+          "density_g_cm3": 1.06297,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.559101
+        },
+        {
+          "temperature_k": 350.15,
+          "density_g_cm3": 1.043716,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.569882
+        },
+        {
+          "temperature_k": 375.15,
+          "density_g_cm3": 1.025484,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.577518
+        },
+        {
+          "temperature_k": 400.15,
+          "density_g_cm3": 1.00539,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.585562
+        },
+        {
+          "temperature_k": 425.15,
+          "density_g_cm3": 0.987623,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.601455
+        },
+        {
+          "temperature_k": 450.15,
+          "density_g_cm3": 0.96834,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.610794
+        }
+      ],
+      "overall_all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+        "0.50": 1.0,
+        "0.75": 0.705882,
+        "1.00": 0.254902,
+        "1.25": 0.098039,
+        "1.50": 0.0
+      }
+    },
+    {
+      "crosslink_density_percent": 100,
+      "physical_stability_eligible": false,
+      "independent_network_realizations_per_condition": 1,
+      "temporally_correlated_frames_per_temperature": 3,
+      "temperature_points": [
+        {
+          "temperature_k": 50.15,
+          "frame_lower_bound_diameters_a": [
+            0.663363,
+            0.663965,
+            0.691226
+          ],
+          "median_lower_bound_diameter_a": 0.663965,
+          "temporal_min_a": 0.663363,
+          "temporal_max_a": 0.691226,
+          "temporal_mad_a": 0.000602,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 0.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.663965
+        },
+        {
+          "temperature_k": 75.15,
+          "frame_lower_bound_diameters_a": [
+            0.689869,
+            0.682927,
+            0.71177
+          ],
+          "median_lower_bound_diameter_a": 0.689869,
+          "temporal_min_a": 0.682927,
+          "temporal_max_a": 0.71177,
+          "temporal_mad_a": 0.006942,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 0.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.689869
+        },
+        {
+          "temperature_k": 100.15,
+          "frame_lower_bound_diameters_a": [
+            0.723061,
+            0.714567,
+            0.727414
+          ],
+          "median_lower_bound_diameter_a": 0.723061,
+          "temporal_min_a": 0.714567,
+          "temporal_max_a": 0.727414,
+          "temporal_mad_a": 0.004353,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 0.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.723061
+        },
+        {
+          "temperature_k": 125.15,
+          "frame_lower_bound_diameters_a": [
+            0.709689,
+            0.732059,
+            0.732535
+          ],
+          "median_lower_bound_diameter_a": 0.732059,
+          "temporal_min_a": 0.709689,
+          "temporal_max_a": 0.732535,
+          "temporal_mad_a": 0.000476,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 0.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.732059
+        },
+        {
+          "temperature_k": 150.15,
+          "frame_lower_bound_diameters_a": [
+            0.718821,
+            0.757907,
+            0.73521
+          ],
+          "median_lower_bound_diameter_a": 0.73521,
+          "temporal_min_a": 0.718821,
+          "temporal_max_a": 0.757907,
+          "temporal_mad_a": 0.016389,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 0.333333,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.73521
+        },
+        {
+          "temperature_k": 175.15,
+          "frame_lower_bound_diameters_a": [
+            0.762477,
+            0.751999,
+            0.753897
+          ],
+          "median_lower_bound_diameter_a": 0.753897,
+          "temporal_min_a": 0.751999,
+          "temporal_max_a": 0.762477,
+          "temporal_mad_a": 0.001898,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.751954
+        },
+        {
+          "temperature_k": 200.15,
+          "frame_lower_bound_diameters_a": [
+            0.758009,
+            0.74353,
+            0.75001
+          ],
+          "median_lower_bound_diameter_a": 0.75001,
+          "temporal_min_a": 0.74353,
+          "temporal_max_a": 0.758009,
+          "temporal_mad_a": 0.00648,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 0.666667,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.751954
+        },
+        {
+          "temperature_k": 225.15,
+          "frame_lower_bound_diameters_a": [
+            0.768373,
+            0.778394,
+            0.779973
+          ],
+          "median_lower_bound_diameter_a": 0.778394,
+          "temporal_min_a": 0.768373,
+          "temporal_max_a": 0.779973,
+          "temporal_mad_a": 0.001579,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.778394
+        },
+        {
+          "temperature_k": 250.15,
+          "frame_lower_bound_diameters_a": [
+            0.817604,
+            0.781401,
+            0.805278
+          ],
+          "median_lower_bound_diameter_a": 0.805278,
+          "temporal_min_a": 0.781401,
+          "temporal_max_a": 0.817604,
+          "temporal_mad_a": 0.012325,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.805278
+        },
+        {
+          "temperature_k": 275.15,
+          "frame_lower_bound_diameters_a": [
+            0.864427,
+            0.834607,
+            0.802198
+          ],
+          "median_lower_bound_diameter_a": 0.834607,
+          "temporal_min_a": 0.802198,
+          "temporal_max_a": 0.864427,
+          "temporal_mad_a": 0.02982,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.834607
+        },
+        {
+          "temperature_k": 300.15,
+          "frame_lower_bound_diameters_a": [
+            0.856214,
+            0.876542,
+            0.872433
+          ],
+          "median_lower_bound_diameter_a": 0.872433,
+          "temporal_min_a": 0.856214,
+          "temporal_max_a": 0.876542,
+          "temporal_mad_a": 0.004109,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.872433
+        },
+        {
+          "temperature_k": 325.15,
+          "frame_lower_bound_diameters_a": [
+            0.941637,
+            0.933294,
+            0.897138
+          ],
+          "median_lower_bound_diameter_a": 0.933294,
+          "temporal_min_a": 0.897138,
+          "temporal_max_a": 0.941637,
+          "temporal_mad_a": 0.008343,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 0.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.933294
+        },
+        {
+          "temperature_k": 350.15,
+          "frame_lower_bound_diameters_a": [
+            1.007248,
+            0.994479,
+            0.975197
+          ],
+          "median_lower_bound_diameter_a": 0.994479,
+          "temporal_min_a": 0.975197,
+          "temporal_max_a": 1.007248,
+          "temporal_mad_a": 0.012769,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 0.333333,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 0.994479
+        },
+        {
+          "temperature_k": 375.15,
+          "frame_lower_bound_diameters_a": [
+            1.02584,
+            1.063741,
+            1.030404
+          ],
+          "median_lower_bound_diameter_a": 1.030404,
+          "temporal_min_a": 1.02584,
+          "temporal_max_a": 1.063741,
+          "temporal_mad_a": 0.004563,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 1.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 1.030404
+        },
+        {
+          "temperature_k": 400.15,
+          "frame_lower_bound_diameters_a": [
+            1.105643,
+            1.142057,
+            1.159204
+          ],
+          "median_lower_bound_diameter_a": 1.142057,
+          "temporal_min_a": 1.105643,
+          "temporal_max_a": 1.159204,
+          "temporal_mad_a": 0.017146,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 1.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 1.142057
+        },
+        {
+          "temperature_k": 425.15,
+          "frame_lower_bound_diameters_a": [
+            1.212798,
+            1.242532,
+            1.233429
+          ],
+          "median_lower_bound_diameter_a": 1.233429,
+          "temporal_min_a": 1.212798,
+          "temporal_max_a": 1.242532,
+          "temporal_mad_a": 0.009103,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 1.0,
+            "1.25": 0.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 1.233429
+        },
+        {
+          "temperature_k": 450.15,
+          "frame_lower_bound_diameters_a": [
+            1.317257,
+            1.283894,
+            1.384774
+          ],
+          "median_lower_bound_diameter_a": 1.317257,
+          "temporal_min_a": 1.283894,
+          "temporal_max_a": 1.384774,
+          "temporal_mad_a": 0.033364,
+          "all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+            "0.50": 1.0,
+            "0.75": 1.0,
+            "1.00": 1.0,
+            "1.25": 1.0,
+            "1.50": 0.0
+          },
+          "isotonic_descriptive_fit_a": 1.317257
+        }
+      ],
+      "packing_temperature_points": [
+        {
+          "temperature_k": 50.15,
+          "density_g_cm3": 1.154347,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.491909
+        },
+        {
+          "temperature_k": 75.15,
+          "density_g_cm3": 1.149071,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.495964
+        },
+        {
+          "temperature_k": 100.15,
+          "density_g_cm3": 1.143324,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.497559
+        },
+        {
+          "temperature_k": 125.15,
+          "density_g_cm3": 1.137672,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.503617
+        },
+        {
+          "temperature_k": 150.15,
+          "density_g_cm3": 1.131066,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.508967
+        },
+        {
+          "temperature_k": 175.15,
+          "density_g_cm3": 1.126694,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.51428
+        },
+        {
+          "temperature_k": 200.15,
+          "density_g_cm3": 1.120464,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.517025
+        },
+        {
+          "temperature_k": 225.15,
+          "density_g_cm3": 1.115518,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.521702
+        },
+        {
+          "temperature_k": 250.15,
+          "density_g_cm3": 1.107625,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.526187
+        },
+        {
+          "temperature_k": 275.15,
+          "density_g_cm3": 1.102176,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.535159
+        },
+        {
+          "temperature_k": 300.15,
+          "density_g_cm3": 1.091639,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.539671
+        },
+        {
+          "temperature_k": 325.15,
+          "density_g_cm3": 1.079523,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.547163
+        },
+        {
+          "temperature_k": 350.15,
+          "density_g_cm3": 1.062014,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.554753
+        },
+        {
+          "temperature_k": 375.15,
+          "density_g_cm3": 1.043796,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.569107
+        },
+        {
+          "temperature_k": 400.15,
+          "density_g_cm3": 1.026018,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.579173
+        },
+        {
+          "temperature_k": 425.15,
+          "density_g_cm3": 1.007734,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.583721
+        },
+        {
+          "temperature_k": 450.15,
+          "density_g_cm3": 0.989094,
+          "median_nearest_nonbonded_heavy_atom_spacing_a": 3.59755
+        }
+      ],
+      "overall_all_axis_percolating_frame_fraction_by_probe_diameter_a": {
+        "0.50": 1.0,
+        "0.75": 0.705882,
+        "1.00": 0.254902,
+        "1.25": 0.058824,
+        "1.50": 0.0
+      }
+    }
+  ],
+  "crosslink_endpoint_comparison": {
+    "confirmatory_inference_allowed": false,
+    "reason": "CL100 failed the topology/coordinate physical-stability check.",
+    "paired_descriptive_differences": [
+      {
+        "temperature_k": 50.15,
+        "cl20_minus_cl100_median_lower_bound_a": -0.011462
+      },
+      {
+        "temperature_k": 75.15,
+        "cl20_minus_cl100_median_lower_bound_a": -0.027256
+      },
+      {
+        "temperature_k": 100.15,
+        "cl20_minus_cl100_median_lower_bound_a": -0.017892
+      },
+      {
+        "temperature_k": 125.15,
+        "cl20_minus_cl100_median_lower_bound_a": -0.026687
+      },
+      {
+        "temperature_k": 150.15,
+        "cl20_minus_cl100_median_lower_bound_a": 0.014298
+      },
+      {
+        "temperature_k": 175.15,
+        "cl20_minus_cl100_median_lower_bound_a": 0.009717
+      },
+      {
+        "temperature_k": 200.15,
+        "cl20_minus_cl100_median_lower_bound_a": 0.026895
+      },
+      {
+        "temperature_k": 225.15,
+        "cl20_minus_cl100_median_lower_bound_a": 0.031424
+      },
+      {
+        "temperature_k": 250.15,
+        "cl20_minus_cl100_median_lower_bound_a": 0.000632
+      },
+      {
+        "temperature_k": 275.15,
+        "cl20_minus_cl100_median_lower_bound_a": 0.020019
+      },
+      {
+        "temperature_k": 300.15,
+        "cl20_minus_cl100_median_lower_bound_a": 0.026057
+      },
+      {
+        "temperature_k": 325.15,
+        "cl20_minus_cl100_median_lower_bound_a": -0.005848
+      },
+      {
+        "temperature_k": 350.15,
+        "cl20_minus_cl100_median_lower_bound_a": -0.002705
+      },
+      {
+        "temperature_k": 375.15,
+        "cl20_minus_cl100_median_lower_bound_a": 0.0718
+      },
+      {
+        "temperature_k": 400.15,
+        "cl20_minus_cl100_median_lower_bound_a": 0.018448
+      },
+      {
+        "temperature_k": 425.15,
+        "cl20_minus_cl100_median_lower_bound_a": 0.035299
+      },
+      {
+        "temperature_k": 450.15,
+        "cl20_minus_cl100_median_lower_bound_a": 0.025297
+      }
+    ]
+  },
+  "probe_size_interpretation": {
+    "tested_probe_diameters_a": [
+      0.5,
+      0.75,
+      1.0,
+      1.25,
+      1.5
+    ],
+    "rule": "A sampled frame counts only when the conservative path crosses all three cell axes.",
+    "boundary": "Probe fractions are geometric sensitivity summaries. They do not include additive-polymer interactions, transient-path lifetimes, partitioning, diffusion time scales, migrated mass, exposure, or safety."
+  },
+  "migration_literature_comparison": {
+    "curated_observations": 15,
+    "matched_quantitative_validation_available": false,
+    "finding": "The flexible-foam TDA/MDA curation supplies migration-design evidence but no matched connected-opening trajectory, partition coefficient, raw replicate table, or independent laboratory replication."
+  },
+  "fit_boundary": "The monotone isotonic line is a descriptive visual smoother within this one crosslinked-polyether MD system. It is not a trained cross-chemistry predictor and has no validated predictive coverage.",
+  "claim_boundary": "Grid-estimated static connected geometry from one network realization per condition. Grid sampling, the LJ-radius convention, and three temporally correlated frames limit accuracy. This is not a diffusion coefficient, partition coefficient, migrated-mass, leaching, exposure, or safety result."
+}

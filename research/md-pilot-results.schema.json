@@ -41,6 +41,8 @@
       }
     },
     "pilot_complete": {"type": "boolean"},
+    "full_temperature_ramp_complete": {"type": "boolean"},
+    "analysis_scope": {"enum": ["six_trajectory_pilot", "full_17_temperature_ramp"]},
     "independent_source_studies": {"const": 1},
     "independent_trajectory_realizations_per_condition": {"const": 1},
     "trajectories": {"type": "array", "maxItems": 6, "items": {"$ref": "#/$defs/trajectory"}},

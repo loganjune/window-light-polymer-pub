@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-11-28",
-  "model_scope": "Current Tg benchmark, PALS local-cavity display, and uncalibrated POLLY-MAP research scaffold; not a validated leaching model.",
+  "updated": "2026-11-29",
+  "model_scope": "Current Tg benchmark, PALS local-cavity display, and single-system MD connected-opening diagnostic; not a validated leaching model.",
   "checks": [
     {
       "check_id": "downstream_task",
@@ -15,17 +15,17 @@
       "check_id": "disorder_and_unusual_conditions",
       "question": "Does it generalize to disorder and unusual conditions?",
       "status": "partial",
-      "finding": "A deterministic descriptor-tail Tg holdout and a single-study crosslinked-polyether MD pilot at 50.15, 300.15, and 450.15 K exist, but neither is a laboratory-, chemistry-family-, morphology-, or independent-network-held-out test.",
-      "evidence": ["artifacts/polly-tg-model-card.json", "artifacts/md-pilot-results.json"],
-      "remaining_requirement": "Run family-, laboratory-, morphology-, and independent-network-held-out tests; the complete 17-temperature ramps and independent cells are still required."
+      "finding": "A deterministic descriptor-tail Tg holdout and complete 17-temperature CL20/CL100 ramps exist, but the MD evidence is one crosslinked-polyether study with one network realization per condition and no laboratory-, chemistry-family-, morphology-, or independent-network-held-out test.",
+      "evidence": ["artifacts/polly-tg-model-card.json", "artifacts/md-full-ramp-openings.json", "research/md-full-ramp-opening-report.md"],
+      "remaining_requirement": "Run family-, laboratory-, morphology-, and independent-network-held-out tests with multiple independently initialized cells."
     },
     {
       "check_id": "physical_stability",
       "question": "Does it remain physically stable?",
       "status": "failed",
-      "finding": "Six selected atomistic trajectories passed inventory and basic trajectory-integrity checks, but CL100 has a persistent topology/coordinate mismatch: bond 30,656–30,658 is defined at 0.13967 nm and remains near 0.26 nm in the supplied initial structure and all sampled trajectories.",
-      "evidence": ["artifacts/md-pilot-results.json", "research/md-pilot-report.md"],
-      "remaining_requirement": "Reconcile the CL100 topology/coordinate mismatch, rerun preregistered stability checks, reproduce RDF and full temperature-ramp observables, and test multiple independent cells."
+      "finding": "All 34 atomistic trajectories passed inventory and basic trajectory-integrity checks, but CL100 has a persistent topology/coordinate mismatch at all 17 temperatures: bond 30,656–30,658 is defined at 0.13967 nm and remains near 0.26 nm.",
+      "evidence": ["artifacts/md-pilot-results.json", "artifacts/md-full-ramp-openings.json", "research/md-full-ramp-opening-report.md"],
+      "remaining_requirement": "Reconcile the CL100 topology/coordinate mismatch, rerun preregistered stability checks, reproduce RDF observables, and test multiple independent cells."
     },
     {
       "check_id": "regime_tradeoff",
@@ -39,10 +39,10 @@
       "check_id": "reproducibility",
       "question": "Can someone else reproduce every test?",
       "status": "partial",
-      "finding": "Code, schemas, model artifacts, source hashes, 35 reconstructed plot points, a selective ZIP64 extractor, and a six-trajectory MD result are auditable; the complete 17-temperature analysis and independent laboratory tests do not yet exist.",
-      "evidence": ["research/literature/pals-redigitization-projects.json", "research/external-evidence.json", "artifacts/md-pilot-results.json", ".github/workflows/ci.yml"],
-      "remaining_requirement": "Independently rerun the MD extraction and analysis, archive corrected or explained CL100 inputs, and add experimental validation with raw replicate data."
+      "finding": "Code, schemas, model artifacts, source hashes, 35 reconstructed plot points, a selective ZIP64 extractor, all 34 ramp trajectories, and the 102-frame connected-opening summary are auditable; the 11 GB raw trajectories remain external/local and no independent laboratory test exists.",
+      "evidence": ["research/literature/pals-redigitization-projects.json", "research/external-evidence.json", "artifacts/md-full-ramp-openings.json", "research/md-connected-opening-grid-sensitivity.json", ".github/workflows/ci.yml"],
+      "remaining_requirement": "Independently rerun the MD extraction and analysis from the DOI, archive corrected or explained CL100 inputs, and add experimental validation with raw replicate data."
     }
   ],
-  "overall_conclusion": "The repository records three partial checks, one failed physical-stability pilot, and one untested downstream validation boundary. The failure is intentionally visible: Polly remains an exploratory research scaffold, not a validated additive-leaching predictor."
+  "overall_conclusion": "The repository records three partial checks, one failed physical-stability result, and one untested downstream validation boundary. Full-ramp connected-opening calculations advance the geometric diagnostic but do not validate additive migration or leaching."
 }

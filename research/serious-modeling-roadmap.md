@@ -39,8 +39,8 @@ Any future calibrated uncertainty should use a justified hierarchical or group-l
 
 1. Curate a polyurethane formulation schema and 50–100 fully sourced pilot records.
 2. Rebenchmark Tg with PolyMetriX `TgSplitter`, the documented MOFDScribe Kennard–Stone and LOCO splitters, plus explicit chemistry-family/laboratory grouping, tree/graph/pretrained baselines, and confidence intervals.
-3. Reconcile the failed CL100 topology/coordinate bond check from the completed three-temperature pilot (DOI [`10.5281/zenodo.21986975`](https://doi.org/10.5281/zenodo.21986975)), then analyze the complete 17-temperature CL20 and CL100 ramps, reproduce density/Tg/RDF observables, and add 5–10 independently initialized cells for one precisely defined formulation per selected family. The deposit alone is one study and must not be presented as cross-family validation.
-4. Calculate per-frame connected largest-free-sphere or pore-limiting-diameter metrics, retain complete trajectories as evaluation groups, and analyze pathway lifetimes and rare/transient opening events rather than treating static per-frame pore size as transport.
+3. Reconcile the failed CL100 topology/coordinate bond check from the complete 17-temperature CL20/CL100 analysis (DOI [`10.5281/zenodo.21986975`](https://doi.org/10.5281/zenodo.21986975)), reproduce RDF observables, and add 5–10 independently initialized cells for one precisely defined formulation per selected family. The deposit alone is one study and must not be presented as cross-family validation.
+4. Extend the completed 102-frame static connected-opening diagnostic with converged spatial grids, pathway lifetimes, and rare/transient opening events. Retain complete trajectories as evaluation groups rather than treating static per-frame pore size as transport.
 5. Simulate one or two known additives plus a small size/interaction probe grid; estimate diffusion and partitioning separately.
 6. Add thermoset network construction and physical-stability audits.
 7. Compare against independent migrated-mass experiments, then run laboratory- and chemistry-family-held-out evaluation and archive the benchmark.
