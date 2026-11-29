@@ -14,7 +14,10 @@ class ScientificValidationStatusTests(unittest.TestCase):
         self.assertEqual(5, len(data["checks"]))
         self.assertEqual(5, len({item["check_id"] for item in data["checks"]}))
         self.assertEqual("not_tested", next(item for item in data["checks"] if item["check_id"] == "physical_stability")["status"])
-        self.assertNotIn("pass", {item["status"] for item in data["checks"]})
+        statuses = [item["status"] for item in data["checks"]]
+        self.assertEqual(3, statuses.count("partial"))
+        self.assertEqual(2, statuses.count("not_tested"))
+        self.assertNotIn("pass", statuses)
 
 
 if __name__ == "__main__":
