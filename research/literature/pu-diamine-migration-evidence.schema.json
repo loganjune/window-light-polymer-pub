@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/window-light-polymer/pu-diamine-migration-evidence.schema.json",
+  "title": "Polyurethane diamine migration evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "source_id", "citation", "doi", "source_url", "license",
+    "retrieval", "source_artifacts", "study_design", "observations", "eligibility"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "source_id": {"type": "string", "minLength": 3},
+    "citation": {"type": "string", "minLength": 20},
+    "doi": {"type": "string", "pattern": "^10\\.[0-9]{4,9}/\\S+$"},
+    "source_url": {"type": "string", "format": "uri"},
+    "license": {"const": "CC BY-NC 4.0"},
+    "retrieval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["verified_on", "full_text_xml_url", "supplementary_bundle_url"],
+      "properties": {
+        "verified_on": {"type": "string", "format": "date"},
+        "full_text_xml_url": {"type": "string", "format": "uri"},
+        "supplementary_bundle_url": {"type": "string", "format": "uri"}
+      }
+    },
+    "source_artifacts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "role", "md5"],
+        "properties": {
+          "name": {"type": "string", "minLength": 3},
+          "role": {"enum": ["article_pdf", "supplement_pdf"]},
+          "md5": {"type": "string", "pattern": "^[0-9a-f]{32}$"}
+        }
+      }
+    },
+    "study_design": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["matrices", "protocol", "analytical_limit", "model_context", "conflict_of_interest"],
+      "properties": {
+        "matrices": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["foam_id", "description", "isocyanate", "density_kg_m3", "index", "migration_test_total_diamine_mg_kg"],
+            "properties": {
+              "foam_id": {"enum": ["TDI-polyether-foam", "MDI-polyether-foam"]},
+              "description": {"type": "string", "minLength": 5},
+              "isocyanate": {"enum": ["TDI", "MDI"]},
+              "density_kg_m3": {"type": "number", "exclusiveMinimum": 0},
+              "index": {"type": "number", "exclusiveMinimum": 0},
+              "migration_test_total_diamine_mg_kg": {"type": "number", "minimum": 0}
+            }
+          }
+        },
+        "protocol": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sample_diameter_mm", "sample_height_mm", "compression_percent", "period_hours", "periods_per_test_day", "test_days", "receiving_media", "analysis"],
+          "properties": {
+            "sample_diameter_mm": {"type": "number", "exclusiveMinimum": 0},
+            "sample_height_mm": {"type": "number", "exclusiveMinimum": 0},
+            "compression_percent": {"type": "number", "minimum": 0, "maximum": 100},
+            "period_hours": {"type": "number", "exclusiveMinimum": 0},
+            "periods_per_test_day": {"type": "integer", "minimum": 1},
+            "test_days": {"type": "array", "items": {"type": "integer", "minimum": 0}, "minItems": 1, "uniqueItems": true},
+            "receiving_media": {"type": "string", "minLength": 10},
+            "analysis": {"type": "string", "minLength": 5}
+          }
+        },
+        "analytical_limit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["loq_ng_per_sample", "equivalent_rate_ug_m2_h"],
+          "properties": {
+            "loq_ng_per_sample": {"type": "number", "exclusiveMinimum": 0},
+            "equivalent_rate_ug_m2_h": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        "model_context": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["diffusion_coefficient_m2_s", "foam_solid_fraction", "tortuosity", "initial_2_6_tda_mg_kg"],
+          "properties": {
+            "diffusion_coefficient_m2_s": {"type": "number", "exclusiveMinimum": 0},
+            "foam_solid_fraction": {"type": "number", "exclusiveMinimum": 0, "maximum": 1},
+            "tortuosity": {"type": "number", "minimum": 1},
+            "initial_2_6_tda_mg_kg": {"type": "number", "minimum": 0}
+          }
+        },
+        "conflict_of_interest": {"type": "string", "minLength": 20}
+      }
+    },
+    "observations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "#/$defs/observation"}
+    },
+    "eligibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["polly_map_training", "external_validation_design", "reason"],
+      "properties": {
+        "polly_map_training": {"const": false},
+        "external_validation_design": {"const": true},
+        "reason": {"type": "string", "minLength": 20}
+      }
+    }
+  },
+  "$defs": {
+    "observation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["record_id", "foam_id", "analytes", "test_type", "timing", "value", "independence", "locator", "polly_map_training"],
+      "properties": {
+        "record_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]+$"},
+        "foam_id": {"enum": ["TDI-polyether-foam", "MDI-polyether-foam"]},
+        "analytes": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 3}},
+        "test_type": {"enum": ["preliminary_15h", "time_course_3h"]},
+        "timing": {"type": "string", "minLength": 3},
+        "value": {"$ref": "#/$defs/value"},
+        "independence": {"enum": ["average_top_bottom", "individual_period", "period_unspecified", "multi_day_summary"]},
+        "locator": {"type": "string", "minLength": 10},
+        "polly_map_training": {"const": false},
+        "notes": {"type": "string", "minLength": 5}
+      }
+    },
+    "value": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "unit", "exact"],
+          "properties": {
+            "kind": {"const": "exact"},
+            "unit": {"const": "ng per sample"},
+            "exact": {"type": "number", "minimum": 0}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "unit", "lower", "upper"],
+          "properties": {
+            "kind": {"const": "range"},
+            "unit": {"const": "ng per sample"},
+            "lower": {"type": "number", "minimum": 0},
+            "upper": {"type": "number", "minimum": 0}
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["kind", "unit", "censor_limit", "operator"],
+          "properties": {
+            "kind": {"const": "left_censored"},
+            "unit": {"const": "ng per sample"},
+            "censor_limit": {"type": "number", "minimum": 0},
+            "operator": {"enum": ["less_than", "less_than_or_equal"]}
+          }
+        }
+      ]
+    }
+  }
+}

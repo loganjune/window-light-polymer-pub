@@ -35,6 +35,7 @@
         "force_field": "GAFF2",
         "production_condition": "500 ns NPT at 300 K and 1 bar",
         "temperature_protocol": "17 independent temperatures, 50.15 K to 450.15 K in 25 K increments, 250 ns per temperature",
+        "crosslinked_temperature_ramp_sets_confirmed_in_archive_preview": "20 and 100 percent",
         "crosslink_density_percent": "20, 40, 60, 80, 100"
       }
     },
@@ -44,7 +45,7 @@
       "evidence_type": "experimental_migration_study",
       "doi": "10.1177/07482337231172816",
       "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210196/",
-      "license": "Open-access article; reuse governed by the article license",
+      "license": "CC BY-NC 4.0",
       "access": "open_article",
       "verified_on": "2026-11-28",
       "relevance": [
@@ -52,9 +53,11 @@
         "Reports initial amine concentrations and compares migration with a diffusion model",
         "Provides a real migrated-mass validation design rather than a cavity-size surrogate"
       ],
-      "training_status": "registered_not_extracted",
+      "training_status": "curated_validation_only",
+      "curated_evidence_path": "research/literature/pu-diamine-migration-evidence.json",
+      "curated_schema_path": "research/literature/pu-diamine-migration-evidence.schema.json",
       "limitations": [
-        "Numeric time-series values require source-faithful extraction with limits of quantification and censoring retained.",
+        "The article's explicitly reported narrative values are curated with limits of quantification and censoring retained, but raw replicate tables are unavailable.",
         "The measurements concern aromatic diamine residues in two foam systems, not arbitrary additives or dense polyurethane families.",
         "The study was funded by the International Isocyanate Institute and two authors reported employment by it; independent replication is needed.",
         "It does not contain matched PALS or connected-opening trajectories for the same specimens."
