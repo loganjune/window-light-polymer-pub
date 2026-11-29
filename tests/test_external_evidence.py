@@ -8,6 +8,7 @@ from window_light_polymer.external_evidence import (
     DEFAULT_REGISTRY_PATH,
     DEFAULT_SCHEMA_PATH,
     load_registry,
+    validate_curated_evidence,
     verify_present_archives,
 )
 
@@ -17,9 +18,19 @@ class ExternalEvidenceTests(unittest.TestCase):
         registry = load_registry(DEFAULT_REGISTRY_PATH, DEFAULT_SCHEMA_PATH)
         self.assertEqual(2, len(registry["sources"]))
         self.assertEqual(
-            {"registered_not_downloaded", "registered_not_extracted"},
+            {"registered_not_downloaded", "curated_validation_only"},
             {source["training_status"] for source in registry["sources"]},
         )
+
+    def test_curated_migration_evidence_preserves_censoring_and_exclusion(self):
+        registry = load_registry(DEFAULT_REGISTRY_PATH, DEFAULT_SCHEMA_PATH)
+        curated = validate_curated_evidence(registry)
+        self.assertEqual(1, len(curated))
+        observations = curated[0]["observations"]
+        self.assertEqual(15, len(observations))
+        self.assertTrue(all(not row["polly_map_training"] for row in observations))
+        self.assertTrue(any(row["value"]["kind"] == "left_censored" for row in observations))
+        self.assertTrue(any(row["independence"] == "multi_day_summary" for row in observations))
 
     def test_duplicate_source_ids_are_rejected(self):
         registry = json.loads(DEFAULT_REGISTRY_PATH.read_text(encoding="utf-8"))

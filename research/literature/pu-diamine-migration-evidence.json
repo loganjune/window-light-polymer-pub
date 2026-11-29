@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "source_id": "karlsson-2023-pu-foam-diamine-migration",
+  "citation": "D. Karlsson, M. W. Spence, P. M. Plehiers, Emission and time-resolved migration rates of aromatic diamines from two flexible polyurethane foams, Toxicology and Industrial Health 39 (2023) 298-312.",
+  "doi": "10.1177/07482337231172816",
+  "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10210196/",
+  "license": "CC BY-NC 4.0",
+  "retrieval": {
+    "verified_on": "2026-11-28",
+    "full_text_xml_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10210196/fullTextXML",
+    "supplementary_bundle_url": "https://www.ebi.ac.uk/europepmc/webservices/rest/PMC10210196/supplementaryFiles"
+  },
+  "source_artifacts": [
+    {"name": "10.1177_07482337231172816.pdf", "role": "article_pdf", "md5": "9b44494a0ad7c10edcc533485208447b"},
+    {"name": "sj-pdf-1-tih-10.1177_07482337231172816.pdf", "role": "supplement_pdf", "md5": "d5045c536af78c7838328cf598cec59c"},
+    {"name": "sj-pdf-2-tih-10.1177_07482337231172816.pdf", "role": "supplement_pdf", "md5": "5bc98cd25b2fa1ab3eeb4795102187e1"},
+    {"name": "sj-pdf-3-tih-10.1177_07482337231172816.pdf", "role": "supplement_pdf", "md5": "e986df299dd53c35b7365dfb2ef22973"},
+    {"name": "sj-pdf-4-tih-10.1177_07482337231172816.pdf", "role": "supplement_pdf", "md5": "beeb66b6afac2f934c9c21940b025a40"},
+    {"name": "sj-pdf-5-tih-10.1177_07482337231172816.pdf", "role": "supplement_pdf", "md5": "026cd91f6d59b437558e90f0c8d16548"},
+    {"name": "sj-pdf-6-tih-10.1177_07482337231172816.pdf", "role": "supplement_pdf", "md5": "98f6aedec4ecc480f66f09317c0ec715"}
+  ],
+  "study_design": {
+    "matrices": [
+      {
+        "foam_id": "TDI-polyether-foam",
+        "description": "Standard flexible polyether polyurethane foam",
+        "isocyanate": "TDI",
+        "density_kg_m3": 25.8,
+        "index": 108,
+        "migration_test_total_diamine_mg_kg": 5.1
+      },
+      {
+        "foam_id": "MDI-polyether-foam",
+        "description": "Viscoelastic flexible polyether polyurethane foam",
+        "isocyanate": "MDI",
+        "density_kg_m3": 50.4,
+        "index": 104,
+        "migration_test_total_diamine_mg_kg": 14.1
+      }
+    ],
+    "protocol": {
+      "sample_diameter_mm": 45,
+      "sample_height_mm": 100,
+      "compression_percent": 25,
+      "period_hours": 3,
+      "periods_per_test_day": 2,
+      "test_days": [1, 2, 3, 4, 5, 10, 35],
+      "receiving_media": "Light cotton fabric and two glass-fiber filters per face, moistened with 400 uL of 0.1% aqueous acetic acid",
+      "analysis": "PFPA derivatization followed by LC-MS/MS"
+    },
+    "analytical_limit": {
+      "loq_ng_per_sample": 1,
+      "equivalent_rate_ug_m2_h": 0.2
+    },
+    "model_context": {
+      "diffusion_coefficient_m2_s": 2e-12,
+      "foam_solid_fraction": 0.026,
+      "tortuosity": 1.7320508075688772,
+      "initial_2_6_tda_mg_kg": 1.7
+    },
+    "conflict_of_interest": "The study was funded by the International Isocyanate Institute; two authors reported employment by the Institute, which is funded by TDI and MDI producers."
+  },
+  "observations": [
+    {"record_id": "tdi-preliminary-2-4-tda", "foam_id": "TDI-polyether-foam", "analytes": ["2,4-TDA"], "test_type": "preliminary_15h", "timing": "15 h", "value": {"kind": "exact", "unit": "ng per sample", "exact": 11.5}, "independence": "average_top_bottom", "locator": "Results > Migration testing; Figure 5 context", "polly_map_training": false},
+    {"record_id": "tdi-preliminary-2-6-tda", "foam_id": "TDI-polyether-foam", "analytes": ["2,6-TDA"], "test_type": "preliminary_15h", "timing": "15 h", "value": {"kind": "exact", "unit": "ng per sample", "exact": 10.5}, "independence": "average_top_bottom", "locator": "Results > Migration testing; Figure 5 context", "polly_map_training": false},
+    {"record_id": "mdi-preliminary-2-4-mda", "foam_id": "MDI-polyether-foam", "analytes": ["2,4'-MDA"], "test_type": "preliminary_15h", "timing": "15 h", "value": {"kind": "exact", "unit": "ng per sample", "exact": 3}, "independence": "average_top_bottom", "locator": "Results > Migration testing", "polly_map_training": false},
+    {"record_id": "mdi-preliminary-other-isomers", "foam_id": "MDI-polyether-foam", "analytes": ["2,2'-MDA", "4,4'-MDA"], "test_type": "preliminary_15h", "timing": "15 h", "value": {"kind": "left_censored", "unit": "ng per sample", "censor_limit": 1, "operator": "less_than_or_equal"}, "independence": "average_top_bottom", "locator": "Results > Migration testing", "polly_map_training": false},
+    {"record_id": "mdi-day1-period1-4-4-mda", "foam_id": "MDI-polyether-foam", "analytes": ["4,4'-MDA"], "test_type": "time_course_3h", "timing": "Day 1, period 1", "value": {"kind": "exact", "unit": "ng per sample", "exact": 1}, "independence": "individual_period", "locator": "Results > Migration testing", "polly_map_training": false},
+    {"record_id": "mdi-day1-period1-2-4-mda", "foam_id": "MDI-polyether-foam", "analytes": ["2,4'-MDA"], "test_type": "time_course_3h", "timing": "Day 1, period 1", "value": {"kind": "exact", "unit": "ng per sample", "exact": 3}, "independence": "individual_period", "locator": "Results > Migration testing", "polly_map_training": false},
+    {"record_id": "mdi-day1-period2-2-2-mda", "foam_id": "MDI-polyether-foam", "analytes": ["2,2'-MDA"], "test_type": "time_course_3h", "timing": "Day 1, period 2", "value": {"kind": "exact", "unit": "ng per sample", "exact": 1}, "independence": "individual_period", "locator": "Results > Migration testing", "polly_map_training": false},
+    {"record_id": "mdi-day1-period2-2-4-mda", "foam_id": "MDI-polyether-foam", "analytes": ["2,4'-MDA"], "test_type": "time_course_3h", "timing": "Day 1, period 2", "value": {"kind": "exact", "unit": "ng per sample", "exact": 2}, "independence": "individual_period", "locator": "Results > Migration testing", "polly_map_training": false},
+    {"record_id": "mdi-day2-4-4-mda", "foam_id": "MDI-polyether-foam", "analytes": ["4,4'-MDA"], "test_type": "time_course_3h", "timing": "Day 2, one of two periods", "value": {"kind": "exact", "unit": "ng per sample", "exact": 1}, "independence": "period_unspecified", "locator": "Results > Migration testing", "polly_map_training": false},
+    {"record_id": "mdi-days3-35-all-isomers", "foam_id": "MDI-polyether-foam", "analytes": ["2,2'-MDA", "2,4'-MDA", "4,4'-MDA"], "test_type": "time_course_3h", "timing": "Days 3, 4, 5, 10, and 35; both periods", "value": {"kind": "left_censored", "unit": "ng per sample", "censor_limit": 1, "operator": "less_than"}, "independence": "multi_day_summary", "locator": "Results > Migration testing", "polly_map_training": false, "notes": "A summary of repeated censored tests, not one independent observation."},
+    {"record_id": "tdi-day1-period1-2-6-tda", "foam_id": "TDI-polyether-foam", "analytes": ["2,6-TDA"], "test_type": "time_course_3h", "timing": "Day 1, period 1", "value": {"kind": "range", "unit": "ng per sample", "lower": 15, "upper": 18}, "independence": "individual_period", "locator": "Results > Migration testing; Figure 6", "polly_map_training": false},
+    {"record_id": "tdi-day1-period2-2-6-tda", "foam_id": "TDI-polyether-foam", "analytes": ["2,6-TDA"], "test_type": "time_course_3h", "timing": "Day 1, period 2", "value": {"kind": "exact", "unit": "ng per sample", "exact": 3}, "independence": "individual_period", "locator": "Results > Migration testing; Figure 6", "polly_map_training": false},
+    {"record_id": "tdi-days2-3-2-6-tda", "foam_id": "TDI-polyether-foam", "analytes": ["2,6-TDA"], "test_type": "time_course_3h", "timing": "Days 2 and 3", "value": {"kind": "range", "unit": "ng per sample", "lower": 1, "upper": 2}, "independence": "multi_day_summary", "locator": "Results > Migration testing; Figure 6", "polly_map_training": false, "notes": "The article reports a range per test rather than all replicate values."},
+    {"record_id": "tdi-day1-period1-2-4-tda", "foam_id": "TDI-polyether-foam", "analytes": ["2,4-TDA"], "test_type": "time_course_3h", "timing": "Day 1, period 1", "value": {"kind": "left_censored", "unit": "ng per sample", "censor_limit": 1, "operator": "less_than"}, "independence": "individual_period", "locator": "Results > Migration testing", "polly_map_training": false, "notes": "Described as below but close to the LOQ; no invented point estimate."},
+    {"record_id": "tdi-days4-35-both-isomers", "foam_id": "TDI-polyether-foam", "analytes": ["2,4-TDA", "2,6-TDA"], "test_type": "time_course_3h", "timing": "Days 4, 5, 10, and 35; both periods", "value": {"kind": "left_censored", "unit": "ng per sample", "censor_limit": 1, "operator": "less_than"}, "independence": "multi_day_summary", "locator": "Results > Migration testing; Figure 6", "polly_map_training": false, "notes": "A summary of repeated censored tests, not one independent observation."}
+  ],
+  "eligibility": {
+    "polly_map_training": false,
+    "external_validation_design": true,
+    "reason": "These narrative-level migrated-mass observations preserve censoring and test geometry, but have no matched connected-opening trajectory, partition coefficient, raw replicate table, or independent laboratory replication."
+  }
+}

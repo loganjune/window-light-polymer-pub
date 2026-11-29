@@ -2,11 +2,15 @@ import json
 import unittest
 from pathlib import Path
 
+from jsonschema import Draft202012Validator, FormatChecker
+
 from window_light_polymer.literature_proxy import tao_eldrup_radius_angstrom
 
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE_PATH = PROJECT_ROOT / "research" / "literature" / "pu-free-volume-evidence.jsonl"
+DIGITIZATION_MANIFEST_PATH = PROJECT_ROOT / "research" / "literature" / "pals-digitization-sources.json"
+DIGITIZATION_SCHEMA_PATH = PROJECT_ROOT / "research" / "literature" / "pals-digitization-sources.schema.json"
 
 
 class LiteratureEvidenceTests(unittest.TestCase):
@@ -85,6 +89,32 @@ class LiteratureEvidenceTests(unittest.TestCase):
         for record in records:
             expected = 2.0 * tao_eldrup_radius_angstrom(record["measurement"]["value"])
             self.assertAlmostEqual(record["derived"]["spherical_equivalent_diameter_a"], expected, places=3)
+
+    def test_digitized_records_have_recovered_source_assets(self) -> None:
+        manifest = json.loads(DIGITIZATION_MANIFEST_PATH.read_text(encoding="utf-8"))
+        schema = json.loads(DIGITIZATION_SCHEMA_PATH.read_text(encoding="utf-8"))
+        Draft202012Validator(schema, format_checker=FormatChecker()).validate(manifest)
+        assets_by_source = {}
+        for asset in manifest["figure_assets"]:
+            assets_by_source.setdefault(asset["source_id"], []).extend(asset["covered_figure_locators"])
+
+        digitized = [record for record in self.records if record["extraction"]["kind"] == "figure_digitized"]
+        self.assertTrue(digitized)
+        for record in digitized:
+            covered = assets_by_source.get(record["source_id"], [])
+            self.assertTrue(
+                any(locator in record["extraction"]["locator"] for locator in covered),
+                f"No recovered source figure for {record['record_id']}",
+            )
+        self.assertEqual(
+            {
+                "axis_calibration_pixels",
+                "selected_point_pixels",
+                "extraction_software_version",
+                "operator_and_date",
+            },
+            set(manifest["missing_calibration_metadata"]),
+        )
 
 
 if __name__ == "__main__":

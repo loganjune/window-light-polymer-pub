@@ -45,7 +45,7 @@ Any future calibrated uncertainty should use a justified hierarchical or group-l
 6. Add thermoset network construction and physical-stability audits.
 7. Compare against independent migrated-mass experiments, then run laboratory- and chemistry-family-held-out evaluation and archive the benchmark.
 
-The [external evidence registry](external-evidence.json) records download/extraction status and limitations. Its registered flexible-foam TDA/MDA study is useful for designing the first migrated-mass check, but is not a general additive dataset and requires source-faithful extraction with censoring and conflicts of interest retained.
+The [external evidence registry](external-evidence.json) records download/extraction status and limitations. Fifteen explicitly reported observations from its flexible-foam TDA/MDA study are preserved in a [schema-validated curation](literature/pu-diamine-migration-evidence.json), with ranges, summary dependence, `<LOQ` censoring, and conflicts of interest retained. They are useful for designing the first migrated-mass check, but are not a general additive dataset or a matched POLLY-MAP training set.
 
 ## Data contract for temperature-dependent distances
 

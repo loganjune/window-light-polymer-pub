@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/window-light-polymer/pals-digitization-sources.schema.json",
+  "title": "Recovered PALS digitization source assets",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "updated", "status", "redistribution_policy", "source_documents", "figure_assets", "missing_calibration_metadata"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "updated": {"type": "string", "format": "date"},
+    "status": {"const": "source_assets_recovered_calibration_projects_missing"},
+    "redistribution_policy": {"type": "string", "minLength": 20},
+    "source_documents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "asset_name", "sha256", "source_url", "availability"],
+        "properties": {
+          "source_id": {"type": "string", "minLength": 3},
+          "asset_name": {"type": "string", "minLength": 3},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "source_url": {"type": "string", "format": "uri"},
+          "availability": {"const": "private_workspace_not_redistributed"}
+        }
+      }
+    },
+    "figure_assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "asset_name", "sha256", "image_dimensions_px", "covered_figure_locators", "provenance_note", "availability"],
+        "properties": {
+          "source_id": {"type": "string", "minLength": 3},
+          "asset_name": {"type": "string", "minLength": 3},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "image_dimensions_px": {
+            "type": "array",
+            "prefixItems": [{"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}],
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "covered_figure_locators": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 3}},
+          "provenance_note": {"type": "string", "minLength": 20},
+          "availability": {"const": "private_workspace_not_redistributed"}
+        }
+      }
+    },
+    "missing_calibration_metadata": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"enum": ["axis_calibration_pixels", "selected_point_pixels", "extraction_software_version", "operator_and_date"]}
+    }
+  }
+}

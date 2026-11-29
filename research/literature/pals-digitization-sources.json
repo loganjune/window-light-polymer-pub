@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-11-28",
+  "status": "source_assets_recovered_calibration_projects_missing",
+  "redistribution_policy": "Checksums, dimensions, and provenance metadata may be public; downloaded papers and extracted source images remain outside both Git repositories unless their licenses are reviewed for redistribution.",
+  "source_documents": [
+    {
+      "source_id": "marques2008",
+      "asset_name": "marques_2008_pcl_ppo_pu.pdf",
+      "sha256": "c08ce3ef91716ac74d57bb8b5acbecf0da478fc6c16f5d3992c7599b52958f16",
+      "source_url": "https://bibliotekanauki.pl/articles/1812490.pdf",
+      "availability": "private_workspace_not_redistributed"
+    },
+    {
+      "source_id": "consolati2016",
+      "asset_name": "consolati_2016_polyester_tpu.pdf",
+      "sha256": "53570f9ab62e7cfd6e66c87f80891483af20e35dee835fc9481bfbe2ce354ce7",
+      "source_url": "https://re.public.polimi.it/bitstream/11311/999232/4/CONSG_OA_01-16.pdf",
+      "availability": "private_workspace_not_redistributed"
+    }
+  ],
+  "figure_assets": [
+    {
+      "source_id": "marques2008",
+      "asset_name": "marques_fig1b.png",
+      "sha256": "da415d01e38cb9b886b3176e634cf330d7224a2dd98f60b6d618f7803ea73dd0",
+      "image_dimensions_px": [1400, 1250],
+      "covered_figure_locators": ["Figure 1b"],
+      "provenance_note": "Recovered from the prior private curation workspace; the image contains Figure 1b and surrounding page context.",
+      "availability": "private_workspace_not_redistributed"
+    },
+    {
+      "source_id": "consolati2016",
+      "asset_name": "consolati2016-figure4.bmp",
+      "sha256": "2da7adcc920349d5683c433c587aaf21c74ba23c14d716cb3ffe38557a9c5e7e",
+      "image_dimensions_px": [1500, 1500],
+      "covered_figure_locators": ["Figure 4"],
+      "provenance_note": "Recovered from the prior private curation workspace; extraction software and the original pixel selections were not recorded.",
+      "availability": "private_workspace_not_redistributed"
+    },
+    {
+      "source_id": "mondal2006",
+      "asset_name": "mondal2006-figures4-5.jpg",
+      "sha256": "eb4b7063e23f23785b6bbe35176949849fdb9a096222caf5ea2fc3fc1e1666bb",
+      "image_dimensions_px": [911, 1338],
+      "covered_figure_locators": ["Figure 4", "Figure 5"],
+      "provenance_note": "Recovered from the prior private curation workspace; the image preserves axes, data marks, legends, and captions.",
+      "availability": "private_workspace_not_redistributed"
+    },
+    {
+      "source_id": "mondal2006",
+      "asset_name": "mondal2006-figures6-7.jpg",
+      "sha256": "09da287185afdc892cb838beab3c2504573ba17cd3b1b5be4c3303b940117927",
+      "image_dimensions_px": [952, 1405],
+      "covered_figure_locators": ["Figure 7"],
+      "provenance_note": "Recovered from the prior private curation workspace; the image preserves axes, data marks, legends, and captions.",
+      "availability": "private_workspace_not_redistributed"
+    },
+    {
+      "source_id": "mondal2006",
+      "asset_name": "mondal2006-figure8.jpg",
+      "sha256": "19ccad54be3b8a712eb1b822f9282f5ad931814ab881fe0e022d1b46bac11fab",
+      "image_dimensions_px": [853, 550],
+      "covered_figure_locators": ["Figure 8"],
+      "provenance_note": "Recovered cross-check figure from the prior private curation workspace; it does not replace the primary lifetime-plot calibrations.",
+      "availability": "private_workspace_not_redistributed"
+    }
+  ],
+  "missing_calibration_metadata": [
+    "axis_calibration_pixels",
+    "selected_point_pixels",
+    "extraction_software_version",
+    "operator_and_date"
+  ]
+}

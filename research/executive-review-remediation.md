@@ -38,15 +38,16 @@ Three process gaps allowed that behavior to survive:
 | Shallow schemas accepted semantically incomplete nested artifacts | Type closed nested structures, source links, series metadata, evaluations and reproducibility fields | Executed Draft 2020-12 validation |
 | Version pins and movable Action tags left supply-chain drift | Hash-lock Python distributions and pin Actions to release commit SHAs | CI installs with `--require-hashes` |
 | Useful external evidence could be mentioned without a reproducible intake state | Added a schema-validated registry with source status, limitations, and official archive MD5 values | Unit tests and CI execute the registry; optional local checksum audit never auto-downloads large files |
+| Migration values could lose censoring or source-file identity during transcription | Curated only explicitly reported exact/range/censored values, recorded dependence and geometry, and preserved the article/supplement MD5 inventory | Schema and tests reject pseudo-exact values, duplicate records, reversed ranges, and training eligibility; all six retrieved supplement PDFs matched the publisher XML MD5 values |
 
 ## Remaining evidence gaps—not software bugs
 
 - The 123 PU Tg rows are all from one source and are not formulation records.
 - The descriptor-tail holdout is one deterministic descriptor-distance split, not a laboratory- or chemistry-family-held-out benchmark.
 - The PALS set contains four papers and seven correlated temperature series; it is not connected-opening training data.
-- Existing digitized observations retain figure locators and tolerances but not the original pixel calibration projects. Exact independent redigitization still requires those projects or renewed access to the source figures.
-- An open crosslinked-PU atomistic MD deposit is now registered with archive checksums, but its 25.1 GB of trajectories is not downloaded, independently reproduced, or converted into validated connected-opening labels.
-- A time-resolved TDA/MDA migration paper for flexible polyether PU foams is registered, but its censored figure data is not yet extracted into a training table and it lacks matched PALS/connected-opening trajectories.
+- Source PDFs/images for all figure-digitized PALS observations were recovered and are now represented by public-safe SHA-256, dimension, source-link, and coverage metadata. The prior axis-calibration pixels, selected-point pixels, software/version, and operator/date remain missing, so exact independent redigitization requires reconstructing those calibration projects from the recovered sources.
+- An open crosslinked-PU atomistic MD deposit is registered with archive checksums and its archive inventory is checked, but its 25.1 GB of trajectories is not downloaded, independently reproduced, or converted into validated connected-opening labels. The preview confirms crosslinked temperature ramps for the 20% and 100% endpoints; it does not justify claiming ramps for all five production crosslink densities.
+- Fifteen explicitly reported narrative-level TDA/MDA migration observations from flexible polyether PU foams are schema-curated with exact, range, dependence, and `<LOQ` semantics. The study does not publish a raw replicate table or matched PALS/connected-opening trajectories and is not a POLLY-MAP training set.
 - No validated additive diffusion, partition, or cross-family migrated-mass training dataset exists in this repository.
 - The public repository’s source-available license remains a product-owner decision; changing legal reuse rights requires an explicit license choice.
 
