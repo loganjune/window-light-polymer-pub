@@ -45,10 +45,13 @@ Three process gaps allowed that behavior to survive:
 - The 123 PU Tg rows are all from one source and are not formulation records.
 - The descriptor-tail holdout is one deterministic descriptor-distance split, not a laboratory- or chemistry-family-held-out benchmark.
 - The PALS set contains four papers and seven correlated temperature series; it is not connected-opening training data.
-- Source PDFs/images for all figure-digitized PALS observations were recovered and are now represented by public-safe SHA-256, dimension, source-link, and coverage metadata. The prior axis-calibration pixels, selected-point pixels, software/version, and operator/date remain missing, so exact independent redigitization requires reconstructing those calibration projects from the recovered sources.
+- Source PDFs/images for all figure-digitized PALS observations were recovered. A new public-safe reconstruction records source hashes, axis pixels, selected marker pixels, software, operator/date, and affine transforms for all 35 records. An executable audit verifies complete one-to-one coverage and agreement within each record's digitization tolerance. This reconstruction does not recreate the lost historical clicks; it provides a new independently inspectable extraction.
 - An open crosslinked-PU atomistic MD deposit is registered with archive checksums and its archive inventory is checked, but its 25.1 GB of trajectories is not downloaded, independently reproduced, or converted into validated connected-opening labels. The preview confirms crosslinked temperature ramps for the 20% and 100% endpoints; it does not justify claiming ramps for all five production crosslink densities.
+- A schema-validated MD pilot protocol now fixes the archive, temperature grid, endpoint scope, grouped evaluation, and acceptance checks. Every physical-analysis check remains pending until the archive is downloaded and analyzed.
 - Fifteen explicitly reported narrative-level TDA/MDA migration observations from flexible polyether PU foams are schema-curated with exact, range, dependence, and `<LOQ` semantics. The study does not publish a raw replicate table or matched PALS/connected-opening trajectories and is not a POLLY-MAP training set.
 - No validated additive diffusion, partition, or cross-family migrated-mass training dataset exists in this repository.
 - The public repository’s source-available license remains a product-owner decision; changing legal reuse rights requires an explicit license choice.
 
 These gaps must remain visible. They should be closed with new evidence, not with synthetic precision or stronger wording.
+
+The five research questions and their current pass/partial/not-tested states are recorded in [`scientific-validation-status.json`](./scientific-validation-status.json); CI rejects an accidental all-pass narrative.

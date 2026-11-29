@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/window-light-polymer/md-pilot-protocol.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "updated", "source_id", "archive", "current_status", "scope", "temperature_ramp", "acceptance_checks", "claim_boundary"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "updated": {"type": "string", "format": "date"},
+    "source_id": {"type": "string", "minLength": 3},
+    "archive": {"type": "object", "additionalProperties": false, "required": ["name", "md5"], "properties": {"name": {"type": "string", "minLength": 3}, "md5": {"type": "string", "pattern": "^[0-9a-f]{32}$"}}},
+    "current_status": {"const": "registered_not_downloaded"},
+    "scope": {"type": "object", "additionalProperties": false, "required": ["crosslink_density_percent", "temperature_ramp_endpoints", "independent_source_studies"], "properties": {"crosslink_density_percent": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 100}, "uniqueItems": true}, "temperature_ramp_endpoints": {"type": "array", "items": {"type": "integer", "minimum": 0, "maximum": 100}, "uniqueItems": true}, "independent_source_studies": {"const": 1}}},
+    "temperature_ramp": {"type": "array", "minItems": 17, "maxItems": 17, "items": {"type": "number"}, "uniqueItems": true},
+    "acceptance_checks": {"type": "array", "minItems": 6, "items": {"type": "object", "additionalProperties": false, "required": ["check_id", "criterion", "status"], "properties": {"check_id": {"type": "string", "minLength": 3}, "criterion": {"type": "string", "minLength": 15}, "status": {"const": "pending_archive_analysis"}}}},
+    "claim_boundary": {"type": "string", "minLength": 40}
+  }
+}

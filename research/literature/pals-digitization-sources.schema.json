@@ -8,7 +8,7 @@
   "properties": {
     "schema_version": {"const": "1.0"},
     "updated": {"type": "string", "format": "date"},
-    "status": {"const": "source_assets_recovered_calibration_projects_missing"},
+    "status": {"const": "calibration_projects_reconstructed_and_audited"},
     "redistribution_policy": {"type": "string", "minLength": 20},
     "source_documents": {
       "type": "array",
@@ -50,7 +50,6 @@
     },
     "missing_calibration_metadata": {
       "type": "array",
-      "minItems": 1,
       "uniqueItems": true,
       "items": {"enum": ["axis_calibration_pixels", "selected_point_pixels", "extraction_software_version", "operator_and_date"]}
     }

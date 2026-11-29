@@ -39,6 +39,8 @@ jobs:
           window-light-polymer-fetch
           window-light-polymer-artifact-audit
           window-light-polymer-external-evidence-audit
+          window-light-polymer-digitization-audit
+          window-light-polymer-md-pilot-audit
       - name: Build schema-validated static site
         run: window-light-polymer-static-build --output _site
       - name: Configure Pages

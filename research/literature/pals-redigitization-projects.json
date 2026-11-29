@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-11-28",
+  "method": "Independent reconstruction from recovered source-image pixels. Axis tick centers and marker centers were selected from the fingerprinted images; affine values are recomputed by the audit rather than copied from the curated table.",
+  "projects": [
+    {
+      "project_id": "marques2008-figure1b-r4",
+      "source_id": "marques2008",
+      "figure": "Figure 1b, R4 pane, open-square 5% series",
+      "source_image_sha256": "da415d01e38cb9b886b3176e634cf330d7224a2dd98f60b6d618f7803ea73dd0",
+      "image_dimensions_px": [1400, 1250],
+      "software": "Pillow 12 pixel inspection plus manual marker-center review",
+      "operator_date": "2026-11-28",
+      "axis_calibration": {
+        "x": {"unit": "K", "pixel_1": 389, "value_1": 300, "pixel_2": 758, "value_2": 320, "scale": "linear"},
+        "y": {"unit": "angstrom", "pixel_1": 567, "value_1": 3.4, "pixel_2": 345, "value_2": 3.8, "scale": "linear"}
+      },
+      "x_tolerance": 1.0,
+      "points": [
+        {"record_id": "marques2008-ppo-pcl05-r4-298k", "x_px": 351, "y_px": 438},
+        {"record_id": "marques2008-ppo-pcl05-r4-310k", "x_px": 573, "y_px": 389},
+        {"record_id": "marques2008-ppo-pcl05-r4-324k", "x_px": 831, "y_px": 362}
+      ]
+    },
+    {
+      "project_id": "consolati2016-figure4",
+      "source_id": "consolati2016",
+      "figure": "Figure 4 filled-square lifetime series",
+      "source_image_sha256": "2da7adcc920349d5683c433c587aaf21c74ba23c14d716cb3ffe38557a9c5e7e",
+      "image_dimensions_px": [1500, 1500],
+      "software": "Pillow 12 grayscale threshold scan plus manual marker-center review",
+      "operator_date": "2026-11-28",
+      "axis_calibration": {
+        "x": {"unit": "K", "pixel_1": 191, "value_1": 200, "pixel_2": 1014, "value_2": 300, "scale": "linear"},
+        "y": {"unit": "ns", "pixel_1": 980, "value_1": 1.25, "pixel_2": 159, "value_2": 2.25, "scale": "linear"}
+      },
+      "x_tolerance": 0.75,
+      "points": [
+        {"record_id": "consolati2016-pba-tpu-lifetime-200k", "x_px": 191, "y_px": 962},
+        {"record_id": "consolati2016-pba-tpu-lifetime-208k", "x_px": 257, "y_px": 946},
+        {"record_id": "consolati2016-pba-tpu-lifetime-216k", "x_px": 323, "y_px": 930},
+        {"record_id": "consolati2016-pba-tpu-lifetime-224k", "x_px": 389, "y_px": 913},
+        {"record_id": "consolati2016-pba-tpu-lifetime-232k", "x_px": 454, "y_px": 872},
+        {"record_id": "consolati2016-pba-tpu-lifetime-240k", "x_px": 520, "y_px": 839},
+        {"record_id": "consolati2016-pba-tpu-lifetime-248k", "x_px": 586, "y_px": 790},
+        {"record_id": "consolati2016-pba-tpu-lifetime-256k", "x_px": 652, "y_px": 749},
+        {"record_id": "consolati2016-pba-tpu-lifetime-264k", "x_px": 718, "y_px": 675},
+        {"record_id": "consolati2016-pba-tpu-lifetime-272k", "x_px": 784, "y_px": 617},
+        {"record_id": "consolati2016-pba-tpu-lifetime-280k", "x_px": 849, "y_px": 536},
+        {"record_id": "consolati2016-pba-tpu-lifetime-288k", "x_px": 915, "y_px": 462},
+        {"record_id": "consolati2016-pba-tpu-lifetime-296k", "x_px": 981, "y_px": 381},
+        {"record_id": "consolati2016-pba-tpu-lifetime-304k", "x_px": 1047, "y_px": 347},
+        {"record_id": "consolati2016-pba-tpu-lifetime-312k", "x_px": 1113, "y_px": 290},
+        {"record_id": "consolati2016-pba-tpu-lifetime-320k", "x_px": 1179, "y_px": 240},
+        {"record_id": "consolati2016-pba-tpu-lifetime-328k", "x_px": 1244, "y_px": 191}
+      ]
+    },
+    {
+      "project_id": "mondal2006-figure4",
+      "source_id": "mondal2006",
+      "figure": "Figure 4 blue lifetime series",
+      "source_image_sha256": "eb4b7063e23f23785b6bbe35176949849fdb9a096222caf5ea2fc3fc1e1666bb",
+      "image_dimensions_px": [911, 1338],
+      "software": "Pillow 12 blue-channel segmentation plus manual marker-center review",
+      "operator_date": "2026-11-28",
+      "axis_calibration": {
+        "x": {"unit": "K", "pixel_1": 143, "value_1": 250, "pixel_2": 771, "value_2": 350, "scale": "linear"},
+        "y": {"unit": "ns", "pixel_1": 490.5, "value_1": 0, "pixel_2": 46, "value_2": 3, "scale": "linear"}
+      },
+      "x_tolerance": 4.0,
+      "points": [
+        {"record_id": "mondal2006-mg-eg1-lifetime-268k", "x_px": 255, "y_px": 188},
+        {"record_id": "mondal2006-mg-eg1-lifetime-293k", "x_px": 413, "y_px": 110},
+        {"record_id": "mondal2006-mg-eg1-lifetime-308k", "x_px": 506, "y_px": 96},
+        {"record_id": "mondal2006-mg-eg1-lifetime-323k", "x_px": 599, "y_px": 92},
+        {"record_id": "mondal2006-mg-eg1-lifetime-338k", "x_px": 674, "y_px": 90}
+      ]
+    },
+    {
+      "project_id": "mondal2006-figure5",
+      "source_id": "mondal2006",
+      "figure": "Figure 5 blue lifetime series",
+      "source_image_sha256": "eb4b7063e23f23785b6bbe35176949849fdb9a096222caf5ea2fc3fc1e1666bb",
+      "image_dimensions_px": [911, 1338],
+      "software": "Pillow 12 blue-channel segmentation plus manual marker-center review",
+      "operator_date": "2026-11-28",
+      "axis_calibration": {
+        "x": {"unit": "K", "pixel_1": 144, "value_1": 250, "pixel_2": 746, "value_2": 350, "scale": "linear"},
+        "y": {"unit": "ns", "pixel_1": 1207, "value_1": 2.0, "pixel_2": 758, "value_2": 2.8, "scale": "linear"}
+      },
+      "x_tolerance": 1.0,
+      "points": [
+        {"record_id": "mondal2006-mg-eg2-lifetime-268k", "x_px": 254, "y_px": 1168},
+        {"record_id": "mondal2006-mg-eg2-lifetime-293k", "x_px": 403, "y_px": 949},
+        {"record_id": "mondal2006-mg-eg2-lifetime-308k", "x_px": 493, "y_px": 881},
+        {"record_id": "mondal2006-mg-eg2-lifetime-323k", "x_px": 583, "y_px": 855},
+        {"record_id": "mondal2006-mg-eg2-lifetime-338k", "x_px": 674, "y_px": 820}
+      ]
+    },
+    {
+      "project_id": "mondal2006-figure7",
+      "source_id": "mondal2006",
+      "figure": "Figure 7 blue lifetime series",
+      "source_image_sha256": "09da287185afdc892cb838beab3c2504573ba17cd3b1b5be4c3303b940117927",
+      "image_dimensions_px": [952, 1405],
+      "software": "Pillow 12 blue-channel segmentation plus manual marker-center review",
+      "operator_date": "2026-11-28",
+      "axis_calibration": {
+        "x": {"unit": "K", "pixel_1": 154, "value_1": 250, "pixel_2": 803, "value_2": 350, "scale": "linear"},
+        "y": {"unit": "ns", "pixel_1": 1220, "value_1": 2.1, "pixel_2": 769, "value_2": 3.0, "scale": "linear"}
+      },
+      "x_tolerance": 1.0,
+      "points": [
+        {"record_id": "mondal2006-mg-pg-eg-lifetime-268k", "x_px": 273, "y_px": 1145},
+        {"record_id": "mondal2006-mg-pg-eg-lifetime-293k", "x_px": 435, "y_px": 907},
+        {"record_id": "mondal2006-mg-pg-eg-lifetime-308k", "x_px": 530, "y_px": 841},
+        {"record_id": "mondal2006-mg-pg-eg-lifetime-323k", "x_px": 628, "y_px": 821},
+        {"record_id": "mondal2006-mg-pg-eg-lifetime-338k", "x_px": 723, "y_px": 812}
+      ]
+    }
+  ]
+}

@@ -292,42 +292,42 @@
       "pals_reliability_limit_k": null,
       "points": [
         {
-          "diameter_a": 5.802,
+          "diameter_a": 5.784,
           "diameter_uncertainty_a": 0.05,
           "extraction_kind": "figure_digitized",
-          "o_ps_lifetime_ns": 2.05,
+          "o_ps_lifetime_ns": 2.04,
           "record_id": "mondal2006-mg-eg1-lifetime-268k",
           "temperature_k": 268.0
         },
         {
-          "diameter_a": 6.704,
+          "diameter_a": 6.659,
           "diameter_uncertainty_a": 0.05,
           "extraction_kind": "figure_digitized",
-          "o_ps_lifetime_ns": 2.6,
+          "o_ps_lifetime_ns": 2.57,
           "record_id": "mondal2006-mg-eg1-lifetime-293k",
           "temperature_k": 293.0
         },
         {
-          "diameter_a": 6.809,
+          "diameter_a": 6.794,
           "diameter_uncertainty_a": 0.05,
           "extraction_kind": "figure_digitized",
-          "o_ps_lifetime_ns": 2.67,
+          "o_ps_lifetime_ns": 2.66,
           "record_id": "mondal2006-mg-eg1-lifetime-308k",
           "temperature_k": 308.0
+        },
+        {
+          "diameter_a": 6.838,
+          "diameter_uncertainty_a": 0.05,
+          "extraction_kind": "figure_digitized",
+          "o_ps_lifetime_ns": 2.69,
+          "record_id": "mondal2006-mg-eg1-lifetime-323k",
+          "temperature_k": 323.0
         },
         {
           "diameter_a": 6.853,
           "diameter_uncertainty_a": 0.05,
           "extraction_kind": "figure_digitized",
           "o_ps_lifetime_ns": 2.7,
-          "record_id": "mondal2006-mg-eg1-lifetime-323k",
-          "temperature_k": 323.0
-        },
-        {
-          "diameter_a": 6.882,
-          "diameter_uncertainty_a": 0.05,
-          "extraction_kind": "figure_digitized",
-          "o_ps_lifetime_ns": 2.72,
           "record_id": "mondal2006-mg-eg1-lifetime-338k",
           "temperature_k": 338.0
         }
@@ -413,7 +413,7 @@
     }
   },
   "data": {
-    "archived_digitization_projects": 0,
+    "archived_digitization_projects": 35,
     "curated_records_scanned": 63,
     "curves": 4,
     "displayed_points": 23,
@@ -713,42 +713,42 @@
       "pals_reliability_limit_k": null,
       "points": [
         {
-          "diameter_a": 5.802,
+          "diameter_a": 5.784,
           "diameter_uncertainty_a": 0.05,
           "extraction_kind": "figure_digitized",
-          "o_ps_lifetime_ns": 2.05,
+          "o_ps_lifetime_ns": 2.04,
           "record_id": "mondal2006-mg-eg1-lifetime-268k",
           "temperature_k": 268.0
         },
         {
-          "diameter_a": 6.704,
+          "diameter_a": 6.659,
           "diameter_uncertainty_a": 0.05,
           "extraction_kind": "figure_digitized",
-          "o_ps_lifetime_ns": 2.6,
+          "o_ps_lifetime_ns": 2.57,
           "record_id": "mondal2006-mg-eg1-lifetime-293k",
           "temperature_k": 293.0
         },
         {
-          "diameter_a": 6.809,
+          "diameter_a": 6.794,
           "diameter_uncertainty_a": 0.05,
           "extraction_kind": "figure_digitized",
-          "o_ps_lifetime_ns": 2.67,
+          "o_ps_lifetime_ns": 2.66,
           "record_id": "mondal2006-mg-eg1-lifetime-308k",
           "temperature_k": 308.0
+        },
+        {
+          "diameter_a": 6.838,
+          "diameter_uncertainty_a": 0.05,
+          "extraction_kind": "figure_digitized",
+          "o_ps_lifetime_ns": 2.69,
+          "record_id": "mondal2006-mg-eg1-lifetime-323k",
+          "temperature_k": 323.0
         },
         {
           "diameter_a": 6.853,
           "diameter_uncertainty_a": 0.05,
           "extraction_kind": "figure_digitized",
           "o_ps_lifetime_ns": 2.7,
-          "record_id": "mondal2006-mg-eg1-lifetime-323k",
-          "temperature_k": 323.0
-        },
-        {
-          "diameter_a": 6.882,
-          "diameter_uncertainty_a": 0.05,
-          "extraction_kind": "figure_digitized",
-          "o_ps_lifetime_ns": 2.72,
           "record_id": "mondal2006-mg-eg1-lifetime-338k",
           "temperature_k": 338.0
         }
@@ -976,8 +976,8 @@
   ],
   "name": "Polly literature PALS evidence",
   "reproducibility": {
-    "exact_independent_redigitization_ready": false,
-    "gap": "Existing figure locators and tolerances are recorded, but original pixel calibration projects are not archived.",
+    "exact_independent_redigitization_ready": true,
+    "gap": null,
     "numeric_table_versioned": true
   },
   "schema_version": 3,

@@ -76,7 +76,7 @@ The default live series are formulation-specific:
 
 PALS estimates local spherical-equivalent cavities. It does not establish a sample-spanning connected path. A serious migration model still needs validated connected-pore metrics, independent MD cells or experiments, additive/probe diffusion, partitioning, and measured migrated mass under defined geometry and boundary conditions.
 
-One suitable external atomistic trajectory deposit is registered with official archive checksums but is not downloaded or analyzed. Its preview confirms temperature ramps for the 20% and 100% crosslinked endpoints, not all five production crosslink densities. The experimental paper's explicitly reported migration values are curated with censoring retained, but its raw replicate table is unavailable and it has no matched connected-opening measurements. These discoveries narrow the next work; they do not close the validation gaps.
+One suitable external atomistic trajectory deposit is registered with official archive checksums but is not downloaded or analyzed. Its preview confirms temperature ramps for the 20% and 100% crosslinked endpoints, not all five production crosslink densities. A schema-validated pilot protocol now fixes the checksum, temperature grid, grouped evaluation, and physical acceptance checks. The experimental paper's explicitly reported migration values are curated with censoring retained, but its raw replicate table is unavailable and it has no matched connected-opening measurements. The recovered PALS figures have been independently re-digitized into five machine-audited calibration projects covering all 35 figure-derived records. These changes close provenance and intake-process gaps, not the external validation gaps.
 
 ## Public/private rule
 
