@@ -57,9 +57,9 @@ The browser loads a separate **literature PALS local-cavity evidence layer**. Th
 
 ### Registered external evidence
 
-The machine-validated [external evidence registry](research/external-evidence.json) records two concrete next-step sources: an open 25.1 GB atomistic crosslinked-PU trajectory deposit and a time-resolved TDA/MDA migration study in flexible polyether PU foams. Archive preview checks confirm production trajectories for five crosslink densities and temperature ramps for the 20% and 100% crosslinked endpoints. The deposit has not been downloaded or converted into validated connected-opening labels.
+The machine-validated [external evidence registry](research/external-evidence.json) records two concrete next-step sources: an open 25.1 GB atomistic crosslinked-PU trajectory deposit and a time-resolved TDA/MDA migration study in flexible polyether PU foams. A selective 2.14 GB pilot now covers CL20 and CL100 at 50.15, 300.15, and 450.15 K. Inventory and trajectory integrity passed, but physical stability failed because one CL100 topology bond is 0.13967 nm while the supplied coordinates remain near 0.26 nm. The trajectories have not been converted into validated connected-opening labels.
 
-The executable [MD pilot protocol](research/md-pilot-protocol.json) locks the archive identity, 17-temperature endpoint scope, grouped evaluation rule, and physical-stability acceptance checks before the large download. The [scientific validation matrix](research/scientific-validation-status.json) gives a machine-readable answer to the five serious-model questions; none is currently recorded as passed.
+The executable [MD pilot protocol](research/md-pilot-protocol.json) locks the archive identity, 17-temperature endpoint scope, grouped evaluation rule, and physical-stability acceptance checks. The public-safe [result](artifacts/md-pilot-results.json) and [pilot report](research/md-pilot-report.md) preserve the failed stability result rather than tuning it away. The [scientific validation matrix](research/scientific-validation-status.json) gives a machine-readable answer to the five serious-model questions.
 
 For the migration study, Polly now preserves 15 explicitly reported narrative-level observations in a separate [schema-validated curation](research/literature/pu-diamine-migration-evidence.json). Exact values, ranges, summary-level dependence, and `<LOQ` censoring remain distinct; no half-LOQ pseudo-observation is invented. This is useful external validation design evidence, not POLLY-MAP training data: it has no matched connected-opening trajectory, partition coefficient, raw replicate table, or independent laboratory replication.
 
@@ -67,7 +67,10 @@ For the migration study, Polly now preserves 15 explicitly reported narrative-le
 window-light-polymer-external-evidence-audit
 window-light-polymer-digitization-audit
 window-light-polymer-md-pilot-audit
-# After a manual archive download:
+# Optional local MD tooling; raw trajectories remain git-ignored:
+pip install -e '.[md]'
+window-light-polymer-md-analyze --input-root data/md/pinto-2026
+# After a full manual archive download:
 window-light-polymer-external-evidence-audit --archive-dir path/to/archives
 window-light-polymer-md-pilot-audit --archive-dir path/to/archives
 ```
@@ -132,6 +135,8 @@ src/window_light_polymer/literature_proxy.py curated PALS evidence artifact buil
 src/window_light_polymer/static_site.py schema-validated static-site packager
 src/window_light_polymer/artifact_audit.py train-from-source artifact comparison
 src/window_light_polymer/external_evidence.py external-source registry and archive checksum audit
+src/window_light_polymer/remote_zip.py selective CRC/SHA-verified ZIP64 range extraction
+src/window_light_polymer/md_analysis.py trajectory integrity, density and packing diagnostics
 src/window_light_polymer/predict.py descriptor-level Tg inference command
 src/window_light_polymer/web/       interactive structure explorer
 artifacts/                           model coefficients and complete model card

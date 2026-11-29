@@ -17,10 +17,10 @@
         "Temperature-ramp trajectories spanning 50.15 K to 450.15 K",
         "Coordinates, topology, and trajectories can support density, Tg, radial-distribution, and connected-opening audits"
       ],
-      "training_status": "registered_not_downloaded",
+      "training_status": "selective_pilot_analyzed",
       "limitations": [
-        "The 25.1 GB deposit is not bundled with Polly and has not been independently reproduced here.",
-        "The published trajectories do not become connected-opening labels until a probe-accessibility method and physical-stability audit are run.",
+        "A 2.14 GB selective six-trajectory pilot was downloaded and analyzed; the full 25.1 GB deposit is not bundled with Polly and its complete archive MD5 was not recomputed.",
+        "The CL100 topology and coordinates contain a persistent bond-length mismatch, so the physical-stability pilot failed and the trajectories are not eligible as connected-opening labels.",
         "One study and one network chemistry cannot establish transfer across Polly's selected polyurethane families.",
         "The archive contains no matched additive migrated-mass endpoint for validating a leaching model."
       ],
@@ -36,7 +36,8 @@
         "production_condition": "500 ns NPT at 300 K and 1 bar",
         "temperature_protocol": "17 independent temperatures, 50.15 K to 450.15 K in 25 K increments, 250 ns per temperature",
         "crosslinked_temperature_ramp_sets_confirmed_in_archive_preview": "20 and 100 percent",
-        "crosslink_density_percent": "20, 40, 60, 80, 100"
+        "crosslink_density_percent": "20, 40, 60, 80, 100",
+        "polly_selective_pilot": "CL20 and CL100 at 50.15, 300.15, and 450.15 K; result in artifacts/md-pilot-results.json"
       }
     },
     {
