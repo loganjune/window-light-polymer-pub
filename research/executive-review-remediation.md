@@ -37,6 +37,7 @@ Three process gaps allowed that behavior to survive:
 | Descriptor inference silently selected the weighted model on typos | Reject every model kind except `base` and `pu-weighted` | Negative inference test |
 | Shallow schemas accepted semantically incomplete nested artifacts | Type closed nested structures, source links, series metadata, evaluations and reproducibility fields | Executed Draft 2020-12 validation |
 | Version pins and movable Action tags left supply-chain drift | Hash-lock Python distributions and pin Actions to release commit SHAs | CI installs with `--require-hashes` |
+| Useful external evidence could be mentioned without a reproducible intake state | Added a schema-validated registry with source status, limitations, and official archive MD5 values | Unit tests and CI execute the registry; optional local checksum audit never auto-downloads large files |
 
 ## Remaining evidence gaps—not software bugs
 
@@ -44,7 +45,9 @@ Three process gaps allowed that behavior to survive:
 - The descriptor-tail holdout is one deterministic descriptor-distance split, not a laboratory- or chemistry-family-held-out benchmark.
 - The PALS set contains four papers and seven correlated temperature series; it is not connected-opening training data.
 - Existing digitized observations retain figure locators and tolerances but not the original pixel calibration projects. Exact independent redigitization still requires those projects or renewed access to the source figures.
-- No validated MD connected-pore, additive diffusion, partition, or migrated-mass dataset exists in this repository.
+- An open crosslinked-PU atomistic MD deposit is now registered with archive checksums, but its 25.1 GB of trajectories is not downloaded, independently reproduced, or converted into validated connected-opening labels.
+- A time-resolved TDA/MDA migration paper for flexible polyether PU foams is registered, but its censored figure data is not yet extracted into a training table and it lacks matched PALS/connected-opening trajectories.
+- No validated additive diffusion, partition, or cross-family migrated-mass training dataset exists in this repository.
 - The public repository’s source-available license remains a product-owner decision; changing legal reuse rights requires an explicit license choice.
 
 These gaps must remain visible. They should be closed with new evidence, not with synthetic precision or stronger wording.
