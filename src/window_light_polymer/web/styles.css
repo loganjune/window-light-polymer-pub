@@ -93,6 +93,60 @@ h1 em { color: #4f6359; font-weight: 400; }
   line-height: 1.5;
 }
 
+.project-map { max-width: 1180px; margin: 0 auto; padding: 0 5vw 120px; }
+.project-map-intro {
+  padding-top: 34px;
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 6vw;
+  align-items: end;
+}
+.project-map-intro h2 { margin: 0; font-size: clamp(2.7rem, 5vw, 4.5rem); line-height: 0.98; }
+.project-map-intro h2 em { color: #4f6359; font-weight: 400; }
+.project-map-intro > p { margin: 0; color: #46574e; line-height: 1.7; }
+.project-modules {
+  margin-top: 48px;
+  padding: 1px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--line);
+  box-shadow: var(--shadow);
+}
+.project-module {
+  min-width: 0;
+  min-height: 350px;
+  padding: 26px;
+  background: var(--white);
+  display: flex;
+  flex-direction: column;
+}
+.project-module.linked-module { box-shadow: inset 0 5px 0 var(--acid); }
+.project-module.independent-module { box-shadow: inset 0 5px 0 var(--blue); }
+.project-module.md-module { box-shadow: inset 0 5px 0 var(--coral); }
+.module-meta { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.module-meta span { color: var(--muted); font: 400 1.4rem/1 Georgia, serif; }
+.module-meta strong { color: var(--muted); font-size: 0.65rem; letter-spacing: 0.11em; text-align: right; }
+.project-module h3 { margin: 48px 0 16px; font: 400 1.85rem/1.05 Georgia, serif; letter-spacing: -0.025em; }
+.project-module > p { margin: 0; color: #46574e; font-size: 0.875rem; line-height: 1.6; }
+.project-module .module-boundary { margin-top: 18px; color: var(--muted); font-size: 0.78rem; }
+.project-module .module-boundary strong { color: var(--ink); }
+.project-module a { margin-top: auto; padding-top: 26px; color: var(--ink); font-size: 0.8125rem; font-weight: 800; text-underline-offset: 4px; }
+.dependency-key {
+  padding: 18px 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  color: var(--white);
+  background: var(--ink);
+}
+.dependency-key p { margin: 0; padding: 4px 18px; border-left: 1px solid rgba(255, 255, 255, 0.18); }
+.dependency-key p:first-child { border-left: 0; }
+.dependency-key strong, .dependency-key span { display: block; }
+.dependency-key strong { color: var(--acid); font-size: 0.65rem; letter-spacing: 0.11em; }
+.dependency-key span { margin-top: 8px; color: #c4cec9; font-size: 0.78rem; line-height: 1.45; }
+
 .workspace {
   max-width: 1180px;
   margin: 0 auto;
@@ -366,7 +420,11 @@ footer { padding: 30px 5vw; border-top: 1px solid var(--line); color: var(--mute
 
 @media (max-width: 850px) {
   .hero { padding-top: 72px; }
-  .workspace, .section-intro, .chemistry-copy, .pals-intro, .model-intro, .evidence-grid, .thermal-proxy, .feedback-section > div { grid-template-columns: 1fr; }
+  .workspace, .section-intro, .chemistry-copy, .project-map-intro, .pals-intro, .model-intro, .evidence-grid, .thermal-proxy, .feedback-section > div { grid-template-columns: 1fr; }
+  .project-modules { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dependency-key { grid-template-columns: 1fr; }
+  .dependency-key p { padding: 12px 8px; border-top: 1px solid rgba(255, 255, 255, 0.18); border-left: 0; }
+  .dependency-key p:first-child { border-top: 0; }
   .section-intro .eyebrow { grid-column: auto; }
   .result-card { min-height: 560px; }
   .model-stat-grid { grid-template-columns: 1fr; }
@@ -379,7 +437,9 @@ footer { padding: 30px 5vw; border-top: 1px solid var(--line); color: var(--mute
 @media (max-width: 620px) {
   .topbar { padding: 0 20px; }
   .status { max-width: 145px; overflow: hidden; white-space: nowrap; }
-  .hero, .workspace, .chemistry-section, .pals-section, .model-section { padding-left: 20px; padding-right: 20px; }
+  .hero, .project-map, .workspace, .chemistry-section, .pals-section, .model-section { padding-left: 20px; padding-right: 20px; }
+  .project-modules { grid-template-columns: 1fr; }
+  .project-module { min-height: 300px; }
   .feedback-section { padding-left: 20px; padding-right: 20px; }
   .feedback-section > div { padding: 32px 24px; }
   h1 { font-size: clamp(3rem, 15vw, 4.7rem); }

@@ -36,7 +36,58 @@
         </p>
       </section>
 
-      <section class="workspace" aria-label="Polly polyurethane structure explorer">
+      <section class="project-map" aria-labelledby="project-map-title">
+        <div class="project-map-intro">
+          <div>
+            <p class="eyebrow">FOUR PARTS, ONE RESEARCH PROGRAM</p>
+            <h2 id="project-map-title">What Polly contains.<br /><em>And what is actually connected.</em></h2>
+          </div>
+          <p>
+            Polly combines an educational structure guide, literature PALS evidence, a trained Tg benchmark, and an
+            experimental molecular-dynamics opening analysis. Only the structure selector and PALS viewer exchange data;
+            the Tg and MD tracks are independent tests.
+          </p>
+        </div>
+
+        <div class="project-modules">
+          <article class="project-module linked-module">
+            <div class="module-meta"><span>01</span><strong>INTERACTIVE GUIDE</strong></div>
+            <h3>Structure guide</h3>
+            <p>Compare thermoplastic and thermoset architectures across four polyurethane soft-segment families.</p>
+            <p class="module-boundary"><strong>Boundary:</strong> educational structure explanation, not a property prediction.</p>
+            <a href="#structure-guide">Explore structures</a>
+          </article>
+          <article class="project-module linked-module">
+            <div class="module-meta"><span>02</span><strong>LITERATURE EVIDENCE</strong></div>
+            <h3>Polly PALS</h3>
+            <p>39 numeric observations from four papers, organized into seven formulation-specific evidence series.</p>
+            <p class="module-boundary"><strong>Boundary:</strong> local spherical-equivalent cavities, not connected pathways.</p>
+            <a href="#polly-pals">Inspect PALS evidence</a>
+          </article>
+          <article class="project-module independent-module">
+            <div class="module-meta"><span>03</span><strong>TRAINED BASELINE</strong></div>
+            <h3>Tg benchmark</h3>
+            <p>7,367 polymers and 123 polyurethane records test descriptor-to-Tg transfer and fine-tuning tradeoffs.</p>
+            <p class="module-boundary"><strong>Boundary:</strong> a separate benchmark; it does not drive the PALS or MD results.</p>
+            <a href="#tg-benchmark">Review the benchmark</a>
+          </article>
+          <article class="project-module md-module">
+            <div class="module-meta"><span>04</span><strong>EXPERIMENTAL MD</strong></div>
+            <h3>Polly Openings</h3>
+            <p>34 trajectories and 102 sampled frames test temperature, probe-size, and crosslink-density sensitivity.</p>
+            <p class="module-boundary"><strong>Boundary:</strong> CL100 failed stability; this is not a leaching predictor.</p>
+            <a href="#md-openings">See the MD status</a>
+          </article>
+        </div>
+
+        <div class="dependency-key" aria-label="Data relationships between Polly modules">
+          <p><strong>ACTIVE WEBSITE LINK</strong><span>Structure guide → chooses matched → Polly PALS</span></p>
+          <p><strong>SEPARATE TEST</strong><span>Tg benchmark does not change with the selector</span></p>
+          <p><strong>SEPARATE RESEARCH TRACK</strong><span>MD openings carry their own stability failure</span></p>
+        </div>
+      </section>
+
+      <section class="workspace" id="structure-guide" aria-label="Polly polyurethane structure explorer">
         <div class="viewer-card">
           <div class="card-heading">
             <div>
@@ -111,7 +162,7 @@
         </aside>
       </section>
 
-      <section class="pals-section" aria-labelledby="thermal-title">
+      <section class="pals-section" id="polly-pals" aria-labelledby="thermal-title">
         <div class="pals-intro">
           <div>
             <p class="eyebrow">LINKED TO THE STRUCTURE SELECTION</p>
@@ -208,7 +259,7 @@
 
       </section>
 
-      <section class="model-section" aria-labelledby="model-title">
+      <section class="model-section" id="tg-benchmark" aria-labelledby="model-title">
         <div class="model-intro">
           <div>
             <p class="eyebrow">SEPARATE, FIXED BENCHMARK</p>
@@ -260,8 +311,8 @@
           </aside>
         </div>
 
-        <div class="next-model">
-          <p class="eyebrow">SERIOUS MODELING · ON DECK</p>
+        <div class="next-model" id="md-openings">
+          <p class="eyebrow">POLLY OPENINGS · EXPERIMENTAL MD</p>
           <p>
             A 34-trajectory crosslinked-polyether MD ramp now supplies an exploratory connected-opening diagnostic.
             The CL100 endpoint failed a persistent topology/coordinate bond check, and a three-grid test showed material
