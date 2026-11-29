@@ -15,17 +15,17 @@
       "check_id": "disorder_and_unusual_conditions",
       "question": "Does it generalize to disorder and unusual conditions?",
       "status": "partial",
-      "finding": "A deterministic descriptor-tail Tg holdout exists, but it is not a disorder, laboratory-held-out, or chemistry-family-held-out test.",
-      "evidence": ["artifacts/polly-tg-model-card.json"],
-      "remaining_requirement": "Run family-, laboratory-, morphology-, and trajectory-held-out tests including amorphous disorder and out-of-range conditions."
+      "finding": "A deterministic descriptor-tail Tg holdout and a single-study crosslinked-polyether MD pilot at 50.15, 300.15, and 450.15 K exist, but neither is a laboratory-, chemistry-family-, morphology-, or independent-network-held-out test.",
+      "evidence": ["artifacts/polly-tg-model-card.json", "artifacts/md-pilot-results.json"],
+      "remaining_requirement": "Run family-, laboratory-, morphology-, and independent-network-held-out tests; the complete 17-temperature ramps and independent cells are still required."
     },
     {
       "check_id": "physical_stability",
       "question": "Does it remain physically stable?",
-      "status": "not_tested",
-      "finding": "No atomistic trajectory has been downloaded or analyzed; the executable MD pilot protocol defines but does not claim the stability checks.",
-      "evidence": ["research/md-pilot-protocol.json"],
-      "remaining_requirement": "Checksum and analyze the registered archive, reproduce density and structural observables, and test multiple independent cells."
+      "status": "failed",
+      "finding": "Six selected atomistic trajectories passed inventory and basic trajectory-integrity checks, but CL100 has a persistent topology/coordinate mismatch: bond 30,656–30,658 is defined at 0.13967 nm and remains near 0.26 nm in the supplied initial structure and all sampled trajectories.",
+      "evidence": ["artifacts/md-pilot-results.json", "research/md-pilot-report.md"],
+      "remaining_requirement": "Reconcile the CL100 topology/coordinate mismatch, rerun preregistered stability checks, reproduce RDF and full temperature-ramp observables, and test multiple independent cells."
     },
     {
       "check_id": "regime_tradeoff",
@@ -39,10 +39,10 @@
       "check_id": "reproducibility",
       "question": "Can someone else reproduce every test?",
       "status": "partial",
-      "finding": "Code, schemas, model artifacts, source hashes, and 35 reconstructed plot points are auditable; large MD analysis and independent laboratory tests do not yet exist.",
-      "evidence": ["research/literature/pals-redigitization-projects.json", "research/external-evidence.json", ".github/workflows/ci.yml"],
-      "remaining_requirement": "Archive analyzed MD derivatives and environment details, then add independently produced experimental validation with raw replicate data."
+      "finding": "Code, schemas, model artifacts, source hashes, 35 reconstructed plot points, a selective ZIP64 extractor, and a six-trajectory MD result are auditable; the complete 17-temperature analysis and independent laboratory tests do not yet exist.",
+      "evidence": ["research/literature/pals-redigitization-projects.json", "research/external-evidence.json", "artifacts/md-pilot-results.json", ".github/workflows/ci.yml"],
+      "remaining_requirement": "Independently rerun the MD extraction and analysis, archive corrected or explained CL100 inputs, and add experimental validation with raw replicate data."
     }
   ],
-  "overall_conclusion": "The repository now answers three questions partially and records two untested validation boundaries without upgrading proxies into evidence. It remains an exploratory, reproducible research scaffold rather than a validated additive-leaching predictor."
+  "overall_conclusion": "The repository records three partial checks, one failed physical-stability pilot, and one untested downstream validation boundary. The failure is intentionally visible: Polly remains an exploratory research scaffold, not a validated additive-leaching predictor."
 }

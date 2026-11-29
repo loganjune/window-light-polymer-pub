@@ -1,0 +1,1582 @@
+{
+  "schema_version": "0.1",
+  "analysis_date": "2026-11-28",
+  "source": {
+    "doi": "10.5281/zenodo.21986975",
+    "url": "https://zenodo.org/records/21986975",
+    "associated_manuscript_doi": "10.26434/chemrxiv.15007171/v3",
+    "archive": "CROSSLINKED_PU.zip",
+    "archive_size_bytes": 18595362128,
+    "archive_md5": "95915b6be1ab42263050449010c43a75",
+    "full_archive_md5_verified": false,
+    "access_method": "Selected ZIP64 members were fetched with HTTP byte ranges, checked against each ZIP CRC32, and inventoried with SHA-256; the full 18.6 GB archive was not downloaded."
+  },
+  "analysis_runtime": {
+    "mdtraj": "1.10.3",
+    "numpy": "2.0.2",
+    "scipy": "1.13.1"
+  },
+  "analysis_parameters": {
+    "equilibrium_window_ps": 100000,
+    "coordinate_chunk_frames": 100,
+    "distance_sample_stride_frames": 250,
+    "bond_deviation_diagnostic_threshold_nm": 0.08,
+    "bond_threshold_preregistered": false
+  },
+  "pilot_complete": true,
+  "independent_source_studies": 1,
+  "independent_trajectory_realizations_per_condition": 1,
+  "trajectories": [
+    {
+      "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_100/Tg_PU_CL_100_temp_300.15.xtc",
+      "sha256": "fd73e5b6f6093f3b37aa60d1cb92d2ccc7a53cc12ff1e4ac61961bdacd00de79",
+      "temperature_k": 300.15,
+      "frames": 1251,
+      "atoms": 68273,
+      "time_ps": {
+        "first": 0.0,
+        "last": 250000.0
+      },
+      "integrity": {
+        "atom_count_matches_topology": true,
+        "strictly_increasing_time": true,
+        "strictly_increasing_steps": true,
+        "finite_coordinates": true,
+        "finite_positive_cell_volumes": true,
+        "catastrophic_overlap_absent_at_sampled_frames": true,
+        "catastrophic_bond_excursion_absent_at_sampled_frames": false
+      },
+      "final_100_ns": {
+        "frames": 501,
+        "density_g_cm3": {
+          "mean": 1.0916394770887572,
+          "standard_deviation": 0.0018185285521498838,
+          "temporal_block_sem": 0.00020389319541738268,
+          "temporal_blocks": 5
+        },
+        "cell_volume_nm3": {
+          "mean": 660.6032477557352,
+          "standard_deviation": 1.1002971318063284,
+          "temporal_block_sem": 0.12333259410039471,
+          "temporal_blocks": 5
+        },
+        "median_nearest_nonbonded_heavy_atom_angstrom": {
+          "mean": 3.53967137303364,
+          "standard_deviation": 0.0011228832815242415,
+          "temporal_block_sem": 0.0006482969648565512,
+          "temporal_blocks": 3
+        }
+      },
+      "distance_samples": [
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 1.0016487116382713,
+          "bond_length_angstrom": {
+            "minimum": 1.0016487116382713,
+            "median": 1.1020891759131854,
+            "maximum": 2.649928289768841
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.1253228289768841,
+            "worst_pair_1_based": [
+              30656,
+              30658
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.2649928289768841,
+            "pairs_deviating_over_0_08_nm": 1
+          },
+          "catastrophic_bond_excursion_absent": false,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.021009058153987,
+            "median": 3.5303251116446677,
+            "p90": 3.9778628100763136
+          },
+          "frame": 0,
+          "time_ps": 0.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 1.0010507560644153,
+          "bond_length_angstrom": {
+            "minimum": 1.0010507560644153,
+            "median": 1.1020901936965941,
+            "maximum": 2.579340492190843
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.11826404921908432,
+            "worst_pair_1_based": [
+              30656,
+              30658
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.2579340492190843,
+            "pairs_deviating_over_0_08_nm": 1
+          },
+          "catastrophic_bond_excursion_absent": false,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.022249906809733,
+            "median": 3.5384033070488607,
+            "p90": 3.976359855783549
+          },
+          "frame": 250,
+          "time_ps": 50000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 1.0008990838923622,
+          "bond_length_angstrom": {
+            "minimum": 1.0008990838923622,
+            "median": 1.1020891735474674,
+            "maximum": 2.6443535935072426
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.12476535935072428,
+            "worst_pair_1_based": [
+              30656,
+              30658
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.26443535935072426,
+            "pairs_deviating_over_0_08_nm": 1
+          },
+          "catastrophic_bond_excursion_absent": false,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.0207062219992804,
+            "median": 3.54118524941254,
+            "p90": 3.9746267260058983
+          },
+          "frame": 500,
+          "time_ps": 100000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 1.0014480261667138,
+          "bond_length_angstrom": {
+            "minimum": 1.0014480261667138,
+            "median": 1.102089155292581,
+            "maximum": 2.6218466675887586
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.12251466675887587,
+            "worst_pair_1_based": [
+              30656,
+              30658
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.26218466675887586,
+            "pairs_deviating_over_0_08_nm": 1
+          },
+          "catastrophic_bond_excursion_absent": false,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.0227895166766023,
+            "median": 3.5392958966571575,
+            "p90": 3.9778336860099777
+          },
+          "frame": 750,
+          "time_ps": 150000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 1.0009994033218188,
+          "bond_length_angstrom": {
+            "minimum": 1.0009994033218188,
+            "median": 1.1020884657291923,
+            "maximum": 2.6588129697116565
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.12621129697116565,
+            "worst_pair_1_based": [
+              30656,
+              30658
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.26588129697116564,
+            "pairs_deviating_over_0_08_nm": 1
+          },
+          "catastrophic_bond_excursion_absent": false,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.01937105229508,
+            "median": 3.5409338809562687,
+            "p90": 3.979374869188067
+          },
+          "frame": 1000,
+          "time_ps": 200000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.9997484071888386,
+          "bond_length_angstrom": {
+            "minimum": 0.9997484071888386,
+            "median": 1.1020895636220656,
+            "maximum": 2.5970187449012476
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.12003187449012478,
+            "worst_pair_1_based": [
+              30656,
+              30658
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.2597018744901248,
+            "pairs_deviating_over_0_08_nm": 1
+          },
+          "catastrophic_bond_excursion_absent": false,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.021814396055711,
+            "median": 3.538784341487495,
+            "p90": 3.9761809451895407
+          },
+          "frame": 1250,
+          "time_ps": 250000.0
+        }
+      ],
+      "distance_metric_boundary": "Nearest nonbonded heavy-atom spacing excludes bonded, 1-3, and listed 1-4 pairs. It is a local packing diagnostic, not a pore diameter, connected opening, or migration threshold.",
+      "crosslink_density_percent": 100,
+      "topology": {
+        "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_100/Tg_PU_CL_100.top",
+        "sha256": "dd5bd8ab02193523db897a73bb12413b65634ca93f5a9056be066c335b5821be",
+        "atoms": 68273,
+        "total_mass_da": 434279.808,
+        "initial_structure": {
+          "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_100/Tg_PU_CL_100.gro",
+          "sha256": "44d7c133fda95999a62ab845345dd921053b5ec0afeeebfd44eb6365c341ac54",
+          "distance_diagnostic": {
+            "status": "computed",
+            "minimum_any_atom_angstrom": 1.001648354599334,
+            "bond_length_angstrom": {
+              "minimum": 1.001648354599334,
+              "median": 1.1020888524259562,
+              "maximum": 2.6499237731821736
+            },
+            "topology_bond_diagnostic": {
+              "maximum_absolute_deviation_nm": 0.12532237731821735,
+              "worst_pair_1_based": [
+                30656,
+                30658
+              ],
+              "worst_pair_equilibrium_nm": 0.13967,
+              "worst_pair_observed_nm": 0.26499237731821734,
+              "pairs_deviating_over_0_08_nm": 1
+            },
+            "catastrophic_bond_excursion_absent": false,
+            "nearest_nonbonded_heavy_atom_angstrom": {
+              "p10": 3.0210106049889633,
+              "median": 3.5303251116446677,
+              "p90": 3.977863389061744
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_100/Tg_PU_CL_100_temp_450.15.xtc",
+      "sha256": "278250bc2cb40f13868bbe7de6da8ef74c7f6161a107e673d3033aa6a88df806",
+      "temperature_k": 450.15,
+      "frames": 1251,
+      "atoms": 68273,
+      "time_ps": {
+        "first": 0.0,
+        "last": 250000.0
+      },
+      "integrity": {
+        "atom_count_matches_topology": true,
+        "strictly_increasing_time": true,
+        "strictly_increasing_steps": true,
+        "finite_coordinates": true,
+        "finite_positive_cell_volumes": true,
+        "catastrophic_overlap_absent_at_sampled_frames": true,
+        "catastrophic_bond_excursion_absent_at_sampled_frames": false
+      },
+      "final_100_ns": {
+        "frames": 501,
+        "density_g_cm3": {
+          "mean": 0.9890939848030927,
+          "standard_deviation": 0.003325162427611252,
+          "temporal_block_sem": 0.00018028137800327776,
+          "temporal_blocks": 5
+        },
+        "cell_volume_nm3": {
+          "mean": 729.0982788577254,
+          "standard_deviation": 2.4513960769301493,
+          "temporal_block_sem": 0.13346418339313196,
+          "temporal_blocks": 5
+        },
+        "median_nearest_nonbonded_heavy_atom_angstrom": {
+          "mean": 3.597550065063215,
+          "standard_deviation": 0.0017970431116467959,
+          "temporal_block_sem": 0.0010375233242546403,
+          "temporal_blocks": 3
+        }
+      },
+      "distance_samples": [
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 1.0016487116382713,
+          "bond_length_angstrom": {
+            "minimum": 1.0016487116382713,
+            "median": 1.1020891759131854,
+            "maximum": 2.649928289768841
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.1253228289768841,
+            "worst_pair_1_based": [
+              30656,
+              30658
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.2649928289768841,
+            "pairs_deviating_over_0_08_nm": 1
+          },
+          "catastrophic_bond_excursion_absent": false,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.021009058153987,
+            "median": 3.5303251116446677,
+            "p90": 3.9778628100763136
+          },
+          "frame": 0,
+          "time_ps": 0.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 1.0004966570756506,
+          "bond_length_angstrom": {
+            "minimum": 1.0004966570756506,
+            "median": 1.1020872299261457,
+            "maximum": 2.6366843942895555
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.12399843942895558,
+            "worst_pair_1_based": [
+              30656,
+              30658
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.26366843942895557,
+            "pairs_deviating_over_0_08_nm": 1
+          },
+          "catastrophic_bond_excursion_absent": false,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.038897038461719,
+            "median": 3.595136093195407,
+            "p90": 4.078911896205307
+          },
+          "frame": 250,
+          "time_ps": 50000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 1.0000976442451328,
+          "bond_length_angstrom": {
+            "minimum": 1.0000976442451328,
+            "median": 1.1021357410989605,
+            "maximum": 2.5878576364167394
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.11911576364167395,
+            "worst_pair_1_based": [
+              30656,
+              30658
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.25878576364167394,
+            "pairs_deviating_over_0_08_nm": 1
+          },
+          "catastrophic_bond_excursion_absent": false,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.031557620942595,
+            "median": 3.5972479350753845,
+            "p90": 4.082539371810108
+          },
+          "frame": 500,
+          "time_ps": 100000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 1.0014504307091823,
+          "bond_length_angstrom": {
+            "minimum": 1.0014504307091823,
+            "median": 1.1020906047273238,
+            "maximum": 2.6248828039808654
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.12281828039808654,
+            "worst_pair_1_based": [
+              30656,
+              30658
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.2624882803980865,
+            "pairs_deviating_over_0_08_nm": 1
+          },
+          "catastrophic_bond_excursion_absent": false,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.0354720120995005,
+            "median": 3.599625111664637,
+            "p90": 4.077186717845052
+          },
+          "frame": 750,
+          "time_ps": 150000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.9997028365267548,
+          "bond_length_angstrom": {
+            "minimum": 0.9997028365267548,
+            "median": 1.102088571191747,
+            "maximum": 2.5551711888273916
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.11584711888273916,
+            "worst_pair_1_based": [
+              30656,
+              30658
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.25551711888273915,
+            "pairs_deviating_over_0_08_nm": 1
+          },
+          "catastrophic_bond_excursion_absent": false,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.0396573692115325,
+            "median": 3.5965121589284657,
+            "p90": 4.072957499383385
+          },
+          "frame": 1000,
+          "time_ps": 200000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 1.0012996227005044,
+          "bond_length_angstrom": {
+            "minimum": 1.0012996227005044,
+            "median": 1.1020894852071978,
+            "maximum": 2.5622453962989846
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.11655453962989845,
+            "worst_pair_1_based": [
+              30656,
+              30658
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.25622453962989844,
+            "pairs_deviating_over_0_08_nm": 1
+          },
+          "catastrophic_bond_excursion_absent": false,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.0442046471974638,
+            "median": 3.596512924596542,
+            "p90": 4.0790852518076335
+          },
+          "frame": 1250,
+          "time_ps": 250000.0
+        }
+      ],
+      "distance_metric_boundary": "Nearest nonbonded heavy-atom spacing excludes bonded, 1-3, and listed 1-4 pairs. It is a local packing diagnostic, not a pore diameter, connected opening, or migration threshold.",
+      "crosslink_density_percent": 100,
+      "topology": {
+        "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_100/Tg_PU_CL_100.top",
+        "sha256": "dd5bd8ab02193523db897a73bb12413b65634ca93f5a9056be066c335b5821be",
+        "atoms": 68273,
+        "total_mass_da": 434279.808,
+        "initial_structure": {
+          "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_100/Tg_PU_CL_100.gro",
+          "sha256": "44d7c133fda95999a62ab845345dd921053b5ec0afeeebfd44eb6365c341ac54",
+          "distance_diagnostic": {
+            "status": "computed",
+            "minimum_any_atom_angstrom": 1.001648354599334,
+            "bond_length_angstrom": {
+              "minimum": 1.001648354599334,
+              "median": 1.1020888524259562,
+              "maximum": 2.6499237731821736
+            },
+            "topology_bond_diagnostic": {
+              "maximum_absolute_deviation_nm": 0.12532237731821735,
+              "worst_pair_1_based": [
+                30656,
+                30658
+              ],
+              "worst_pair_equilibrium_nm": 0.13967,
+              "worst_pair_observed_nm": 0.26499237731821734,
+              "pairs_deviating_over_0_08_nm": 1
+            },
+            "catastrophic_bond_excursion_absent": false,
+            "nearest_nonbonded_heavy_atom_angstrom": {
+              "p10": 3.0210106049889633,
+              "median": 3.5303251116446677,
+              "p90": 3.977863389061744
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_100/Tg_PU_CL_100_temp_50.15.xtc",
+      "sha256": "bbaa1c85fe4d3e4884b576f91b9b91ae2ad0af2c02e2094f6f8f2617ed1ab03f",
+      "temperature_k": 50.15,
+      "frames": 1251,
+      "atoms": 68273,
+      "time_ps": {
+        "first": 0.0,
+        "last": 250000.0
+      },
+      "integrity": {
+        "atom_count_matches_topology": true,
+        "strictly_increasing_time": true,
+        "strictly_increasing_steps": true,
+        "finite_coordinates": true,
+        "finite_positive_cell_volumes": true,
+        "catastrophic_overlap_absent_at_sampled_frames": true,
+        "catastrophic_bond_excursion_absent_at_sampled_frames": false
+      },
+      "final_100_ns": {
+        "frames": 501,
+        "density_g_cm3": {
+          "mean": 1.1543473767139756,
+          "standard_deviation": 0.0006417530281436258,
+          "temporal_block_sem": 2.964227093698685e-05,
+          "temporal_blocks": 5
+        },
+        "cell_volume_nm3": {
+          "mean": 624.715596026954,
+          "standard_deviation": 0.3473165289126464,
+          "temporal_block_sem": 0.016045547527352818,
+          "temporal_blocks": 5
+        },
+        "median_nearest_nonbonded_heavy_atom_angstrom": {
+          "mean": 3.491909260771747,
+          "standard_deviation": 0.0020468360462352563,
+          "temporal_block_sem": 0.0011817413422809545,
+          "temporal_blocks": 3
+        }
+      },
+      "distance_samples": [
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 1.0016487116382713,
+          "bond_length_angstrom": {
+            "minimum": 1.0016487116382713,
+            "median": 1.1020891759131854,
+            "maximum": 2.649928289768841
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.1253228289768841,
+            "worst_pair_1_based": [
+              30656,
+              30658
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.2649928289768841,
+            "pairs_deviating_over_0_08_nm": 1
+          },
+          "catastrophic_bond_excursion_absent": false,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.021009058153987,
+            "median": 3.5303251116446677,
+            "p90": 3.9778628100763136
+          },
+          "frame": 0,
+          "time_ps": 0.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 1.0001985207935336,
+          "bond_length_angstrom": {
+            "minimum": 1.0001985207935336,
+            "median": 1.102090615548852,
+            "maximum": 2.604936781499374
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.12082367814993741,
+            "worst_pair_1_based": [
+              30656,
+              30658
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.2604936781499374,
+            "pairs_deviating_over_0_08_nm": 1
+          },
+          "catastrophic_bond_excursion_absent": false,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.0046843497567686,
+            "median": 3.490869943304351,
+            "p90": 3.88976817165789
+          },
+          "frame": 250,
+          "time_ps": 50000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 1.0012526105723292,
+          "bond_length_angstrom": {
+            "minimum": 1.0012526105723292,
+            "median": 1.1020860184621892,
+            "maximum": 2.619217626990994
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.1222517626990994,
+            "worst_pair_1_based": [
+              30656,
+              30658
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.2619217626990994,
+            "pairs_deviating_over_0_08_nm": 1
+          },
+          "catastrophic_bond_excursion_absent": false,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.007870832430731,
+            "median": 3.489728235851823,
+            "p90": 3.892447532997545
+          },
+          "frame": 500,
+          "time_ps": 100000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 1.0008530415500463,
+          "bond_length_angstrom": {
+            "minimum": 1.0008530415500463,
+            "median": 1.1020890538864585,
+            "maximum": 2.5989237642844003
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.12022237642844005,
+            "worst_pair_1_based": [
+              30656,
+              30658
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.25989237642844004,
+            "pairs_deviating_over_0_08_nm": 1
+          },
+          "catastrophic_bond_excursion_absent": false,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.0073391182159157,
+            "median": 3.4895562687241366,
+            "p90": 3.891094288676602
+          },
+          "frame": 750,
+          "time_ps": 150000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 1.0012488006324458,
+          "bond_length_angstrom": {
+            "minimum": 1.0012488006324458,
+            "median": 1.1020925517279263,
+            "maximum": 2.609330401266946
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.12126304012669462,
+            "worst_pair_1_based": [
+              30656,
+              30658
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.2609330401266946,
+            "pairs_deviating_over_0_08_nm": 1
+          },
+          "catastrophic_bond_excursion_absent": false,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.0074913713540767,
+            "median": 3.49289311952481,
+            "p90": 3.889857163242406
+          },
+          "frame": 1000,
+          "time_ps": 200000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 1.0017010010026381,
+          "bond_length_angstrom": {
+            "minimum": 1.0017010010026381,
+            "median": 1.1020885684881176,
+            "maximum": 2.5833509091800133
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.11866509091800134,
+            "worst_pair_1_based": [
+              30656,
+              30658
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.25833509091800133,
+            "pairs_deviating_over_0_08_nm": 1
+          },
+          "catastrophic_bond_excursion_absent": false,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.009219988513781,
+            "median": 3.493278394066295,
+            "p90": 3.89033026346874
+          },
+          "frame": 1250,
+          "time_ps": 250000.0
+        }
+      ],
+      "distance_metric_boundary": "Nearest nonbonded heavy-atom spacing excludes bonded, 1-3, and listed 1-4 pairs. It is a local packing diagnostic, not a pore diameter, connected opening, or migration threshold.",
+      "crosslink_density_percent": 100,
+      "topology": {
+        "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_100/Tg_PU_CL_100.top",
+        "sha256": "dd5bd8ab02193523db897a73bb12413b65634ca93f5a9056be066c335b5821be",
+        "atoms": 68273,
+        "total_mass_da": 434279.808,
+        "initial_structure": {
+          "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_100/Tg_PU_CL_100.gro",
+          "sha256": "44d7c133fda95999a62ab845345dd921053b5ec0afeeebfd44eb6365c341ac54",
+          "distance_diagnostic": {
+            "status": "computed",
+            "minimum_any_atom_angstrom": 1.001648354599334,
+            "bond_length_angstrom": {
+              "minimum": 1.001648354599334,
+              "median": 1.1020888524259562,
+              "maximum": 2.6499237731821736
+            },
+            "topology_bond_diagnostic": {
+              "maximum_absolute_deviation_nm": 0.12532237731821735,
+              "worst_pair_1_based": [
+                30656,
+                30658
+              ],
+              "worst_pair_equilibrium_nm": 0.13967,
+              "worst_pair_observed_nm": 0.26499237731821734,
+              "pairs_deviating_over_0_08_nm": 1
+            },
+            "catastrophic_bond_excursion_absent": false,
+            "nearest_nonbonded_heavy_atom_angstrom": {
+              "p10": 3.0210106049889633,
+              "median": 3.5303251116446677,
+              "p90": 3.977863389061744
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_20/Tg_PU_CL_20_temp_300.15.xtc",
+      "sha256": "688499f2d63f6e6484b2d870f3a6d1b3e14abb0ff1eef3bca212e7b1f4e74e93",
+      "temperature_k": 300.15,
+      "frames": 1251,
+      "atoms": 68275,
+      "time_ps": {
+        "first": 0.0,
+        "last": 250000.0
+      },
+      "integrity": {
+        "atom_count_matches_topology": true,
+        "strictly_increasing_time": true,
+        "strictly_increasing_steps": true,
+        "finite_coordinates": true,
+        "finite_positive_cell_volumes": true,
+        "catastrophic_overlap_absent_at_sampled_frames": true,
+        "catastrophic_bond_excursion_absent_at_sampled_frames": true
+      },
+      "final_100_ns": {
+        "frames": 501,
+        "density_g_cm3": {
+          "mean": 1.079087543966774,
+          "standard_deviation": 0.001873406694344666,
+          "temporal_block_sem": 0.00021753128613760287,
+          "temporal_blocks": 5
+        },
+        "cell_volume_nm3": {
+          "mean": 661.4105304944748,
+          "standard_deviation": 1.1484793534143938,
+          "temporal_block_sem": 0.1332267949809263,
+          "temporal_blocks": 5
+        },
+        "median_nearest_nonbonded_heavy_atom_angstrom": {
+          "mean": 3.5506602368891387,
+          "standard_deviation": 0.0011969163373816477,
+          "temporal_block_sem": 0.0006910399695847553,
+          "temporal_blocks": 3
+        }
+      },
+      "distance_samples": [
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.96254882242805,
+          "bond_length_angstrom": {
+            "minimum": 0.96254882242805,
+            "median": 1.101769975579572,
+            "maximum": 1.6839524559933383
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.014855245599333822,
+            "worst_pair_1_based": [
+              53911,
+              53918
+            ],
+            "worst_pair_equilibrium_nm": 0.15354,
+            "worst_pair_observed_nm": 0.16839524559933383,
+            "pairs_deviating_over_0_08_nm": 0
+          },
+          "catastrophic_bond_excursion_absent": true,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.030542793884421,
+            "median": 3.551364836160576,
+            "p90": 3.99480532470702
+          },
+          "frame": 0,
+          "time_ps": 0.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.9636383936049296,
+          "bond_length_angstrom": {
+            "minimum": 0.9636383936049296,
+            "median": 1.101817188879784,
+            "maximum": 1.676692088385584
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.015304701793734887,
+            "worst_pair_1_based": [
+              20171,
+              20172
+            ],
+            "worst_pair_equilibrium_nm": 0.15354,
+            "worst_pair_observed_nm": 0.13823529820626512,
+            "pairs_deviating_over_0_08_nm": 0
+          },
+          "catastrophic_bond_excursion_absent": true,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.028548961585948,
+            "median": 3.55264953964448,
+            "p90": 3.986818281414507
+          },
+          "frame": 250,
+          "time_ps": 50000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.9606232749723727,
+          "bond_length_angstrom": {
+            "minimum": 0.9606232749723727,
+            "median": 1.1018152630406637,
+            "maximum": 1.6825265573398358
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.014956533776646352,
+            "worst_pair_1_based": [
+              47400,
+              47409
+            ],
+            "worst_pair_equilibrium_nm": 0.14273,
+            "worst_pair_observed_nm": 0.15768653377664635,
+            "pairs_deviating_over_0_08_nm": 0
+          },
+          "catastrophic_bond_excursion_absent": true,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.029884798579455,
+            "median": 3.555177525385951,
+            "p90": 3.9899409033908726
+          },
+          "frame": 500,
+          "time_ps": 100000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.9633788886308683,
+          "bond_length_angstrom": {
+            "minimum": 0.9633788886308683,
+            "median": 1.1018376354637032,
+            "maximum": 1.699262245766908
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.016386224576690783,
+            "worst_pair_1_based": [
+              64814,
+              64815
+            ],
+            "worst_pair_equilibrium_nm": 0.15354,
+            "worst_pair_observed_nm": 0.1699262245766908,
+            "pairs_deviating_over_0_08_nm": 0
+          },
+          "catastrophic_bond_excursion_absent": true,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.0270400140269835,
+            "median": 3.5494669579619726,
+            "p90": 3.982717236754461
+          },
+          "frame": 750,
+          "time_ps": 150000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.9619269490524665,
+          "bond_length_angstrom": {
+            "minimum": 0.9619269490524665,
+            "median": 1.1018599535982694,
+            "maximum": 1.6843102566495858
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.014891025664958563,
+            "worst_pair_1_based": [
+              5996,
+              5997
+            ],
+            "worst_pair_equilibrium_nm": 0.15354,
+            "worst_pair_observed_nm": 0.16843102566495857,
+            "pairs_deviating_over_0_08_nm": 0
+          },
+          "catastrophic_bond_excursion_absent": true,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.02448386723026,
+            "median": 3.5518607577733476,
+            "p90": 3.9869215790652506
+          },
+          "frame": 1000,
+          "time_ps": 200000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.9635868687243264,
+          "bond_length_angstrom": {
+            "minimum": 0.9635868687243264,
+            "median": 1.1017266393174214,
+            "maximum": 1.678124635268722
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.014505564517338115,
+            "worst_pair_1_based": [
+              20881,
+              20890
+            ],
+            "worst_pair_equilibrium_nm": 0.14273,
+            "worst_pair_observed_nm": 0.1572355645173381,
+            "pairs_deviating_over_0_08_nm": 0
+          },
+          "catastrophic_bond_excursion_absent": true,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.027908275481787,
+            "median": 3.550652994932096,
+            "p90": 3.9882581712077907
+          },
+          "frame": 1250,
+          "time_ps": 250000.0
+        }
+      ],
+      "distance_metric_boundary": "Nearest nonbonded heavy-atom spacing excludes bonded, 1-3, and listed 1-4 pairs. It is a local packing diagnostic, not a pore diameter, connected opening, or migration threshold.",
+      "crosslink_density_percent": 20,
+      "topology": {
+        "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_20/Tg_PU_CL_20.top",
+        "sha256": "f4e24e085b775a773c5d526ae8e736457bd0ddc8c74b46390f8d7cc1ccae7cfe",
+        "atoms": 68275,
+        "total_mass_da": 429810.856,
+        "initial_structure": {
+          "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_20/Tg_PU_CL_20.gro",
+          "sha256": "82fc41d390c10724a45c5b002ef49c2dcceb4eb2205bd5e61a4401f8f7790923",
+          "distance_diagnostic": {
+            "status": "computed",
+            "minimum_any_atom_angstrom": 0.9625490701235705,
+            "bond_length_angstrom": {
+              "minimum": 0.9625490701235705,
+              "median": 1.1017692709414924,
+              "maximum": 1.6839550611086334
+            },
+            "topology_bond_diagnostic": {
+              "maximum_absolute_deviation_nm": 0.014855506110863337,
+              "worst_pair_1_based": [
+                53911,
+                53918
+              ],
+              "worst_pair_equilibrium_nm": 0.15354,
+              "worst_pair_observed_nm": 0.16839550611086335,
+              "pairs_deviating_over_0_08_nm": 0
+            },
+            "catastrophic_bond_excursion_absent": true,
+            "nearest_nonbonded_heavy_atom_angstrom": {
+              "p10": 3.0309419445385837,
+              "median": 3.5513055667362234,
+              "p90": 3.994767147172847
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_20/Tg_PU_CL_20_temp_450.15.xtc",
+      "sha256": "34cd56c07e4a017effeda9eb31bb5eec3ae33fc7600a45e15590a141e376a9a4",
+      "temperature_k": 450.15,
+      "frames": 1251,
+      "atoms": 68275,
+      "time_ps": {
+        "first": 0.0,
+        "last": 250000.0
+      },
+      "integrity": {
+        "atom_count_matches_topology": true,
+        "strictly_increasing_time": true,
+        "strictly_increasing_steps": true,
+        "finite_coordinates": true,
+        "finite_positive_cell_volumes": true,
+        "catastrophic_overlap_absent_at_sampled_frames": true,
+        "catastrophic_bond_excursion_absent_at_sampled_frames": true
+      },
+      "final_100_ns": {
+        "frames": 501,
+        "density_g_cm3": {
+          "mean": 0.9683400563002644,
+          "standard_deviation": 0.0034666992939587906,
+          "temporal_block_sem": 0.00020416217213944381,
+          "temporal_blocks": 5
+        },
+        "cell_volume_nm3": {
+          "mean": 737.0621938980981,
+          "standard_deviation": 2.6385537561789807,
+          "temporal_block_sem": 0.15506130456709372,
+          "temporal_blocks": 5
+        },
+        "median_nearest_nonbonded_heavy_atom_angstrom": {
+          "mean": 3.610793573506115,
+          "standard_deviation": 0.004113391272845945,
+          "temporal_block_sem": 0.0023748675586598637,
+          "temporal_blocks": 3
+        }
+      },
+      "distance_samples": [
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.96254882242805,
+          "bond_length_angstrom": {
+            "minimum": 0.96254882242805,
+            "median": 1.101769975579572,
+            "maximum": 1.6839524559933383
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.014855245599333822,
+            "worst_pair_1_based": [
+              53911,
+              53918
+            ],
+            "worst_pair_equilibrium_nm": 0.15354,
+            "worst_pair_observed_nm": 0.16839524559933383,
+            "pairs_deviating_over_0_08_nm": 0
+          },
+          "catastrophic_bond_excursion_absent": true,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.030542793884421,
+            "median": 3.551364836160576,
+            "p90": 3.99480532470702
+          },
+          "frame": 0,
+          "time_ps": 0.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.9613525044296125,
+          "bond_length_angstrom": {
+            "minimum": 0.9613525044296125,
+            "median": 1.1018597696749577,
+            "maximum": 1.7283845607206478
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.019298456072064762,
+            "worst_pair_1_based": [
+              45663,
+              45664
+            ],
+            "worst_pair_equilibrium_nm": 0.15354,
+            "worst_pair_observed_nm": 0.17283845607206477,
+            "pairs_deviating_over_0_08_nm": 0
+          },
+          "catastrophic_bond_excursion_absent": true,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.0439900837099607,
+            "median": 3.6081088964966295,
+            "p90": 4.087251645303698
+          },
+          "frame": 250,
+          "time_ps": 50000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.9596344427914221,
+          "bond_length_angstrom": {
+            "minimum": 0.9596344427914221,
+            "median": 1.10186105713289,
+            "maximum": 1.736606286186952
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.02012062861869518,
+            "worst_pair_1_based": [
+              28722,
+              28723
+            ],
+            "worst_pair_equilibrium_nm": 0.15354,
+            "worst_pair_observed_nm": 0.1736606286186952,
+            "pairs_deviating_over_0_08_nm": 0
+          },
+          "catastrophic_bond_excursion_absent": true,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.040238259455411,
+            "median": 3.6031511773701186,
+            "p90": 4.091465483206362
+          },
+          "frame": 500,
+          "time_ps": 100000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.960938056565055,
+          "bond_length_angstrom": {
+            "minimum": 0.960938056565055,
+            "median": 1.1018178055876147,
+            "maximum": 1.7141784855746824
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.021034972311061495,
+            "worst_pair_1_based": [
+              23022,
+              23030
+            ],
+            "worst_pair_equilibrium_nm": 0.14273,
+            "worst_pair_observed_nm": 0.1637649723110615,
+            "pairs_deviating_over_0_08_nm": 0
+          },
+          "catastrophic_bond_excursion_absent": true,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.0386024239664984,
+            "median": 3.6070640559648615,
+            "p90": 4.084150476123012
+          },
+          "frame": 750,
+          "time_ps": 150000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.9621333906839057,
+          "bond_length_angstrom": {
+            "minimum": 0.9621333906839057,
+            "median": 1.101813293916119,
+            "maximum": 1.7070858110020082
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.017183876581732066,
+            "worst_pair_1_based": [
+              39995,
+              39996
+            ],
+            "worst_pair_equilibrium_nm": 0.15354,
+            "worst_pair_observed_nm": 0.13635612341826794,
+            "pairs_deviating_over_0_08_nm": 0
+          },
+          "catastrophic_bond_excursion_absent": true,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.0473082024407234,
+            "median": 3.615205489897628,
+            "p90": 4.105162885751731
+          },
+          "frame": 1000,
+          "time_ps": 200000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.9623962290980725,
+          "bond_length_angstrom": {
+            "minimum": 0.9623962290980725,
+            "median": 1.1018216897332391,
+            "maximum": 1.7270785171706493
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.01916785171706492,
+            "worst_pair_1_based": [
+              42449,
+              42450
+            ],
+            "worst_pair_equilibrium_nm": 0.15354,
+            "worst_pair_observed_nm": 0.17270785171706493,
+            "pairs_deviating_over_0_08_nm": 0
+          },
+          "catastrophic_bond_excursion_absent": true,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.0410012736382552,
+            "median": 3.610111174655857,
+            "p90": 4.089161972150973
+          },
+          "frame": 1250,
+          "time_ps": 250000.0
+        }
+      ],
+      "distance_metric_boundary": "Nearest nonbonded heavy-atom spacing excludes bonded, 1-3, and listed 1-4 pairs. It is a local packing diagnostic, not a pore diameter, connected opening, or migration threshold.",
+      "crosslink_density_percent": 20,
+      "topology": {
+        "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_20/Tg_PU_CL_20.top",
+        "sha256": "f4e24e085b775a773c5d526ae8e736457bd0ddc8c74b46390f8d7cc1ccae7cfe",
+        "atoms": 68275,
+        "total_mass_da": 429810.856,
+        "initial_structure": {
+          "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_20/Tg_PU_CL_20.gro",
+          "sha256": "82fc41d390c10724a45c5b002ef49c2dcceb4eb2205bd5e61a4401f8f7790923",
+          "distance_diagnostic": {
+            "status": "computed",
+            "minimum_any_atom_angstrom": 0.9625490701235705,
+            "bond_length_angstrom": {
+              "minimum": 0.9625490701235705,
+              "median": 1.1017692709414924,
+              "maximum": 1.6839550611086334
+            },
+            "topology_bond_diagnostic": {
+              "maximum_absolute_deviation_nm": 0.014855506110863337,
+              "worst_pair_1_based": [
+                53911,
+                53918
+              ],
+              "worst_pair_equilibrium_nm": 0.15354,
+              "worst_pair_observed_nm": 0.16839550611086335,
+              "pairs_deviating_over_0_08_nm": 0
+            },
+            "catastrophic_bond_excursion_absent": true,
+            "nearest_nonbonded_heavy_atom_angstrom": {
+              "p10": 3.0309419445385837,
+              "median": 3.5513055667362234,
+              "p90": 3.994767147172847
+            }
+          }
+        }
+      }
+    },
+    {
+      "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_20/Tg_PU_CL_20_temp_50.15.xtc",
+      "sha256": "d52f24bb04e3a153c5fe7c77a0da121c525018435c13e52d9ad15f73e0f42986",
+      "temperature_k": 50.15,
+      "frames": 1251,
+      "atoms": 68275,
+      "time_ps": {
+        "first": 0.0,
+        "last": 250000.0
+      },
+      "integrity": {
+        "atom_count_matches_topology": true,
+        "strictly_increasing_time": true,
+        "strictly_increasing_steps": true,
+        "finite_coordinates": true,
+        "finite_positive_cell_volumes": true,
+        "catastrophic_overlap_absent_at_sampled_frames": true,
+        "catastrophic_bond_excursion_absent_at_sampled_frames": true
+      },
+      "final_100_ns": {
+        "frames": 501,
+        "density_g_cm3": {
+          "mean": 1.1460863226777944,
+          "standard_deviation": 0.000615560528421077,
+          "temporal_block_sem": 3.915643568707972e-05,
+          "temporal_blocks": 5
+        },
+        "cell_volume_nm3": {
+          "mean": 622.7436005459325,
+          "standard_deviation": 0.33448385146498666,
+          "temporal_block_sem": 0.021273042134216297,
+          "temporal_blocks": 5
+        },
+        "median_nearest_nonbonded_heavy_atom_angstrom": {
+          "mean": 3.503018840974626,
+          "standard_deviation": 0.0012343514535734042,
+          "temporal_block_sem": 0.0007126531439952108,
+          "temporal_blocks": 3
+        }
+      },
+      "distance_samples": [
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.96254882242805,
+          "bond_length_angstrom": {
+            "minimum": 0.96254882242805,
+            "median": 1.101769975579572,
+            "maximum": 1.6839524559933383
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.014855245599333822,
+            "worst_pair_1_based": [
+              53911,
+              53918
+            ],
+            "worst_pair_equilibrium_nm": 0.15354,
+            "worst_pair_observed_nm": 0.16839524559933383,
+            "pairs_deviating_over_0_08_nm": 0
+          },
+          "catastrophic_bond_excursion_absent": true,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.030542793884421,
+            "median": 3.551364836160576,
+            "p90": 3.99480532470702
+          },
+          "frame": 0,
+          "time_ps": 0.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.9635303489569408,
+          "bond_length_angstrom": {
+            "minimum": 0.9635303489569408,
+            "median": 1.1017275745890978,
+            "maximum": 1.611799700608324
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.007639970060832391,
+            "worst_pair_1_based": [
+              6136,
+              6137
+            ],
+            "worst_pair_equilibrium_nm": 0.15354,
+            "worst_pair_observed_nm": 0.1611799700608324,
+            "pairs_deviating_over_0_08_nm": 0
+          },
+          "catastrophic_bond_excursion_absent": true,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.008806411351038,
+            "median": 3.5059227144349387,
+            "p90": 3.8994361260415906
+          },
+          "frame": 250,
+          "time_ps": 50000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.9625992356770051,
+          "bond_length_angstrom": {
+            "minimum": 0.9625992356770051,
+            "median": 1.1018608731970283,
+            "maximum": 1.601903881300232
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.007266457299828555,
+            "worst_pair_1_based": [
+              43551,
+              43554
+            ],
+            "worst_pair_equilibrium_nm": 0.14273,
+            "worst_pair_observed_nm": 0.14999645729982855,
+            "pairs_deviating_over_0_08_nm": 0
+          },
+          "catastrophic_bond_excursion_absent": true,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.0094875485795445,
+            "median": 3.502139414299854,
+            "p90": 3.8973046143224934
+          },
+          "frame": 500,
+          "time_ps": 100000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.9633802803265008,
+          "bond_length_angstrom": {
+            "minimum": 0.9633802803265008,
+            "median": 1.1017262200299527,
+            "maximum": 1.599372378198154
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.007366253018626895,
+            "worst_pair_1_based": [
+              42317,
+              42326
+            ],
+            "worst_pair_equilibrium_nm": 0.14273,
+            "worst_pair_observed_nm": 0.1500962530186269,
+            "pairs_deviating_over_0_08_nm": 0
+          },
+          "catastrophic_bond_excursion_absent": true,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.007970591239555,
+            "median": 3.502242127211014,
+            "p90": 3.895322395643848
+          },
+          "frame": 750,
+          "time_ps": 150000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.961251392614922,
+          "bond_length_angstrom": {
+            "minimum": 0.961251392614922,
+            "median": 1.1017709994031342,
+            "maximum": 1.6029998761464879
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.007148038922819677,
+            "worst_pair_1_based": [
+              33889,
+              33890
+            ],
+            "worst_pair_equilibrium_nm": 0.13967,
+            "worst_pair_observed_nm": 0.1325219610771803,
+            "pairs_deviating_over_0_08_nm": 0
+          },
+          "catastrophic_bond_excursion_absent": true,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.0066256869644414,
+            "median": 3.502372229109078,
+            "p90": 3.894791250931211
+          },
+          "frame": 1000,
+          "time_ps": 200000.0
+        },
+        {
+          "status": "computed",
+          "minimum_any_atom_angstrom": 0.9632227511097678,
+          "bond_length_angstrom": {
+            "minimum": 0.9632227511097678,
+            "median": 1.1018613167815188,
+            "maximum": 1.6149619106857989
+          },
+          "topology_bond_diagnostic": {
+            "maximum_absolute_deviation_nm": 0.007956191068579865,
+            "worst_pair_1_based": [
+              742,
+              749
+            ],
+            "worst_pair_equilibrium_nm": 0.15354,
+            "worst_pair_observed_nm": 0.16149619106857988,
+            "pairs_deviating_over_0_08_nm": 0
+          },
+          "catastrophic_bond_excursion_absent": true,
+          "nearest_nonbonded_heavy_atom_angstrom": {
+            "p10": 3.009478227283868,
+            "median": 3.504442166603787,
+            "p90": 3.895806428777657
+          },
+          "frame": 1250,
+          "time_ps": 250000.0
+        }
+      ],
+      "distance_metric_boundary": "Nearest nonbonded heavy-atom spacing excludes bonded, 1-3, and listed 1-4 pairs. It is a local packing diagnostic, not a pore diameter, connected opening, or migration threshold.",
+      "crosslink_density_percent": 20,
+      "topology": {
+        "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_20/Tg_PU_CL_20.top",
+        "sha256": "f4e24e085b775a773c5d526ae8e736457bd0ddc8c74b46390f8d7cc1ccae7cfe",
+        "atoms": 68275,
+        "total_mass_da": 429810.856,
+        "initial_structure": {
+          "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_20/Tg_PU_CL_20.gro",
+          "sha256": "82fc41d390c10724a45c5b002ef49c2dcceb4eb2205bd5e61a4401f8f7790923",
+          "distance_diagnostic": {
+            "status": "computed",
+            "minimum_any_atom_angstrom": 0.9625490701235705,
+            "bond_length_angstrom": {
+              "minimum": 0.9625490701235705,
+              "median": 1.1017692709414924,
+              "maximum": 1.6839550611086334
+            },
+            "topology_bond_diagnostic": {
+              "maximum_absolute_deviation_nm": 0.014855506110863337,
+              "worst_pair_1_based": [
+                53911,
+                53918
+              ],
+              "worst_pair_equilibrium_nm": 0.15354,
+              "worst_pair_observed_nm": 0.16839550611086335,
+              "pairs_deviating_over_0_08_nm": 0
+            },
+            "catastrophic_bond_excursion_absent": true,
+            "nearest_nonbonded_heavy_atom_angstrom": {
+              "p10": 3.0309419445385837,
+              "median": 3.5513055667362234,
+              "p90": 3.994767147172847
+            }
+          }
+        }
+      }
+    }
+  ],
+  "temperature_trends": {
+    "20": {
+      "points": [
+        {
+          "temperature_k": 50.15,
+          "density_g_cm3": 1.1460863226777944,
+          "density_temporal_block_sem": 3.915643568707972e-05,
+          "median_nearest_nonbonded_heavy_atom_angstrom": 3.503018840974626,
+          "spacing_temporal_sample_sem": 0.0007126531439952108
+        },
+        {
+          "temperature_k": 300.15,
+          "density_g_cm3": 1.079087543966774,
+          "density_temporal_block_sem": 0.00021753128613760287,
+          "median_nearest_nonbonded_heavy_atom_angstrom": 3.5506602368891387,
+          "spacing_temporal_sample_sem": 0.0006910399695847553
+        },
+        {
+          "temperature_k": 450.15,
+          "density_g_cm3": 0.9683400563002644,
+          "density_temporal_block_sem": 0.00020416217213944381,
+          "median_nearest_nonbonded_heavy_atom_angstrom": 3.610793573506115,
+          "spacing_temporal_sample_sem": 0.0023748675586598637
+        }
+      ],
+      "linear_diagnostic_slopes": {
+        "density_g_cm3_per_k": -0.00042636867093364734,
+        "spacing_angstrom_per_k": 0.00026138874483171344
+      }
+    },
+    "100": {
+      "points": [
+        {
+          "temperature_k": 50.15,
+          "density_g_cm3": 1.1543473767139756,
+          "density_temporal_block_sem": 2.964227093698685e-05,
+          "median_nearest_nonbonded_heavy_atom_angstrom": 3.491909260771747,
+          "spacing_temporal_sample_sem": 0.0011817413422809545
+        },
+        {
+          "temperature_k": 300.15,
+          "density_g_cm3": 1.0916394770887572,
+          "density_temporal_block_sem": 0.00020389319541738268,
+          "median_nearest_nonbonded_heavy_atom_angstrom": 3.53967137303364,
+          "spacing_temporal_sample_sem": 0.0006482969648565512
+        },
+        {
+          "temperature_k": 450.15,
+          "density_g_cm3": 0.9890939848030927,
+          "density_temporal_block_sem": 0.00018028137800327776,
+          "median_nearest_nonbonded_heavy_atom_angstrom": 3.597550065063215,
+          "spacing_temporal_sample_sem": 0.0010375233242546403
+        }
+      ],
+      "linear_diagnostic_slopes": {
+        "density_g_cm3_per_k": -0.0003965720633204388,
+        "spacing_angstrom_per_k": 0.0002566475656591697
+      }
+    }
+  },
+  "acceptance_results": [
+    {
+      "check_id": "inventory",
+      "status": "pass",
+      "finding": "All six selected trajectory members plus both topology and initial-structure pairs have SHA-256 records; ZIP members were CRC32-checked during selective extraction."
+    },
+    {
+      "check_id": "trajectory_integrity",
+      "status": "pass",
+      "finding": "Frame, atom, time, step, coordinate, and periodic-cell checks were executed."
+    },
+    {
+      "check_id": "physical_stability",
+      "status": "failed",
+      "finding": "Density, overlaps, and topology-relative bond lengths were checked. The diagnostic bond threshold was added after inspection, so even a clean result could not be a confirmatory pass."
+    },
+    {
+      "check_id": "structural_reproduction",
+      "status": "partial",
+      "finding": "Density and a nonbonded heavy-atom packing diagnostic were reproduced; RDFs remain pending."
+    },
+    {
+      "check_id": "thermal_endpoint_reproduction",
+      "status": "partial",
+      "finding": "Three pilot temperatures were analyzed per endpoint; 17 temperatures are required for Tg fitting."
+    },
+    {
+      "check_id": "connected_opening_sensitivity",
+      "status": "not_tested",
+      "finding": "No probe-accessible connected-opening calculation has been run yet."
+    },
+    {
+      "check_id": "grouped_evaluation",
+      "status": "not_tested",
+      "finding": "No opening or migration model has been fitted to these trajectories."
+    }
+  ],
+  "trend_boundary": "Three pilot temperatures can test pipeline behavior and broad direction only. The queued 17-temperature ramps are required for a thermal-transition fit; the spacing curve remains a packing diagnostic.",
+  "claim_boundary": "This is a single-study crosslinked-polyether MD audit. Temporal blocks are not independent network replicates. Results do not validate other polyurethane families, additive diffusion, partitioning, migrated mass, leaching, or safety."
+}

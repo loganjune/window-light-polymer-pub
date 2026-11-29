@@ -47,7 +47,10 @@ def audit_md_pilot(
         "source_id": protocol["source_id"],
         "status": status,
         "temperatures": len(protocol["temperature_ramp"]),
-        "pending_acceptance_checks": len(protocol["acceptance_checks"]),
+        "pending_acceptance_checks": sum(
+            item["status"] == "pending_archive_analysis" for item in protocol["acceptance_checks"]
+        ),
+        "failed_acceptance_checks": sum(item["status"] == "pilot_failed" for item in protocol["acceptance_checks"]),
         "temperature_ramp_endpoints": protocol["scope"]["temperature_ramp_endpoints"],
     }
 

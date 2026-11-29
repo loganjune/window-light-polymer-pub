@@ -15,6 +15,9 @@ dependencies = [
   "jsonschema>=4.20,<5",
 ]
 
+[project.optional-dependencies]
+md = ["mdtraj>=1.10,<2"]
+
 [project.scripts]
 window-light-polymer = "window_light_polymer.server:main"
 window-light-polymer-fetch = "window_light_polymer.data:main"
@@ -26,6 +29,8 @@ window-light-polymer-artifact-audit = "window_light_polymer.artifact_audit:main"
 window-light-polymer-external-evidence-audit = "window_light_polymer.external_evidence:main"
 window-light-polymer-digitization-audit = "window_light_polymer.digitization_audit:main"
 window-light-polymer-md-pilot-audit = "window_light_polymer.md_pilot:main"
+window-light-polymer-md-fetch = "window_light_polymer.remote_zip:main"
+window-light-polymer-md-analyze = "window_light_polymer.md_analysis:main"
 window-light-polymer-predict = "window_light_polymer.predict:main"
 
 [tool.setuptools.packages.find]

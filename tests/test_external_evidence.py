@@ -18,7 +18,7 @@ class ExternalEvidenceTests(unittest.TestCase):
         registry = load_registry(DEFAULT_REGISTRY_PATH, DEFAULT_SCHEMA_PATH)
         self.assertEqual(2, len(registry["sources"]))
         self.assertEqual(
-            {"registered_not_downloaded", "curated_validation_only"},
+            {"selective_pilot_analyzed", "curated_validation_only"},
             {source["training_status"] for source in registry["sources"]},
         )
 

@@ -20,6 +20,7 @@ secrets*.json
 
 data/*.csv
 data/*.part
+data/md/
 
 !data/README.md
 !artifacts/*.json
