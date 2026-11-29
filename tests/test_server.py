@@ -43,6 +43,21 @@ class ServerTests(unittest.TestCase):
         self.assertIn("Exploratory PALS/free-volume proxy", page)
         self.assertIn("Share research feedback", page)
 
+    def test_home_page_maps_all_four_project_modules_and_their_boundaries(self):
+        page = files("window_light_polymer").joinpath("web", "index.html").read_text()
+        self.assertIn("FOUR PARTS, ONE RESEARCH PROGRAM", page)
+        self.assertIn("Structure guide", page)
+        self.assertIn("Polly PALS", page)
+        self.assertIn("Tg benchmark", page)
+        self.assertIn("Polly Openings", page)
+        self.assertIn("Only the structure selector and PALS viewer exchange data", page)
+        self.assertIn("Structure guide → chooses matched → Polly PALS", page)
+        self.assertIn("CL100 failed stability", page)
+        self.assertIn('id="structure-guide"', page)
+        self.assertIn('id="polly-pals"', page)
+        self.assertIn('id="tg-benchmark"', page)
+        self.assertIn('id="md-openings"', page)
+
     def test_structure_linked_pals_panel_precedes_fixed_tg_benchmark(self):
         page = files("window_light_polymer").joinpath("web", "index.html").read_text()
         pals_position = page.index("LINKED TO THE STRUCTURE SELECTION")
