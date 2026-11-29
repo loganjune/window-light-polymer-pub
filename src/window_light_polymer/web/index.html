@@ -87,7 +87,15 @@
         </div>
       </section>
 
-      <section class="workspace" id="structure-guide" aria-label="Polly polyurethane structure explorer">
+      <section class="workspace" id="structure-guide" aria-labelledby="structure-guide-title">
+        <header class="module-section-heading module-one">
+          <div class="module-section-id"><span>01</span><strong>STRUCTURE GUIDE</strong></div>
+          <h2 id="structure-guide-title">Choose the polyurethane architecture.</h2>
+          <p>
+            An interactive teaching view of thermoplastic versus thermoset connectivity. This selection also chooses the
+            matched PALS evidence in Section 02—nothing else.
+          </p>
+        </header>
         <div class="viewer-card">
           <div class="card-heading">
             <div>
@@ -165,7 +173,8 @@
       <section class="pals-section" id="polly-pals" aria-labelledby="thermal-title">
         <div class="pals-intro">
           <div>
-            <p class="eyebrow">LINKED TO THE STRUCTURE SELECTION</p>
+            <div class="module-section-id module-two"><span>02</span><strong>POLLY PALS</strong></div>
+            <p class="eyebrow">LITERATURE EVIDENCE · LINKED TO SECTION 01</p>
             <h2>The structure above chooses the PALS evidence below.</h2>
           </div>
           <p>
@@ -262,7 +271,8 @@
       <section class="model-section" id="tg-benchmark" aria-labelledby="model-title">
         <div class="model-intro">
           <div>
-            <p class="eyebrow">SEPARATE, FIXED BENCHMARK</p>
+            <div class="module-section-id module-three"><span>03</span><strong>TG BENCHMARK</strong></div>
+            <p class="eyebrow">TRAINED BASELINE · SEPARATE FROM SECTIONS 01–02</p>
             <h2 id="model-title">A narrow Tg test.<br /><em>With the misses left visible.</em></h2>
           </div>
           <p>
@@ -311,14 +321,48 @@
           </aside>
         </div>
 
-        <div class="next-model" id="md-openings">
-          <p class="eyebrow">POLLY OPENINGS · EXPERIMENTAL MD</p>
+      </section>
+
+      <section class="md-section" id="md-openings" aria-labelledby="md-title">
+        <div class="md-intro">
+          <div>
+            <div class="module-section-id module-four"><span>04</span><strong>POLLY OPENINGS</strong></div>
+            <p class="eyebrow">EXPERIMENTAL MOLECULAR DYNAMICS · SEPARATE RESEARCH TRACK</p>
+            <h2 id="md-title">Connected-opening analysis.<br /><em>With the failure left visible.</em></h2>
+          </div>
           <p>
-            A 34-trajectory crosslinked-polyether MD ramp now supplies an exploratory connected-opening diagnostic.
-            The CL100 endpoint failed a persistent topology/coordinate bond check, and a three-grid test showed material
-            resolution sensitivity. These static lower bounds are not stability-qualified training labels or a migration
-            result. Independent cells, transient pathways, diffusion, partitioning, and migrated-mass validation remain required.
+            This analysis asks whether a static probe can cross a simulated crosslinked-polyether cell. It is a geometric
+            pathway diagnostic—not the PALS cavity curve, not the Tg model, and not a leaching prediction.
           </p>
+        </div>
+
+        <div class="md-stat-grid" aria-label="Polly Openings study scope">
+          <article><span>TRAJECTORIES</span><strong>34</strong><small>CL20 and CL100 ramps</small></article>
+          <article><span>TEMPERATURES</span><strong>17 + 17</strong><small>Complete ramp for each network</small></article>
+          <article><span>SAMPLED FRAMES</span><strong>102</strong><small>Three final-window frames per trajectory</small></article>
+          <article class="md-failure"><span>PHYSICAL STABILITY</span><strong>FAILED</strong><small>Persistent CL100 topology/coordinate bond mismatch</small></article>
+        </div>
+
+        <div class="md-evidence">
+          <div>
+            <p class="eyebrow">WHAT WAS TESTED</p>
+            <h3>Temperature, probe size, and crosslink density.</h3>
+            <p>
+              The completed ramp measures static connected-opening lower bounds and carries the CL100 anomaly through
+              every summary. A three-grid sensitivity check also found material resolution dependence.
+            </p>
+          </div>
+          <div class="md-boundary">
+            <p class="eyebrow">WHAT IT CANNOT CLAIM</p>
+            <p>
+              These results do not establish transient pathways, additive diffusion, polymer–additive partitioning,
+              migrated mass, leaching, exposure, or safety. CL100 is not eligible as a stability-qualified training label.
+            </p>
+            <div class="md-links">
+              <a href="https://github.com/loganjune/window-light-polymer-pub/blob/main/research/md-full-ramp-openings-report.md" target="_blank" rel="noreferrer">Read the MD report</a>
+              <a href="https://github.com/loganjune/window-light-polymer-pub/blob/main/artifacts/md-full-ramp-openings.json" target="_blank" rel="noreferrer">Inspect the machine-readable artifact</a>
+            </div>
+          </div>
         </div>
       </section>
 
