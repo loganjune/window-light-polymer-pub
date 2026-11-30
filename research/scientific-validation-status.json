@@ -1,12 +1,13 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "model_scope": "Current Tg benchmark, PALS local-cavity display, and single-system MD connected-opening diagnostic; not a validated leaching model.",
   "checks": [
     {
       "check_id": "downstream_task",
       "question": "Does it work on a chemically meaningful downstream task?",
       "status": "not_tested",
+      "plain_language": "A real study measured chemicals leaving polyurethane foam, but it did not test the same material and conditions as Polly. We therefore cannot check whether Polly would have predicted what happened.",
       "finding": "A real TDA/MDA migration study is curated, but it has no matched connected-opening trajectory and therefore cannot validate Polly's geometric proxy.",
       "evidence": ["research/literature/pu-diamine-migration-evidence.json"],
       "remaining_requirement": "Obtain matched formulation, temperature, geometry, diffusion or opening, partition, and migrated-mass observations."
@@ -15,6 +16,7 @@
       "check_id": "disorder_and_unusual_conditions",
       "question": "Does it generalize to disorder and unusual conditions?",
       "status": "partial",
+      "plain_language": "Polly has been challenged with unusual polyurethane records and a wide temperature range, but the molecular-dynamics work still uses one simulated polyurethane network. We do not yet know whether it works across other chemistries, shapes, laboratories, or independently built samples.",
       "finding": "A deterministic descriptor-tail Tg holdout and complete 17-temperature CL20/CL100 ramps exist, but the MD evidence is one crosslinked-polyether study with one network realization per condition and no laboratory-, chemistry-family-, morphology-, or independent-network-held-out test.",
       "evidence": ["artifacts/polly-tg-model-card.json", "artifacts/md-full-ramp-openings.json", "research/md-full-ramp-opening-report.md"],
       "remaining_requirement": "Run family-, laboratory-, morphology-, and independent-network-held-out tests with multiple independently initialized cells."
@@ -23,6 +25,7 @@
       "check_id": "physical_stability",
       "question": "Does it remain physically stable?",
       "status": "failed",
+      "plain_language": "The simulation files open and run, but the tightly crosslinked CL100 model contains a bond that stays much longer than the topology says it should be. That makes the CL100 results unsafe to treat as physically trustworthy.",
       "finding": "All 34 atomistic trajectories passed inventory and basic trajectory-integrity checks, but CL100 has a persistent topology/coordinate mismatch at all 17 temperatures: bond 30,656–30,658 is defined at 0.13967 nm and remains near 0.26 nm.",
       "evidence": ["artifacts/md-pilot-results.json", "artifacts/md-full-ramp-openings.json", "research/md-full-ramp-opening-report.md"],
       "remaining_requirement": "Reconcile the CL100 topology/coordinate mismatch, rerun preregistered stability checks, reproduce RDF observables, and test multiple independent cells."
@@ -31,6 +34,7 @@
       "check_id": "regime_tradeoff",
       "question": "Does fine-tuning improve one regime while damaging another?",
       "status": "partial",
+      "plain_language": "Giving polyurethane examples extra weight barely changed either score, and the uncertainty is large enough that the apparent differences could be chance. We cannot claim the refit helped—or that it caused no harm.",
       "finding": "Polyurethane reweighting was tested against a sealed general-polymer guard, but paired bootstrap intervals include zero for both changes.",
       "evidence": ["artifacts/polly-tg-model-card.json"],
       "remaining_requirement": "Repeat with independent formulation-level family and laboratory splits before claiming an improvement or absence of damage."
@@ -39,6 +43,7 @@
       "check_id": "reproducibility",
       "question": "Can someone else reproduce every test?",
       "status": "partial",
+      "plain_language": "Most code, checks, and summaries are public and auditable, but the full 11 GB raw trajectories are not bundled and nobody independent has repeated the complete study. Reproducibility is therefore only partial.",
       "finding": "Code, schemas, model artifacts, source hashes, 35 reconstructed plot points, a selective ZIP64 extractor, all 34 ramp trajectories, and the 102-frame connected-opening summary are auditable; the 11 GB raw trajectories remain external/local and no independent laboratory test exists.",
       "evidence": ["research/literature/pals-redigitization-projects.json", "research/external-evidence.json", "artifacts/md-full-ramp-openings.json", "research/md-connected-opening-grid-sensitivity.json", ".github/workflows/ci.yml"],
       "remaining_requirement": "Independently rerun the MD extraction and analysis from the DOI, archive corrected or explained CL100 inputs, and add experimental validation with raw replicate data."

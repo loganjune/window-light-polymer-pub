@@ -13,6 +13,7 @@ class ScientificValidationStatusTests(unittest.TestCase):
         Draft202012Validator(schema, format_checker=FormatChecker()).validate(data)
         self.assertEqual(5, len(data["checks"]))
         self.assertEqual(5, len({item["check_id"] for item in data["checks"]}))
+        self.assertTrue(all(len(item["plain_language"]) >= 40 for item in data["checks"]))
         self.assertEqual("failed", next(item for item in data["checks"] if item["check_id"] == "physical_stability")["status"])
         statuses = [item["status"] for item in data["checks"]]
         self.assertEqual(3, statuses.count("partial"))
