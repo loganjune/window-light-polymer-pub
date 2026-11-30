@@ -1,9 +1,10 @@
 import json
+import re
 import tempfile
 import unittest
 from pathlib import Path
 
-from window_light_polymer.static_site import SITE_SENTINEL, build_static_site
+from window_light_polymer.static_site import STATIC_ASSET_VERSION_TOKEN, SITE_SENTINEL, build_static_site
 
 
 class StaticSiteTests(unittest.TestCase):
@@ -15,8 +16,15 @@ class StaticSiteTests(unittest.TestCase):
             self.assertTrue((output / SITE_SENTINEL).is_file())
             page = (output / "index.html").read_text(encoding="utf-8")
             script = (output / "app.js").read_text(encoding="utf-8")
-            self.assertIn('href="./styles.css"', page)
-            self.assertIn('src="./app.js"', page)
+            style_version = re.search(r'href="\./styles\.css\?v=([0-9a-f]{12})"', page)
+            script_version = re.search(r'src="\./app\.js\?v=([0-9a-f]{12})"', page)
+            self.assertIsNotNone(style_version)
+            self.assertIsNotNone(script_version)
+            self.assertEqual(style_version.group(1), script_version.group(1))
+            self.assertIn(f'const ASSET_VERSION = "{script_version.group(1)}"', script)
+            self.assertIn(f'from "./web_logic.mjs?v={script_version.group(1)}"', script)
+            self.assertNotIn(STATIC_ASSET_VERSION_TOKEN, page)
+            self.assertNotIn(STATIC_ASSET_VERSION_TOKEN, script)
             self.assertIn("./data/polly-tg-model-card.json", script)
             self.assertIn("./data/polly-pals-evidence.json", script)
             self.assertIn("./data/scientific-validation-status.json", script)

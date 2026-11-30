@@ -3,13 +3,21 @@ import {
   diameterChartDomain,
   formatPairedMaeChange,
   interpolateEvidence,
-} from "./web_logic.mjs";
+} from "./web_logic.mjs?v=__POLLY_ASSET_VERSION__";
 
 const SVG_NS = "http://www.w3.org/2000/svg";
-const MODEL_CARD_URL = new URL("./data/polly-tg-model-card.json", document.baseURI);
-const PALS_EVIDENCE_URL = new URL("./data/polly-pals-evidence.json", document.baseURI);
-const VALIDATION_STATUS_URL = new URL("./data/scientific-validation-status.json", document.baseURI);
-const MD_OPENINGS_URL = new URL("./data/md-full-ramp-openings.json", document.baseURI);
+const ASSET_VERSION = "__POLLY_ASSET_VERSION__";
+
+function versionedDataUrl(relativePath) {
+  const url = new URL(relativePath, document.baseURI);
+  url.searchParams.set("v", ASSET_VERSION);
+  return url;
+}
+
+const MODEL_CARD_URL = versionedDataUrl("./data/polly-tg-model-card.json");
+const PALS_EVIDENCE_URL = versionedDataUrl("./data/polly-pals-evidence.json");
+const VALIDATION_STATUS_URL = versionedDataUrl("./data/scientific-validation-status.json");
+const MD_OPENINGS_URL = versionedDataUrl("./data/md-full-ramp-openings.json");
 
 const modes = {
   thermoplastic: {
