@@ -1,0 +1,60 @@
+{
+  "schema_version": "0.1",
+  "protocol_id": "polly-independent-gromacs-diagnostic-2026-12-01-v1",
+  "preregistered_at": "2026-12-01",
+  "preregistered_before_run": true,
+  "scope": "Independent short-run diagnostic using deposited coordinates and topology; not a reproduction of the source production simulation and not a validation of leaching.",
+  "source": {
+    "doi": "10.5281/zenodo.21986975",
+    "systems": ["CL20", "CL100"],
+    "deposited_engine_version": "GROMACS 2024.4",
+    "missing_production_inputs": ["tpr", "mdp", "log", "edr", "cpt"]
+  },
+  "engine_decision": {
+    "selected": "GROMACS",
+    "reason": "The deposited GRO and standalone TOP are native GROMACS inputs. The first diagnostic avoids cross-engine topology and force-field conversion while investigating a topology/coordinate mismatch.",
+    "alternatives": {
+      "OpenMM": "Can parse GROMACS GRO/TOP and is a useful future cross-engine replication, but it would test an independent implementation rather than the native execution path.",
+      "AMBER": "The topology states that it was converted from AMBER, but the original prmtop and coordinates were not deposited.",
+      "LAMMPS_or_NAMD": "Would require a format and force-field conversion that adds an avoidable source of disagreement for this first diagnostic."
+    }
+  },
+  "inputs": {
+    "CL20": {
+      "coordinates": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_20/Tg_PU_CL_20.gro",
+      "topology": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_20/Tg_PU_CL_20.top",
+      "velocity_seed": 2026120120
+    },
+    "CL100": {
+      "coordinates": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_100/Tg_PU_CL_100.gro",
+      "topology": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_100/Tg_PU_CL_100.top",
+      "velocity_seed": 2026120100,
+      "suspect_bond_1_based": [30656, 30658],
+      "suspect_bond_equilibrium_nm": 0.13967
+    }
+  },
+  "stages": [
+    {
+      "name": "energy_minimization",
+      "integrator": "steep",
+      "maximum_steps": 10000,
+      "force_tolerance_kj_mol_nm": 1000.0
+    },
+    {
+      "name": "nvt_smoke_test",
+      "temperature_k": 300.15,
+      "duration_ps": 10.0,
+      "timestep_ps": 0.001,
+      "thermostat": "V-rescale",
+      "pressure_coupling": "none"
+    }
+  ],
+  "preregistered_checks": {
+    "preprocessor": "gmx grompp must complete without -maxwarn.",
+    "execution": "Energy minimization and NVT must complete without fatal errors for each system.",
+    "numerical": "Potential energy, total energy, temperature, and pressure outputs must be finite.",
+    "cl100_bond_diagnostic": "Report the exact suspect-bond distance before minimization, after minimization, and after NVT. Retain the existing 0.08 nm absolute-deviation diagnostic threshold; do not tune it.",
+    "comparison": "Report the worst topology-relative bond deviation for CL20 and CL100 at every saved stage."
+  },
+  "claim_boundary": "A successful short run can show how the deposited standalone topology behaves when executed by Polly. It cannot prove which bonded graph generated the deposited XTC trajectories, clear their provenance failure, establish equilibrated thermodynamics, validate connected openings, or predict migration/leaching."
+}

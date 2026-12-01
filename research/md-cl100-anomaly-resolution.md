@@ -1,6 +1,6 @@
 # CL100 topology/coordinate anomaly audit
 
-Status: **root-cause class isolated; physical-stability failure remains open.** Updated 2026-11-30.
+Status: **root-cause class isolated; physical-stability failure remains open.** Updated 2026-12-01.
 
 ## Decision
 
@@ -25,6 +25,12 @@ The machine-readable audit is [`../artifacts/md-cl100-anomaly-audit.json`](../ar
 The defensible root-cause class is a **deposited topology/coordinate provenance mismatch**. The available files cannot distinguish whether the standalone topology contains a bond that was absent from the production run, the coordinates/trajectories were generated from another topology, or an earlier network-construction defect was carried into both packages. Choosing among those author-side causes without the production run input would be speculation.
 
 This is a source-evidence problem, not a Polly charting or atom-indexing bug. Polly correctly detected it and must continue to treat CL100 as diagnostic-only.
+
+## Independent execution follow-up
+
+On 2026-12-01, Polly ran a preregistered new GROMACS diagnostic from the deposited standalone `.gro` and `.top`. CL20 and CL100 both completed energy minimization and a 10 ps NVT smoke test. CL20 minimized in 30 steps and ended with a worst bond deviation of 0.013903 nm. CL100 required 261 minimization steps; its final maximum force remained on atom 30,658, and the target 30,656–30,658 bond changed only from 0.264992 nm initially to 0.260046 nm after minimization and 0.259565 nm after NVT. The final 0.119895 nm deviation still exceeds the unchanged 0.08 nm diagnostic threshold.
+
+This result demonstrates how the deposited standalone topology behaves in a new Polly-controlled execution. It is not evidence of the bonded graph used to create the deposited XTC files and therefore does not clear their provenance failure. See [`md-independent-diagnostic/report.md`](md-independent-diagnostic/report.md) and [`../artifacts/md-independent-diagnostic.json`](../artifacts/md-independent-diagnostic.json).
 
 ## What clears the failure
 

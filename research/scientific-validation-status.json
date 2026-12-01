@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-11-30",
+  "updated": "2026-12-01",
   "model_scope": "Current Tg benchmark, PALS local-cavity display, and single-system MD connected-opening diagnostic; not a validated leaching model.",
   "checks": [
     {
@@ -25,9 +25,9 @@
       "check_id": "physical_stability",
       "question": "Does it remain physically stable?",
       "status": "failed",
-      "plain_language": "The simulation files open and run, but the tightly crosslinked CL100 model contains a bond that stays much longer than the topology says it should be. That makes the CL100 results unsafe to treat as physically trustworthy.",
-      "finding": "All 34 atomistic trajectories passed inventory and basic trajectory-integrity checks, but CL100 has a persistent topology/coordinate mismatch at all 17 temperatures: bond 30,656–30,658 is defined at 0.13967 nm and remains near 0.26 nm.",
-      "evidence": ["artifacts/md-pilot-results.json", "artifacts/md-full-ramp-openings.json", "artifacts/md-cl100-anomaly-audit.json", "research/md-cl100-anomaly-resolution.md", "research/md-full-ramp-opening-report.md"],
+      "plain_language": "The tightly crosslinked CL100 model contains a bond that stays much longer than the topology says it should be. Polly ran a new short simulation from the deposited inputs, and the same bond still failed. That makes the CL100 results unsafe to treat as physically trustworthy.",
+      "finding": "All 34 deposited trajectories passed inventory and basic integrity checks, but CL100 bond 30,656–30,658 is defined at 0.13967 nm and remains near 0.26 nm at all 17 temperatures. In a new preregistered GROMACS execution it remained 0.259565 nm after minimization and 10 ps NVT, exceeding the unchanged 0.08 nm deviation diagnostic.",
+      "evidence": ["artifacts/md-pilot-results.json", "artifacts/md-full-ramp-openings.json", "artifacts/md-cl100-anomaly-audit.json", "artifacts/md-independent-diagnostic.json", "research/md-cl100-anomaly-resolution.md", "research/md-independent-diagnostic/report.md", "research/md-full-ramp-opening-report.md"],
       "remaining_requirement": "Obtain corrected, versioned CL100 inputs or the exact production TPR and logs; then rerun preregistered stability and connected-opening checks, reproduce RDF observables, and test multiple independent cells."
     },
     {
@@ -44,8 +44,8 @@
       "question": "Can someone else reproduce every test?",
       "status": "partial",
       "plain_language": "Most code, checks, and summaries are public and auditable, but the full 11 GB raw trajectories are not bundled and nobody independent has repeated the complete study. Reproducibility is therefore only partial.",
-      "finding": "Code, schemas, model artifacts, source hashes, 35 reconstructed plot points, a selective ZIP64 extractor, all 34 ramp trajectories, and the 102-frame connected-opening summary are auditable; the 11 GB raw trajectories remain external/local and no independent laboratory test exists.",
-      "evidence": ["research/literature/pals-redigitization-projects.json", "research/external-evidence.json", "artifacts/md-full-ramp-openings.json", "research/md-connected-opening-grid-sensitivity.json", ".github/workflows/ci.yml"],
+      "finding": "Code, schemas, model artifacts, source hashes, 35 reconstructed plot points, a selective ZIP64 extractor, all 34 ramp trajectories, the 102-frame connected-opening summary, and a new checksummed CL20/CL100 short-run protocol are auditable; the large raw trajectories remain external/local and no independent laboratory test exists.",
+      "evidence": ["research/literature/pals-redigitization-projects.json", "research/external-evidence.json", "artifacts/md-full-ramp-openings.json", "artifacts/md-independent-diagnostic.json", "research/md-connected-opening-grid-sensitivity.json", "research/md-independent-diagnostic/report.md", ".github/workflows/ci.yml"],
       "remaining_requirement": "Independently rerun the MD extraction and analysis from the DOI, obtain corrected or production-verified CL100 inputs, and add experimental validation with raw replicate data."
     }
   ],

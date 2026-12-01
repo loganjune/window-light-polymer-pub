@@ -1,0 +1,355 @@
+{
+  "schema_version": "0.1",
+  "analysis_date": "2026-12-01",
+  "protocol_id": "polly-independent-gromacs-diagnostic-2026-12-01-v1",
+  "scope": "Independent short-run diagnostic using deposited coordinates and topology; not a reproduction of the source production simulation and not a validation of leaching.",
+  "engine": {
+    "name": "GROMACS",
+    "version": "2026.4-Homebrew",
+    "precision": "mixed",
+    "threads": {
+      "thread_mpi": 1,
+      "openmp": 8
+    }
+  },
+  "run": {
+    "started_at_utc": "2026-12-01T09:23:11Z",
+    "completed_at_utc": "2026-12-01T09:26:09Z",
+    "checksums_manifest_sha256": "dee0f0ebcc0c2bb7e9db72b9f2e5fda2993551b8e03a47222d8dbb444274f427",
+    "raw_outputs_committed": false
+  },
+  "systems": [
+    {
+      "system": "CL20",
+      "crosslink_density_percent": 20,
+      "input_topology_sha256": "f4e24e085b775a773c5d526ae8e736457bd0ddc8c74b46390f8d7cc1ccae7cfe",
+      "stages": {
+        "input": {
+          "coordinates_sha256": "82fc41d390c10724a45c5b002ef49c2dcceb4eb2205bd5e61a4401f8f7790923",
+          "atom_identity_mismatch_count": 0,
+          "worst_bond": {
+            "pair_1_based": [
+              53911,
+              53918
+            ],
+            "equilibrium_nm": 0.15354,
+            "observed_nm": 0.16839536810732092,
+            "absolute_deviation_nm": 0.01485536810732091
+          }
+        },
+        "em": {
+          "coordinates_sha256": "5fc339562f3f4ddc9d37e9c7122c8347e3b24d9a1fe33838b3fb2c6ca402e983",
+          "atom_identity_mismatch_count": 0,
+          "worst_bond": {
+            "pair_1_based": [
+              33009,
+              33019
+            ],
+            "equilibrium_nm": 0.14228,
+            "observed_nm": 0.14770917371646256,
+            "absolute_deviation_nm": 0.005429173716462565
+          }
+        },
+        "nvt": {
+          "coordinates_sha256": "5b178cf351ca94af82cae96db4a49aa224c2b4a1c7c417842a9171f5180ddabe",
+          "atom_identity_mismatch_count": 0,
+          "worst_bond": {
+            "pair_1_based": [
+              24202,
+              24209
+            ],
+            "equilibrium_nm": 0.15354,
+            "observed_nm": 0.16744252745345184,
+            "absolute_deviation_nm": 0.01390252745345183
+          }
+        }
+      },
+      "minimization": {
+        "converged": true,
+        "steps": 30,
+        "final_potential_kj_mol": -142587.75,
+        "final_maximum_force_kj_mol_nm": 649.27551,
+        "final_maximum_force_atom_1_based": 26828
+      },
+      "nvt": {
+        "completed": true,
+        "performance_ns_per_day": 10.705,
+        "hours_per_ns": 2.242,
+        "milliseconds_per_step": 8.071,
+        "energy_trace": {
+          "records": 101,
+          "time_range_ps": [
+            0.0,
+            10.0
+          ],
+          "all_records": {
+            "potential_kj_mol": {
+              "mean": 5686.281578782178,
+              "minimum": -141059.484375,
+              "maximum": 24473.058594,
+              "final": 23971.716797
+            },
+            "kinetic_kj_mol": {
+              "mean": 191247.58524133664,
+              "minimum": 122695.171875,
+              "maximum": 208551.765625,
+              "final": 207452.015625
+            },
+            "total_kj_mol": {
+              "mean": 196933.86680074257,
+              "minimum": 67492.28125,
+              "maximum": 231658.8125,
+              "final": 231423.734375
+            },
+            "temperature_k": {
+              "mean": 275.80092946534654,
+              "minimum": 176.940491,
+              "maximum": 300.755554,
+              "final": 299.169586
+            },
+            "pressure_bar": {
+              "mean": 121.60540526732674,
+              "minimum": -771.352722,
+              "maximum": 654.682922,
+              "final": 431.92691
+            }
+          },
+          "final_window": {
+            "start_ps": 8.0,
+            "records": 21,
+            "statistics": {
+              "potential_kj_mol": {
+                "mean": 22716.18861614286,
+                "minimum": 21659.416016,
+                "maximum": 24473.058594,
+                "final": 23971.716797
+              },
+              "kinetic_kj_mol": {
+                "mean": 206750.84226190476,
+                "minimum": 205174.03125,
+                "maximum": 207785.8125,
+                "final": 207452.015625
+              },
+              "total_kj_mol": {
+                "mean": 229467.03050595237,
+                "minimum": 228244.109375,
+                "maximum": 231658.8125,
+                "final": 231423.734375
+              },
+              "temperature_k": {
+                "mean": 298.1584036190476,
+                "minimum": 295.88446,
+                "maximum": 299.65094,
+                "final": 299.169586
+              },
+              "pressure_bar": {
+                "mean": 163.69589214285713,
+                "minimum": -95.447212,
+                "maximum": 432.157196,
+                "final": 431.92691
+              }
+            }
+          }
+        }
+      },
+      "run_file_sha256": {
+        "em.tpr": "fc7ef32696c142a22ada6e854e09203ec21589892d2891afb8a62d18ad7c5679",
+        "em.log": "72ee42c0b991df22869e4d88abbedd99bd9a38c306746ba9e54f6a2e727d6fe2",
+        "em.edr": "64429408dab5ca9c1d7b85bf9ee8cf34f713261afd0fc5a07ebd9eadf8c86a7c",
+        "em.gro": "5fc339562f3f4ddc9d37e9c7122c8347e3b24d9a1fe33838b3fb2c6ca402e983",
+        "nvt.tpr": "12f4c0f49798071ddb88b518bd3d2f60dc4e3565055ddd5211f8e32a3a2bc760",
+        "nvt.log": "039ae55ca412be9b1049b5df0730ce0bf5f81f336a1c1016dac0498cddec5449",
+        "nvt.edr": "c48eccca93454b27cc64c3261cbb590e4d44766b5ca1b6a25c437c4d0d2e7c21",
+        "nvt.gro": "5b178cf351ca94af82cae96db4a49aa224c2b4a1c7c417842a9171f5180ddabe",
+        "nvt.xtc": "12659f5fd41a97d7ea81ea29810323911c5aa4248e907e9e2544a8066f9e619c",
+        "nvt.cpt": "f8ed650f2083e27e512961f87c49d50e56b1d4e6816935c128885d5c97fba99c"
+      }
+    },
+    {
+      "system": "CL100",
+      "crosslink_density_percent": 100,
+      "input_topology_sha256": "dd5bd8ab02193523db897a73bb12413b65634ca93f5a9056be066c335b5821be",
+      "stages": {
+        "input": {
+          "coordinates_sha256": "44d7c133fda95999a62ab845345dd921053b5ec0afeeebfd44eb6365c341ac54",
+          "atom_identity_mismatch_count": 0,
+          "worst_bond": {
+            "pair_1_based": [
+              30656,
+              30658
+            ],
+            "equilibrium_nm": 0.13967,
+            "observed_nm": 0.2649924527227138,
+            "absolute_deviation_nm": 0.12532245272271383
+          }
+        },
+        "em": {
+          "coordinates_sha256": "e72e6ba86d0d99add2d2302396505c09f0b9efee951443bdbbb52db53c69c2d9",
+          "atom_identity_mismatch_count": 0,
+          "worst_bond": {
+            "pair_1_based": [
+              30656,
+              30658
+            ],
+            "equilibrium_nm": 0.13967,
+            "observed_nm": 0.2600461497503858,
+            "absolute_deviation_nm": 0.12037614975038582
+          }
+        },
+        "nvt": {
+          "coordinates_sha256": "23b525e8969865a7fd47d9a2ffe26601ae0a67d5d3701c094b2468d1c1c02742",
+          "atom_identity_mismatch_count": 0,
+          "worst_bond": {
+            "pair_1_based": [
+              30656,
+              30658
+            ],
+            "equilibrium_nm": 0.13967,
+            "observed_nm": 0.25956502075587917,
+            "absolute_deviation_nm": 0.11989502075587918
+          }
+        }
+      },
+      "minimization": {
+        "converged": true,
+        "steps": 261,
+        "final_potential_kj_mol": -202340.8,
+        "final_maximum_force_kj_mol_nm": 983.57751,
+        "final_maximum_force_atom_1_based": 30658
+      },
+      "nvt": {
+        "completed": true,
+        "performance_ns_per_day": 10.47,
+        "hours_per_ns": 2.292,
+        "milliseconds_per_step": 8.252,
+        "energy_trace": {
+          "records": 101,
+          "time_range_ps": [
+            0.0,
+            10.0
+          ],
+          "all_records": {
+            "potential_kj_mol": {
+              "mean": -34063.27384363366,
+              "minimum": -200811.46875,
+              "maximum": -13185.501953,
+              "final": -13847.369141
+            },
+            "kinetic_kj_mol": {
+              "mean": 189502.21797649504,
+              "minimum": 112067.078125,
+              "maximum": 208806.890625,
+              "final": 208130.453125
+            },
+            "total_kj_mol": {
+              "mean": 155438.94384280196,
+              "minimum": 7995.421875,
+              "maximum": 194283.078125,
+              "final": 194283.078125
+            },
+            "temperature_k": {
+              "mean": 272.72798932673265,
+              "minimum": 161.284805,
+              "maximum": 300.510895,
+              "final": 299.537384
+            },
+            "pressure_bar": {
+              "mean": 163.78586711881186,
+              "minimum": -817.012878,
+              "maximum": 646.934265,
+              "final": -140.23674
+            }
+          },
+          "final_window": {
+            "start_ps": 8.0,
+            "records": 21,
+            "statistics": {
+              "potential_kj_mol": {
+                "mean": -14679.078032095234,
+                "minimum": -16178.913086,
+                "maximum": -13185.501953,
+                "final": -13847.369141
+              },
+              "kinetic_kj_mol": {
+                "mean": 207397.1443452381,
+                "minimum": 206245.984375,
+                "maximum": 208155.8125,
+                "final": 208130.453125
+              },
+              "total_kj_mol": {
+                "mean": 192718.06547619047,
+                "minimum": 191343.703125,
+                "maximum": 194283.078125,
+                "final": 194283.078125
+              },
+              "temperature_k": {
+                "mean": 298.4820266666667,
+                "minimum": 296.825287,
+                "maximum": 299.573883,
+                "final": 299.537384
+              },
+              "pressure_bar": {
+                "mean": 251.58319614285713,
+                "minimum": -140.23674,
+                "maximum": 646.934265,
+                "final": -140.23674
+              }
+            }
+          }
+        }
+      },
+      "run_file_sha256": {
+        "em.tpr": "8cce90f7d0a887d690872cb392f35f4c8da0e8ee32a42d7d4d476a41baa2c7ca",
+        "em.log": "776a9ed800f859c97bb868fcba08ce74de57ee6a279d2b339e1ef7c1d65c1e14",
+        "em.edr": "e5c184316612f61120cd3eaed30d8e9ee7ac871b843fd3663550d903dbea53eb",
+        "em.gro": "e72e6ba86d0d99add2d2302396505c09f0b9efee951443bdbbb52db53c69c2d9",
+        "nvt.tpr": "0ec4d29185fae2fe54b200916287da90470545b2acd6c3230f4a53c2d976ef6d",
+        "nvt.log": "846bc1a55126bf5a97888c6b834d491cdce0aa413d26874799e3a1d988b4d161",
+        "nvt.edr": "5e3b1a9c287c6c1c40ea862a54f0209d696af13c3f6c0733627c8af24099c347",
+        "nvt.gro": "23b525e8969865a7fd47d9a2ffe26601ae0a67d5d3701c094b2468d1c1c02742",
+        "nvt.xtc": "89d383570973f92cc80f56266fe2d705e8de27c46b9848f8ca5ec4251c44fca9",
+        "nvt.cpt": "eb84bbde37b72c289d05f4fa356334b45f65c1757406bb73dace0975b1ad27ca"
+      },
+      "preregistered_target_bond": {
+        "diagnostic_threshold_absolute_deviation_nm": 0.08,
+        "stages": {
+          "input": {
+            "pair_1_based": [
+              30656,
+              30658
+            ],
+            "equilibrium_nm": 0.13967,
+            "observed_nm": 0.2649924527227138,
+            "absolute_deviation_nm": 0.12532245272271383
+          },
+          "em": {
+            "pair_1_based": [
+              30656,
+              30658
+            ],
+            "equilibrium_nm": 0.13967,
+            "observed_nm": 0.2600461497503858,
+            "absolute_deviation_nm": 0.12037614975038582
+          },
+          "nvt": {
+            "pair_1_based": [
+              30656,
+              30658
+            ],
+            "equilibrium_nm": 0.13967,
+            "observed_nm": 0.25956502075587917,
+            "absolute_deviation_nm": 0.11989502075587918
+          }
+        },
+        "passed_after_nvt": false
+      }
+    }
+  ],
+  "conclusion": {
+    "independent_short_diagnostic_completed": true,
+    "cl100_target_bond_passed_preregistered_diagnostic": false,
+    "deposited_cl100_trajectory_physical_stability_cleared": false,
+    "finding": "CL100 bond 30,656-30,658 remained the worst topology-relative bond: 0.264992 nm initially, 0.260046 nm after minimization, and 0.259565 nm after 10 ps NVT, versus 0.13967 nm. Its final absolute deviation 0.119895 nm exceeds the unchanged 0.08 nm diagnostic threshold."
+  },
+  "claim_boundary": "A successful short run can show how the deposited standalone topology behaves when executed by Polly. It cannot prove which bonded graph generated the deposited XTC trajectories, clear their provenance failure, establish equilibrated thermodynamics, validate connected openings, or predict migration/leaching."
+}
