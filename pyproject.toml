@@ -32,6 +32,7 @@ window-light-polymer-md-pilot-audit = "window_light_polymer.md_pilot:main"
 window-light-polymer-md-fetch = "window_light_polymer.remote_zip:main"
 window-light-polymer-md-analyze = "window_light_polymer.md_analysis:main"
 window-light-polymer-opening-model = "window_light_polymer.opening_model:main"
+window-light-polymer-independent-md-summary = "window_light_polymer.independent_md:main"
 window-light-polymer-predict = "window_light_polymer.predict:main"
 
 [tool.setuptools.packages.find]

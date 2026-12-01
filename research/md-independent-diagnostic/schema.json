@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/window-light-polymer/md-independent-diagnostic.schema.json",
+  "title": "Polly independent MD diagnostic summary",
+  "type": "object",
+  "required": ["schema_version", "analysis_date", "protocol_id", "scope", "engine", "run", "systems", "conclusion", "claim_boundary"],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "analysis_date": {"type": "string", "format": "date"},
+    "protocol_id": {"const": "polly-independent-gromacs-diagnostic-2026-12-01-v1"},
+    "scope": {"type": "string", "minLength": 20},
+    "engine": {
+      "type": "object",
+      "required": ["name", "version", "precision", "threads"],
+      "properties": {
+        "name": {"const": "GROMACS"},
+        "version": {"type": "string", "minLength": 1},
+        "precision": {"enum": ["mixed", "double"]},
+        "threads": {"type": "object"}
+      }
+    },
+    "run": {
+      "type": "object",
+      "required": ["started_at_utc", "completed_at_utc", "checksums_manifest_sha256", "raw_outputs_committed"],
+      "properties": {
+        "started_at_utc": {"type": "string", "format": "date-time"},
+        "completed_at_utc": {"type": "string", "format": "date-time"},
+        "checksums_manifest_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "raw_outputs_committed": {"const": false}
+      }
+    },
+    "systems": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["system", "crosslink_density_percent", "input_topology_sha256", "stages", "minimization", "nvt", "run_file_sha256"],
+        "properties": {
+          "system": {"enum": ["CL20", "CL100"]},
+          "crosslink_density_percent": {"enum": [20, 100]},
+          "input_topology_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "stages": {
+            "type": "object",
+            "required": ["input", "em", "nvt"],
+            "properties": {
+              "input": {"$ref": "#/$defs/stage"},
+              "em": {"$ref": "#/$defs/stage"},
+              "nvt": {"$ref": "#/$defs/stage"}
+            }
+          },
+          "minimization": {
+            "type": "object",
+            "required": ["converged", "steps", "final_potential_kj_mol", "final_maximum_force_kj_mol_nm", "final_maximum_force_atom_1_based"],
+            "properties": {"converged": {"const": true}, "steps": {"type": "integer", "minimum": 1}}
+          },
+          "nvt": {
+            "type": "object",
+            "required": ["completed", "performance_ns_per_day", "hours_per_ns", "milliseconds_per_step", "energy_trace"],
+            "properties": {"completed": {"const": true}}
+          },
+          "run_file_sha256": {"type": "object", "minProperties": 10}
+        }
+      }
+    },
+    "conclusion": {
+      "type": "object",
+      "required": ["independent_short_diagnostic_completed", "cl100_target_bond_passed_preregistered_diagnostic", "deposited_cl100_trajectory_physical_stability_cleared", "finding"],
+      "properties": {
+        "independent_short_diagnostic_completed": {"const": true},
+        "cl100_target_bond_passed_preregistered_diagnostic": {"const": false},
+        "deposited_cl100_trajectory_physical_stability_cleared": {"const": false},
+        "finding": {"type": "string", "minLength": 40}
+      }
+    },
+    "claim_boundary": {"type": "string", "minLength": 40}
+  },
+  "$defs": {
+    "stage": {
+      "type": "object",
+      "required": ["coordinates_sha256", "atom_identity_mismatch_count", "worst_bond"],
+      "properties": {
+        "coordinates_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "atom_identity_mismatch_count": {"const": 0},
+        "worst_bond": {
+          "type": "object",
+          "required": ["pair_1_based", "equilibrium_nm", "observed_nm", "absolute_deviation_nm"],
+          "properties": {
+            "pair_1_based": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}},
+            "equilibrium_nm": {"type": "number", "exclusiveMinimum": 0},
+            "observed_nm": {"type": "number", "exclusiveMinimum": 0},
+            "absolute_deviation_nm": {"type": "number", "minimum": 0}
+          }
+        }
+      }
+    }
+  }
+}
