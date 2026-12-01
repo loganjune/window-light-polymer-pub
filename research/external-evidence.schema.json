@@ -41,7 +41,7 @@
           "items": {"type": "string", "minLength": 5}
         },
         "training_status": {
-          "enum": ["registered_not_downloaded", "registered_not_extracted", "selective_pilot_analyzed", "curated_validation_only"]
+          "enum": ["registered_not_downloaded", "registered_not_extracted", "selective_pilot_analyzed", "full_ramp_analyzed_diagnostic_only", "curated_validation_only"]
         },
         "curated_evidence_path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.)[^\\\\]+$"},
         "curated_schema_path": {"type": "string", "pattern": "^(?!/)(?!.*\\.\\.)[^\\\\]+$"},

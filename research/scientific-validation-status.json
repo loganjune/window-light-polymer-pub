@@ -27,8 +27,8 @@
       "status": "failed",
       "plain_language": "The simulation files open and run, but the tightly crosslinked CL100 model contains a bond that stays much longer than the topology says it should be. That makes the CL100 results unsafe to treat as physically trustworthy.",
       "finding": "All 34 atomistic trajectories passed inventory and basic trajectory-integrity checks, but CL100 has a persistent topology/coordinate mismatch at all 17 temperatures: bond 30,656–30,658 is defined at 0.13967 nm and remains near 0.26 nm.",
-      "evidence": ["artifacts/md-pilot-results.json", "artifacts/md-full-ramp-openings.json", "research/md-full-ramp-opening-report.md"],
-      "remaining_requirement": "Reconcile the CL100 topology/coordinate mismatch, rerun preregistered stability checks, reproduce RDF observables, and test multiple independent cells."
+      "evidence": ["artifacts/md-pilot-results.json", "artifacts/md-full-ramp-openings.json", "artifacts/md-cl100-anomaly-audit.json", "research/md-cl100-anomaly-resolution.md", "research/md-full-ramp-opening-report.md"],
+      "remaining_requirement": "Obtain corrected, versioned CL100 inputs or the exact production TPR and logs; then rerun preregistered stability and connected-opening checks, reproduce RDF observables, and test multiple independent cells."
     },
     {
       "check_id": "regime_tradeoff",
@@ -46,7 +46,7 @@
       "plain_language": "Most code, checks, and summaries are public and auditable, but the full 11 GB raw trajectories are not bundled and nobody independent has repeated the complete study. Reproducibility is therefore only partial.",
       "finding": "Code, schemas, model artifacts, source hashes, 35 reconstructed plot points, a selective ZIP64 extractor, all 34 ramp trajectories, and the 102-frame connected-opening summary are auditable; the 11 GB raw trajectories remain external/local and no independent laboratory test exists.",
       "evidence": ["research/literature/pals-redigitization-projects.json", "research/external-evidence.json", "artifacts/md-full-ramp-openings.json", "research/md-connected-opening-grid-sensitivity.json", ".github/workflows/ci.yml"],
-      "remaining_requirement": "Independently rerun the MD extraction and analysis from the DOI, archive corrected or explained CL100 inputs, and add experimental validation with raw replicate data."
+      "remaining_requirement": "Independently rerun the MD extraction and analysis from the DOI, obtain corrected or production-verified CL100 inputs, and add experimental validation with raw replicate data."
     }
   ],
   "overall_conclusion": "The repository records three partial checks, one failed physical-stability result, and one untested downstream validation boundary. Full-ramp connected-opening calculations advance the geometric diagnostic but do not validate additive migration or leaching."

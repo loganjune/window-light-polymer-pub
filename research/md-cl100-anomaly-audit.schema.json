@@ -1,0 +1,149 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://loganjune.github.io/window-light-polymer-pub/schemas/md-cl100-anomaly-audit.schema.json",
+  "title": "Polly CL100 topology-coordinate anomaly audit",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "audit_date",
+    "source_doi",
+    "conclusion",
+    "primary_structure",
+    "trajectory_persistence",
+    "resolution",
+    "separate_package_crosscheck"
+  ],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "audit_date": {"type": "string", "format": "date"},
+    "source_doi": {"const": "10.5281/zenodo.21986975"},
+    "conclusion": {"const": "unresolved_deposited_topology_coordinate_mismatch"},
+    "primary_structure": {"$ref": "#/$defs/structureAudit"},
+    "trajectory_persistence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "temperature_count", "sample_count", "observed_min_nm", "observed_max_nm"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "temperature_count": {"const": 17},
+        "sample_count": {"const": 102},
+        "observed_min_nm": {"type": "number", "exclusiveMinimum": 0.24},
+        "observed_max_nm": {"type": "number", "exclusiveMaximum": 0.28}
+      }
+    },
+    "resolution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["physical_stability_cleared", "threshold_changed", "required_evidence"],
+      "properties": {
+        "physical_stability_cleared": {"const": false},
+        "threshold_changed": {"const": false},
+        "required_evidence": {
+          "type": "array",
+          "minItems": 3,
+          "items": {"type": "string", "minLength": 20}
+        }
+      }
+    },
+    "separate_package_crosscheck": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["description", "topology", "coordinates", "target_bond"],
+      "properties": {
+        "description": {"type": "string", "minLength": 20},
+        "topology": {"$ref": "#/$defs/file"},
+        "coordinates": {"$ref": "#/$defs/file"},
+        "target_bond": {"$ref": "#/$defs/pair"}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "sha256": {"$ref": "#/$defs/sha256"},
+        "atom_count": {"type": "integer", "minimum": 1}
+      }
+    },
+    "atom": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["index_1_based", "residue_number", "residue_name", "atom_name"],
+      "properties": {
+        "index_1_based": {"type": "integer", "minimum": 1},
+        "residue_number": {"type": "integer", "minimum": 1},
+        "residue_name": {"type": "string", "minLength": 1},
+        "atom_name": {"type": "string", "minLength": 1}
+      }
+    },
+    "pair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pair_1_based",
+        "atoms",
+        "equilibrium_nm",
+        "observed_nm",
+        "absolute_deviation_nm",
+        "force_constant_kj_mol_nm2"
+      ],
+      "properties": {
+        "pair_1_based": {
+          "type": "array",
+          "prefixItems": [{"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "atoms": {"type": "array", "items": {"$ref": "#/$defs/atom"}, "minItems": 2, "maxItems": 2},
+        "coordinate_atoms": {"type": "array", "items": {"$ref": "#/$defs/atom"}, "minItems": 2, "maxItems": 2},
+        "topology_coordinate_identity_match": {"type": "boolean"},
+        "equilibrium_nm": {"type": "number", "exclusiveMinimum": 0},
+        "observed_nm": {"type": "number", "exclusiveMinimum": 0},
+        "absolute_deviation_nm": {"type": "number", "minimum": 0},
+        "force_constant_kj_mol_nm2": {"type": ["number", "null"], "minimum": 0},
+        "implied_harmonic_energy_kj_mol": {"type": ["number", "null"], "minimum": 0}
+      }
+    },
+    "structureAudit": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["topology", "coordinates", "atom_identity_alignment", "worst_bond", "equivalent_same_residue_bonds", "incident_bonds"],
+      "properties": {
+        "topology": {"$ref": "#/$defs/file"},
+        "coordinates": {"$ref": "#/$defs/file"},
+        "atom_identity_alignment": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["compared_atoms", "mismatch_count", "first_mismatches"],
+          "properties": {
+            "compared_atoms": {"const": 68273},
+            "mismatch_count": {"const": 0},
+            "first_mismatches": {"type": "array", "maxItems": 0}
+          }
+        },
+        "worst_bond": {"$ref": "#/$defs/pair"},
+        "equivalent_same_residue_bonds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["residue_name", "atom_names", "count", "excluding_worst_count", "excluding_worst_min_nm", "excluding_worst_median_nm", "excluding_worst_max_nm"],
+          "properties": {
+            "residue_name": {"const": "T6I"},
+            "atom_names": {"const": ["C", "N"]},
+            "count": {"const": 29},
+            "excluding_worst_count": {"const": 28},
+            "excluding_worst_min_nm": {"type": "number", "exclusiveMinimum": 0},
+            "excluding_worst_median_nm": {"type": "number", "exclusiveMinimum": 0},
+            "excluding_worst_max_nm": {"type": "number", "exclusiveMinimum": 0}
+          }
+        },
+        "incident_bonds": {"type": "array", "items": {"$ref": "#/$defs/pair"}, "minItems": 5}
+      }
+    }
+  }
+}

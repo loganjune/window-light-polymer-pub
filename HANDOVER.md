@@ -1,6 +1,6 @@
 # Polly reconnect handover
 
-Updated: 2026-11-28
+Updated: 2026-11-30
 
 ## Current state
 
@@ -41,6 +41,7 @@ Run the commands above to obtain the current test count; do not rely on a hand-m
 - Hash-locked dependencies, immutable GitHub Action commits, executed JSON Schema checks, Python tests, Node browser-logic tests, and a staged clean static-site build.
 - A schema-validated external-evidence registry for a crosslinked-PU atomistic MD deposit and a time-resolved PU-foam diamine migration study. Fifteen explicitly reported migration observations are curated with exact/range/censored semantics, and remain excluded from POLLY-MAP training.
 - A reproducible ZIP64 range extractor and MDTraj analysis command. The complete local ramp covers 17 temperatures each for CL20 and CL100. Raw trajectories are git-ignored; checksums, summaries, grid sensitivity, and the failure report are public-safe.
+- A reproducible CL100 anomaly audit (`window_light_polymer.md_anomaly`) that aligns all 68,273 bulk atom identities, compares 29 equivalent `T6I N–C` bonds, checks 102 frames across all 17 CL100 temperatures, and cross-checks the separately packaged solvated system. The compact artifact and schema are public-safe; the source files remain local and git-ignored.
 - The official Europe PMC supplementary bundle was inspected; all six supplement PDFs matched the MD5 values declared in the publisher XML. The PDFs are not committed.
 
 ## Corrections made after executive review
@@ -78,6 +79,8 @@ The default live series are formulation-specific:
 PALS estimates local spherical-equivalent cavities. It does not establish a sample-spanning connected path. A serious migration model still needs validated connected-pore metrics, independent MD cells or experiments, additive/probe diffusion, partitioning, and measured migrated mass under defined geometry and boundary conditions.
 
 One suitable external atomistic trajectory deposit is registered with official archive checksums. All 34 CL20/CL100 trajectories from 50.15 to 450.15 K were extracted and analyzed. Inventory and basic trajectory integrity passed. Physical stability failed because CL100 bond 30,656–30,658 is defined at 0.13967 nm but remains near 0.26 nm in the supplied `.gro` and all 17 trajectories. Static connected openings were sampled in 102 final-window frames, but a three-grid test showed material resolution sensitivity and no independent cells exist. RDF reproduction, grid convergence, transient-path analysis, independent cells, and experimental validation remain outstanding. See `research/md-full-ramp-opening-report.md` and `artifacts/md-full-ramp-openings.json`.
+
+The CL100 failure is now localized, not cleared. Atom identities match globally; the other 28 equivalent `T6I N–C` bonds are 0.130150–0.147177 nm, while residue 2704 is 0.264992 nm and implies roughly 2,086 kJ mol⁻¹ under the deposited force constant. The same indexed mismatch occurs in the solvated CL100 package. No production `.tpr` or log is deposited, so Polly cannot determine whether the standalone topology or trajectories came from a different bonded graph. Do not hand-edit the bond, exclude the pair, relax the threshold, or label CL100 stable. Clearing requires corrected versioned inputs or the exact production TPR/logs, followed by a preregistered rerun. See `research/md-cl100-anomaly-resolution.md` and `artifacts/md-cl100-anomaly-audit.json`.
 
 The experimental paper's explicitly reported migration values are curated with censoring retained, but its raw replicate table is unavailable and it has no matched connected-opening measurements. The recovered PALS figures have been independently re-digitized into five machine-audited calibration projects covering all 35 figure-derived records. These changes close provenance and intake-process gaps, not the external validation gaps.
 
