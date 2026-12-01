@@ -30,6 +30,10 @@ The temperature region where amorphous polymer segments change from relatively f
 
 A polyurethane whose chains are joined into a permanent three-dimensional network by covalent bonds. Heating can increase motion between network junctions, but the junctions do not simply let go. A thermoset therefore cannot be remelted like a typical thermoplastic.
 
+### CL20 and CL100
+
+`CL` means crosslinking level in the [molecular-dynamics source study](https://zenodo.org/records/21986975). `CL20` is its model labelled 20% crosslinking degree; `CL100` is its model labelled 100% crosslinking degree, the more extensively crosslinked endpoint used in Polly's comparison. Imagine long polymer chains tied together by permanent bridges: the CL100 model represents a more tightly connected network and should constrain chain motion more strongly than CL20. These are source-study simulation labels, not temperatures, confidence scores, “100% polyurethane,” or universal measurements of a real product's crosslink density.
+
 ### TPU, or thermoplastic polyurethane
 
 A mostly linear or lightly branched, segmented polyurethane. Its hard segments can gather into physical domains that act like temporary junctions. Heat can weaken or reorganize those associations, allowing more chain movement and, in suitable ranges, melt processing.
