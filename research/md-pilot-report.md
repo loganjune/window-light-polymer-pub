@@ -1,6 +1,6 @@
 # Crosslinked-polyether MD pilot report
 
-Status: **six-trajectory pilot completed; physical-stability check failed.** Updated 2026-11-28.
+Status: **six-trajectory pilot completed; physical-stability check failed and anomaly localized.** Updated 2026-11-30.
 
 ## Scope and provenance
 
@@ -28,6 +28,8 @@ The spacing statistic excludes bonded, 1–3, and listed 1–4 pairs. It is not 
 CL20 passed the broad topology-relative bond diagnostic at all 18 sampled frames. CL100 did not. Its topology defines bond 30,656–30,658 with a 0.13967 nm equilibrium length, while the supplied initial `.gro` places the pair at 0.264992 nm. The same pair remains the worst outlier at every sampled frame in all three CL100 trajectories, approximately 0.256–0.260 nm in the final sampled frames. This is a persistent topology/coordinate mismatch, not a one-frame fluctuation.
 
 The 0.08 nm absolute-deviation flag was added after the first inspection and was not preregistered. It may identify this anomaly but cannot support a confirmatory stability pass. The mismatch must be reconciled with the source authors or reproduced from a corrected topology/trajectory before Polly treats CL100 as physically stable.
+
+The follow-up [`md-cl100-anomaly-resolution.md`](md-cl100-anomaly-resolution.md) rules out a global atom-order mismatch, identifies this as one outlier among 29 equivalent `T6I N–C` bonds, reproduces it in the separately packaged water-solvated CL100 system, and records the exact correction required. It does not change the failed status.
 
 ## Acceptance result
 

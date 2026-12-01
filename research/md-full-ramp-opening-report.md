@@ -1,6 +1,6 @@
 # Crosslinked-polyether MD full-ramp connected-opening report
 
-Status: **34 trajectories analyzed; exploratory connected-opening model completed; physical stability remains failed.** Updated 2026-11-29.
+Status: **34 trajectories analyzed; exploratory connected-opening model completed; CL100 source anomaly localized but physical stability remains failed.** Updated 2026-11-30.
 
 ## What was completed
 
@@ -42,10 +42,12 @@ Grid resolution is a dominant numerical limitation. Repeating CL20 at 300.15 K, 
 
 CL100 continues to fail physical stability. Topology bond 30,656–30,658 has equilibrium length 0.13967 nm but stays near 0.26 nm in the initial structure and all 17 trajectories. The anomaly was reproduced and carried forward; the threshold was not relaxed. CL100 may be displayed as a diagnostic but cannot support confirmatory crosslink-density inference or training labels.
 
+The dedicated [`md-cl100-anomaly-resolution.md`](md-cl100-anomaly-resolution.md) audit shows that all 68,273 bulk atom identities align, the other 28 equivalent urethane bonds are normal, the outlier persists in all 102 sampled CL100 frames, and the separately packaged solvated system carries the same mismatch. No production `.tpr` or corrected trajectory is deposited, so the audit defines a source-correction gate rather than manufacturing a pass.
+
 ## Literature comparison and claim boundary
 
 The 15 curated TDA/MDA flexible-foam observations cannot quantitatively validate these openings. They have no matched connected-opening trajectory, partition coefficient, raw replicate table, or independent laboratory replication. The comparison is useful for experimental design only.
 
 These calculations describe static grid connectivity in one crosslinked-polyether simulation system. They do not include additive-polymer interactions, transient pathway lifetimes, diffusion, partitioning, migrated mass, leaching, exposure, or safety. No sampled 1.50 Å all-axis path does **not** prove that a similarly sized molecule cannot migrate.
 
-Machine-readable results are in [`../artifacts/md-full-ramp-openings.json`](../artifacts/md-full-ramp-openings.json), governed by [`md-full-ramp-openings.schema.json`](md-full-ramp-openings.schema.json). The numerical sensitivity record is [`md-connected-opening-grid-sensitivity.json`](md-connected-opening-grid-sensitivity.json). Raw trajectories and frame-level grids remain local and git-ignored.
+Machine-readable results are in [`../artifacts/md-full-ramp-openings.json`](../artifacts/md-full-ramp-openings.json), governed by [`md-full-ramp-openings.schema.json`](md-full-ramp-openings.schema.json). The numerical sensitivity record is [`md-connected-opening-grid-sensitivity.json`](md-connected-opening-grid-sensitivity.json), and the anomaly evidence is [`../artifacts/md-cl100-anomaly-audit.json`](../artifacts/md-cl100-anomaly-audit.json). Raw trajectories and frame-level grids remain local and git-ignored.

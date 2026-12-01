@@ -1,0 +1,249 @@
+{
+  "schema_version": "0.1",
+  "audit_date": "2026-11-30",
+  "source_doi": "10.5281/zenodo.21986975",
+  "conclusion": "unresolved_deposited_topology_coordinate_mismatch",
+  "primary_structure": {
+    "topology": {
+      "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_100/Tg_PU_CL_100.top",
+      "sha256": "dd5bd8ab02193523db897a73bb12413b65634ca93f5a9056be066c335b5821be",
+      "atom_count": 68273
+    },
+    "coordinates": {
+      "path": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_100/Tg_PU_CL_100.gro",
+      "sha256": "44d7c133fda95999a62ab845345dd921053b5ec0afeeebfd44eb6365c341ac54",
+      "atom_count": 68273
+    },
+    "atom_identity_alignment": {
+      "compared_atoms": 68273,
+      "mismatch_count": 0,
+      "first_mismatches": []
+    },
+    "worst_bond": {
+      "pair_1_based": [
+        30656,
+        30658
+      ],
+      "atoms": [
+        {
+          "index_1_based": 30656,
+          "residue_number": 2704,
+          "residue_name": "T6I",
+          "atom_name": "N"
+        },
+        {
+          "index_1_based": 30658,
+          "residue_number": 2704,
+          "residue_name": "T6I",
+          "atom_name": "C"
+        }
+      ],
+      "equilibrium_nm": 0.13967,
+      "observed_nm": 0.2649924527227138,
+      "absolute_deviation_nm": 0.12532245272271383,
+      "force_constant_kj_mol_nm2": 265650.528,
+      "implied_harmonic_energy_kj_mol": 2086.116027613053
+    },
+    "equivalent_same_residue_bonds": {
+      "residue_name": "T6I",
+      "atom_names": [
+        "C",
+        "N"
+      ],
+      "count": 29,
+      "excluding_worst_count": 28,
+      "excluding_worst_min_nm": 0.13014991356124636,
+      "excluding_worst_median_nm": 0.1379791421199647,
+      "excluding_worst_max_nm": 0.147176764470483
+    },
+    "incident_bonds": [
+      {
+        "pair_1_based": [
+          28331,
+          30658
+        ],
+        "atoms": [
+          {
+            "index_1_based": 28331,
+            "residue_number": 2499,
+            "residue_name": "P2E",
+            "atom_name": "O"
+          },
+          {
+            "index_1_based": 30658,
+            "residue_number": 2704,
+            "residue_name": "T6I",
+            "atom_name": "C"
+          }
+        ],
+        "equilibrium_nm": 0.13621,
+        "observed_nm": 0.14208096283457552,
+        "absolute_deviation_nm": 0.005870962834575527,
+        "force_constant_kj_mol_nm2": 293976.208
+      },
+      {
+        "pair_1_based": [
+          30656,
+          30658
+        ],
+        "atoms": [
+          {
+            "index_1_based": 30656,
+            "residue_number": 2704,
+            "residue_name": "T6I",
+            "atom_name": "N"
+          },
+          {
+            "index_1_based": 30658,
+            "residue_number": 2704,
+            "residue_name": "T6I",
+            "atom_name": "C"
+          }
+        ],
+        "equilibrium_nm": 0.13967,
+        "observed_nm": 0.2649924527227138,
+        "absolute_deviation_nm": 0.12532245272271383,
+        "force_constant_kj_mol_nm2": 265650.528
+      },
+      {
+        "pair_1_based": [
+          30656,
+          30662
+        ],
+        "atoms": [
+          {
+            "index_1_based": 30656,
+            "residue_number": 2704,
+            "residue_name": "T6I",
+            "atom_name": "N"
+          },
+          {
+            "index_1_based": 30662,
+            "residue_number": 2704,
+            "residue_name": "T6I",
+            "atom_name": "C4"
+          }
+        ],
+        "equilibrium_nm": 0.14228,
+        "observed_nm": 0.14659467930317274,
+        "absolute_deviation_nm": 0.004314679303172753,
+        "force_constant_kj_mol_nm2": 243600.848
+      },
+      {
+        "pair_1_based": [
+          30657,
+          30658
+        ],
+        "atoms": [
+          {
+            "index_1_based": 30657,
+            "residue_number": 2704,
+            "residue_name": "T6I",
+            "atom_name": "O"
+          },
+          {
+            "index_1_based": 30658,
+            "residue_number": 2704,
+            "residue_name": "T6I",
+            "atom_name": "C"
+          }
+        ],
+        "equilibrium_nm": 0.1219,
+        "observed_nm": 0.12630914456206266,
+        "absolute_deviation_nm": 0.004409144562062664,
+        "force_constant_kj_mol_nm2": 494214.08
+      },
+      {
+        "pair_1_based": [
+          30656,
+          30675
+        ],
+        "atoms": [
+          {
+            "index_1_based": 30656,
+            "residue_number": 2704,
+            "residue_name": "T6I",
+            "atom_name": "N"
+          },
+          {
+            "index_1_based": 30675,
+            "residue_number": 2704,
+            "residue_name": "T6I",
+            "atom_name": "H6"
+          }
+        ],
+        "equilibrium_nm": 0.1013,
+        "observed_nm": 0.10133607452432715,
+        "absolute_deviation_nm": 3.6074524327148194e-05,
+        "force_constant_kj_mol_nm2": 441244.64
+      }
+    ]
+  },
+  "trajectory_persistence": {
+    "path": "data/md/pinto-2026/full-ramp-analysis.raw.json",
+    "sha256": "b36f7a70ffdbb30f837f86014c6c14faf74068e044744185149f3e8959018c1c",
+    "temperature_count": 17,
+    "sample_count": 102,
+    "observed_min_nm": 0.25388576155787096,
+    "observed_max_nm": 0.2686578005579748
+  },
+  "resolution": {
+    "physical_stability_cleared": false,
+    "threshold_changed": false,
+    "required_evidence": [
+      "A corrected, versioned topology/coordinate/trajectory set from the source authors, or",
+      "the exact production TPR plus logs showing which bonded graph generated the deposited trajectories, followed by",
+      "a preregistered rerun of stability and connected-opening checks on corrected inputs."
+    ]
+  },
+  "separate_package_crosscheck": {
+    "description": "Water-solvated CL100 package derived from the same deposited network.",
+    "topology": {
+      "path": "data/md/pinto-2026-water-crosscheck/WATER/CL_100/wat_PU_CL_100.top",
+      "sha256": "f48f70a391f4861e770b1a14a0f03dbd6717211215df41678f5d8033574fc27e"
+    },
+    "coordinates": {
+      "path": "data/md/pinto-2026-water-crosscheck/WATER/CL_100/wat_PU_CL_100.gro",
+      "sha256": "6b270bd33ed9720a557e2738b82c2788125e09c6f9ed18667e583227fb761d95"
+    },
+    "target_bond": {
+      "pair_1_based": [
+        30656,
+        30658
+      ],
+      "atoms": [
+        {
+          "index_1_based": 30656,
+          "residue_number": 2704,
+          "residue_name": "T6I",
+          "atom_name": "N"
+        },
+        {
+          "index_1_based": 30658,
+          "residue_number": 2704,
+          "residue_name": "T6I",
+          "atom_name": "C"
+        }
+      ],
+      "equilibrium_nm": 0.13967,
+      "observed_nm": 0.25844535205725816,
+      "absolute_deviation_nm": 0.11877535205725817,
+      "force_constant_kj_mol_nm2": 265650.528,
+      "coordinate_atoms": [
+        {
+          "index_1_based": 30656,
+          "residue_number": 2704,
+          "residue_name": "T6I",
+          "atom_name": "N"
+        },
+        {
+          "index_1_based": 30658,
+          "residue_number": 2704,
+          "residue_name": "T6I",
+          "atom_name": "C"
+        }
+      ],
+      "topology_coordinate_identity_match": true
+    }
+  }
+}
