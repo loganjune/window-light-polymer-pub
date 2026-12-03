@@ -17,6 +17,7 @@ dependencies = [
 
 [project.optional-dependencies]
 md = ["mdtraj>=1.10,<2"]
+openmm = ["numpy>=1.24,<2", "openmm>=8.1,<9"]
 
 [project.scripts]
 window-light-polymer = "window_light_polymer.server:main"
@@ -33,6 +34,7 @@ window-light-polymer-md-fetch = "window_light_polymer.remote_zip:main"
 window-light-polymer-md-analyze = "window_light_polymer.md_analysis:main"
 window-light-polymer-opening-model = "window_light_polymer.opening_model:main"
 window-light-polymer-independent-md-summary = "window_light_polymer.independent_md:main"
+window-light-polymer-openmm-diagnostic = "window_light_polymer.openmm_diagnostic:main"
 window-light-polymer-predict = "window_light_polymer.predict:main"
 
 [tool.setuptools.packages.find]
