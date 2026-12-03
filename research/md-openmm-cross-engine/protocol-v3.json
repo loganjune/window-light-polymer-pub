@@ -1,0 +1,108 @@
+{
+  "schema_version": "0.3",
+  "protocol_id": "polly-openmm-cross-engine-flexible-bonds-2026-12-01-v3",
+  "specified_at": "2026-12-01",
+  "specified_before_run": true,
+  "preregistered_before_run": true,
+  "supersedes_for_executability": "polly-openmm-cross-engine-corrective-2026-12-01-v2",
+  "correction_basis": "The preserved V2 run corrected bonded periodic forces and force stopping criteria, but CL100 failed before its first NVT report. The deposited CL100 coordinates contain 703 hydrogen-bond constraints whose bonded atoms are split by more than 1 nm in unwrapped coordinates, including a 12.4883 nm separation for a 0.10962 nm constraint. OpenMM 8.1.1's constraint solver did not apply minimum-image periodic geometry: applying constraints displaced an atom by up to 5419 nm and produced a 1.57e23 kJ/mol/nm maximum force. A disposable 10-step feasibility check with flexible bonds, periodic bonded forces, and the unchanged 1 fs timestep completed with finite positions. V3 therefore uses flexible bonds for OpenMM NVT and records this unavoidable engine difference.",
+  "scope": "Executable OpenMM cross-engine short-run diagnostic with flexible bonds, using the same deposited coordinates and standalone topology as Polly's GROMACS diagnostic; not an independent network realization, a reproduction of the source production simulation, or a validation of leaching.",
+  "source": {
+    "doi": "10.5281/zenodo.21986975",
+    "systems": ["CL20", "CL100"],
+    "deposited_engine_version": "GROMACS 2024.4",
+    "missing_production_inputs": ["tpr", "mdp", "log", "edr", "cpt"]
+  },
+  "engine": {
+    "name": "OpenMM",
+    "version": "8.1.1",
+    "python": "3.9",
+    "numpy_constraint": ">=1.24,<2",
+    "platform": "CPU",
+    "platform_properties": {
+      "Threads": "8",
+      "DeterministicForces": "true"
+    },
+    "input_path": "Direct OpenMM GromacsGroFile and GromacsTopFile parsing; no topology or coordinate conversion before system construction.",
+    "gromacs_bonded_pbc_semantics": true
+  },
+  "inputs": {
+    "CL20": {
+      "coordinates": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_20/Tg_PU_CL_20.gro",
+      "topology": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_20/Tg_PU_CL_20.top",
+      "velocity_seed": 2026120120
+    },
+    "CL100": {
+      "coordinates": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_100/Tg_PU_CL_100.gro",
+      "topology": "data/md/pinto-2026/CROSSLINKED_PU/GLASS_T/CL_100/Tg_PU_CL_100.top",
+      "velocity_seed": 2026120100,
+      "suspect_bond_1_based": [30656, 30658],
+      "suspect_bond_equilibrium_nm": 0.13967
+    }
+  },
+  "shared_with_gromacs_diagnostic": {
+    "temperature_k": 300.15,
+    "duration_ps": 10.0,
+    "timestep_ps": 0.001,
+    "nvt_steps": 10000,
+    "pressure_coupling": "none",
+    "nonbonded_method": "PME",
+    "nonbonded_cutoff_nm": 1.0,
+    "energy_minimization_maximum_iterations": 10000,
+    "energy_minimization_tolerance_kj_mol_nm": 1000.0,
+    "openmm_rms_force_tolerance_kj_mol_nm": 10.0,
+    "required_maximum_force_kj_mol_nm": 1000.0,
+    "coordinate_inputs": "identical deposited GRO files",
+    "topology_inputs": "identical deposited standalone TOP files",
+    "velocity_seeds": "identical integer seeds"
+  },
+  "corrective_mapping": {
+    "bonded_periodicity": "After GromacsTopFile system construction, setUsesPeriodicBoundaryConditions(true) is applied to HarmonicBondForce, HarmonicAngleForce, and PeriodicTorsionForce for both minimization and NVT systems.",
+    "minimization_gate": "OpenMM minimizes to 10 kJ/mol/nm RMS force components, then NVT may begin only if the measured maximum atomic force is at most 1000 kJ/mol/nm.",
+    "constraint_handling": "NVT uses constraints=None because OpenMM 8.1.1 constraints do not preserve the minimum-image geometry of the deposited split crosslinked network. All hydrogen bonds remain represented by their harmonic bond terms."
+  },
+  "preregistered_engine_differences": {
+    "minimizer": "OpenMM LocalEnergyMinimizer (L-BFGS) instead of GROMACS steepest descent; the explicit maximum-force gate harmonizes the acceptance condition, not the optimization path.",
+    "thermostat": "OpenMM LangevinMiddleIntegrator at 1/ps friction instead of GROMACS V-rescale.",
+    "constraints": "OpenMM NVT uses flexible bonds rather than GROMACS HBonds constraints because the deposited CL100 network is split across periodic boundaries in a way OpenMM constraints cannot represent. The timestep remains 1 fs.",
+    "nonbonded_implementation": "Both use PME at a 1.0 nm cutoff, but reciprocal-space tolerances, dispersion treatment, and numerical kernels remain engine-specific.",
+    "trajectory_format": "OpenMM DCD instead of GROMACS XTC. Stage-coordinate measurements are made directly from OpenMM State positions in double-precision host arrays."
+  },
+  "stages": [
+    {
+      "name": "energy_minimization",
+      "integrator": "VerletIntegrator context plus LocalEnergyMinimizer",
+      "maximum_iterations": 10000,
+      "openmm_rms_force_tolerance_kj_mol_nm": 10.0,
+      "required_maximum_force_kj_mol_nm": 1000.0,
+      "constraints": "none"
+    },
+    {
+      "name": "nvt_smoke_test",
+      "integrator": "LangevinMiddleIntegrator",
+      "temperature_k": 300.15,
+      "friction_per_ps": 1.0,
+      "duration_ps": 10.0,
+      "timestep_ps": 0.001,
+      "steps": 10000,
+      "constraints": "none",
+      "pressure_coupling": "none"
+    }
+  ],
+  "outputs": {
+    "state_data_interval_steps": 100,
+    "trajectory_interval_steps": 1000,
+    "checkpoint_interval_steps": 1000,
+    "raw_run_directory": "data/md/polly-openmm-cross-engine-2026-12-01/v3",
+    "raw_outputs_committed": false
+  },
+  "preregistered_checks": {
+    "input": "OpenMM must parse each deposited GRO/TOP pair directly and construct minimization and flexible-bond NVT Systems with explicit bonded periodic semantics.",
+    "execution": "Energy minimization must meet both the OpenMM RMS tolerance and explicit maximum-force gate; then 10 ps flexible-bond NVT must complete without fatal errors for each system.",
+    "numerical": "Positions, forces, potential energy, total energy, temperature, and volume must remain finite.",
+    "cl100_bond_diagnostic": "Report the exact suspect-bond distance before minimization, after minimization, and after NVT. Retain the existing 0.08 nm absolute-deviation diagnostic threshold; do not tune it.",
+    "comparison": "Report the worst topology-relative bond deviation for CL20 and CL100 at every saved stage, compare with V1, V2, and GROMACS, and do not treat agreement as external validation."
+  },
+  "decision_rule": "The deposited CL100 physical-stability failure is not cleared by this run, regardless of outcome, because OpenMM executes the same standalone topology with a different constraint treatment rather than proving which bonded graph generated the deposited XTC files. A final CL100 target-bond deviation above 0.08 nm or any numerical integration failure is a cross-engine replication of a short-run stability failure; a completed value at or below 0.08 nm is engine-dependent disagreement requiring investigation.",
+  "claim_boundary": "This experiment tests whether the same supplied GRO/TOP pair can execute a finite short-run diagnostic under an independent MD implementation after explicit GROMACS bonded-periodicity mapping and documented flexible-bond substitution. It cannot recover missing production provenance, establish equilibrated thermodynamics, validate connected openings, predict migration/leaching, or count as independent experimental validation."
+}

@@ -32,6 +32,12 @@ On 2026-12-01, Polly ran a preregistered new GROMACS diagnostic from the deposit
 
 This result demonstrates how the deposited standalone topology behaves in a new Polly-controlled execution. It is not evidence of the bonded graph used to create the deposited XTC files and therefore does not clear their provenance failure. See [`md-independent-diagnostic/report.md`](md-independent-diagnostic/report.md) and [`../artifacts/md-independent-diagnostic.json`](../artifacts/md-independent-diagnostic.json).
 
+## Cross-engine OpenMM follow-up
+
+Polly also executed the same source GRO/TOP pairs in OpenMM 8.1.1. The first two preserved attempts exposed cross-engine representation issues rather than being discarded: OpenMM's direct GROMACS import left bonded forces nonperiodic, then its constraint solver could not represent 703 hydrogen bonds split across the CL100 periodic network. The final declared protocol restored periodic bonded geometry and used flexible bonds at the same 1 fs timestep.
+
+Both final OpenMM runs completed 10 ps with finite states. CL100 bond 30,656–30,658 remained 0.259864 nm after minimization and 0.259896 nm after NVT. The final value differs from the GROMACS result by only 0.000331 nm and fails the same unchanged 0.08 nm deviation threshold. This is useful cross-engine corroboration of the standalone-input diagnostic, but it still cannot prove which topology generated the deposited trajectories. See [`md-openmm-cross-engine/report.md`](md-openmm-cross-engine/report.md) and [`../artifacts/md-openmm-cross-engine.json`](../artifacts/md-openmm-cross-engine.json).
+
 ## What clears the failure
 
 One of these source corrections is required:

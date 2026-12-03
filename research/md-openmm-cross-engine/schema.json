@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/window-light-polymer/md-openmm-cross-engine.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "analysis_date", "source_doi", "engine", "run_history", "v3_protocol", "v3_systems", "cross_engine_comparison", "conclusion", "claim_boundary"],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "analysis_date": {"type": "string", "format": "date"},
+    "source_doi": {"type": "string", "minLength": 10},
+    "engine": {"type": "object"},
+    "run_history": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["protocol_id", "status", "completed_systems", "checksums_manifest_sha256", "manifest_file_count"]
+      }
+    },
+    "v3_protocol": {"type": "object"},
+    "v3_systems": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "object",
+        "required": ["system", "atom_count", "velocity_seed", "all_final_state_values_finite"]
+      }
+    },
+    "cross_engine_comparison": {
+      "type": "object",
+      "required": ["same_source_coordinates_and_topology", "identical_constraint_treatment", "cl100_target_final_observed_nm", "both_fail_unchanged_0_08_nm_deviation_threshold", "interpretation"]
+    },
+    "conclusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["openmm_experiment_completed", "v3_both_systems_numerically_finite", "cl100_target_bond_passed_preregistered_diagnostic", "cross_engine_short_run_failure_replicated", "deposited_cl100_trajectory_physical_stability_cleared", "leaching_or_migration_validated"],
+      "properties": {
+        "openmm_experiment_completed": {"const": true},
+        "v3_both_systems_numerically_finite": {"const": true},
+        "cl100_target_bond_passed_preregistered_diagnostic": {"const": false},
+        "cross_engine_short_run_failure_replicated": {"const": true},
+        "deposited_cl100_trajectory_physical_stability_cleared": {"const": false},
+        "leaching_or_migration_validated": {"const": false}
+      }
+    },
+    "claim_boundary": {"type": "string", "minLength": 80}
+  }
+}

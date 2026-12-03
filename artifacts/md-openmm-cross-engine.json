@@ -1,0 +1,143 @@
+{
+  "schema_version": "0.1",
+  "analysis_date": "2026-12-01",
+  "source_doi": "10.5281/zenodo.21986975",
+  "engine": {
+    "name": "OpenMM",
+    "version": "8.1.1",
+    "platform": "CPU",
+    "threads": 8,
+    "deterministic_forces": true,
+    "numpy": "1.26.4"
+  },
+  "run_history": [
+    {
+      "protocol_id": "polly-openmm-cross-engine-diagnostic-2026-12-01-v1",
+      "status": "failed_during_cl100_nvt",
+      "completed_systems": ["CL20"],
+      "failure": "Particle coordinate is NaN before the first 100-step CL100 state report.",
+      "root_cause": "OpenMM GromacsTopFile left HarmonicBondForce, HarmonicAngleForce, and PeriodicTorsionForce nonperiodic. CL100 bond 19,630-19,633 was 12.446703 nm in unwrapped coordinates but 0.109516 nm under minimum-image geometry, inflating the initial harmonic-bond energy to 1.418481e10 kJ/mol.",
+      "checksums_manifest_sha256": "bbb6eab64891975a9349ae722d11ce1bc6060113fe4a0da4510eda8ade2a627e",
+      "manifest_file_count": 36
+    },
+    {
+      "protocol_id": "polly-openmm-cross-engine-corrective-2026-12-01-v2",
+      "status": "failed_during_cl100_nvt",
+      "completed_systems": ["CL20"],
+      "failure": "Particle coordinate is NaN before the first 100-step CL100 state report.",
+      "root_cause": "Periodic bonded forces and minimization criteria were corrected, but 703 HBonds constraints crossed periodic boundaries by more than 1 nm in unwrapped coordinates. OpenMM constraint application displaced atoms by up to 5419.14 nm and produced a 1.57e23 kJ/mol/nm maximum force.",
+      "checksums_manifest_sha256": "f78ca53a69f66a66b66aaec45811aa6c60f3bdef57af7661bf1bf2dc9590c935",
+      "manifest_file_count": 36
+    },
+    {
+      "protocol_id": "polly-openmm-cross-engine-flexible-bonds-2026-12-01-v3",
+      "status": "completed",
+      "completed_systems": ["CL20", "CL100"],
+      "corrections": [
+        "Minimum-image periodic geometry enabled for harmonic bonds, harmonic angles, and periodic torsions.",
+        "OpenMM minimization used a 10 kJ/mol/nm RMS-force tolerance and an explicit maximum-force gate of 1000 kJ/mol/nm.",
+        "NVT used flexible bonds because OpenMM constraints could not represent the deposited split periodic network; the 1 fs timestep was unchanged."
+      ],
+      "checksums_manifest_sha256": "e08fa34f86ee7da2c66fe3a8c889b91d45ae85fe8d9c454da82ef72f27c92972",
+      "manifest_file_count": 42
+    }
+  ],
+  "v3_protocol": {
+    "temperature_k": 300.15,
+    "duration_ps_per_system": 10.0,
+    "timestep_ps": 0.001,
+    "steps_per_system": 10000,
+    "ensemble": "NVT",
+    "thermostat": "LangevinMiddleIntegrator",
+    "friction_per_ps": 1.0,
+    "constraints": "none_flexible_bonds",
+    "nonbonded_method": "PME",
+    "nonbonded_cutoff_nm": 1.0,
+    "cl100_diagnostic_threshold_absolute_deviation_nm": 0.08
+  },
+  "v3_systems": [
+    {
+      "system": "CL20",
+      "atom_count": 68275,
+      "velocity_seed": 2026120120,
+      "minimization_wall_seconds": 4.186934,
+      "nvt_wall_seconds": 241.474003,
+      "final_temperature_k": 298.112146,
+      "all_final_state_values_finite": true,
+      "worst_bond_stages": {
+        "input": {
+          "pair_1_based": [53911, 53918],
+          "equilibrium_nm": 0.15354,
+          "observed_nm": 0.16839536810732092,
+          "absolute_deviation_nm": 0.01485536810732091
+        },
+        "minimized": {
+          "pair_1_based": [33009, 33019],
+          "equilibrium_nm": 0.14228,
+          "observed_nm": 0.14583970931241275,
+          "absolute_deviation_nm": 0.0035597093124127566
+        },
+        "nvt_final": {
+          "pair_1_based": [41318, 41325],
+          "equilibrium_nm": 0.15354,
+          "observed_nm": 0.1683003666130378,
+          "absolute_deviation_nm": 0.014760366613037784
+        }
+      }
+    },
+    {
+      "system": "CL100",
+      "atom_count": 68273,
+      "velocity_seed": 2026120100,
+      "minimization_wall_seconds": 6.259928,
+      "nvt_wall_seconds": 241.575840,
+      "final_temperature_k": 299.857695,
+      "all_final_state_values_finite": true,
+      "target_bond_passed": false,
+      "target_bond_stages": {
+        "input": {
+          "pair_1_based": [30656, 30658],
+          "equilibrium_nm": 0.13967,
+          "observed_nm": 0.2649924527227138,
+          "absolute_deviation_nm": 0.12532245272271383
+        },
+        "minimized": {
+          "pair_1_based": [30656, 30658],
+          "equilibrium_nm": 0.13967,
+          "observed_nm": 0.25986426827830017,
+          "absolute_deviation_nm": 0.12019426827830018
+        },
+        "nvt_final": {
+          "pair_1_based": [30656, 30658],
+          "equilibrium_nm": 0.13967,
+          "observed_nm": 0.2598962458067376,
+          "absolute_deviation_nm": 0.1202262458067376
+        }
+      }
+    }
+  ],
+  "cross_engine_comparison": {
+    "gromacs_protocol_id": "polly-independent-gromacs-diagnostic-2026-12-01-v1",
+    "openmm_protocol_id": "polly-openmm-cross-engine-flexible-bonds-2026-12-01-v3",
+    "same_source_coordinates_and_topology": true,
+    "same_temperature_duration_timestep_and_velocity_seed": true,
+    "identical_constraint_treatment": false,
+    "cl100_target_final_observed_nm": {
+      "gromacs": 0.25956502075587917,
+      "openmm": 0.2598962458067376,
+      "absolute_difference_nm": 0.00033122505085841913,
+      "relative_difference_percent": 0.12760773770435585
+    },
+    "both_fail_unchanged_0_08_nm_deviation_threshold": true,
+    "interpretation": "Two independent MD implementations leave the same CL100 topology bond near 0.260 nm after 10 ps, but OpenMM required explicit periodic bonded semantics and flexible bonds. This corroborates the short-run diagnostic failure; it does not identify the bonded graph used for the deposited trajectories."
+  },
+  "conclusion": {
+    "openmm_experiment_completed": true,
+    "v3_both_systems_numerically_finite": true,
+    "cl100_target_bond_passed_preregistered_diagnostic": false,
+    "cross_engine_short_run_failure_replicated": true,
+    "deposited_cl100_trajectory_physical_stability_cleared": false,
+    "leaching_or_migration_validated": false
+  },
+  "claim_boundary": "This is a checksummed cross-engine smoke test on the same deposited cells. It is not an independent network realization, a reproduction of the missing source production TPR, an equilibrated thermodynamic study, a validation of connected openings, or evidence that Polly predicts migration or leaching."
+}
