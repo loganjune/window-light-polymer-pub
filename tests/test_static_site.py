@@ -31,6 +31,10 @@ class StaticSiteTests(unittest.TestCase):
             self.assertIn("./data/md-full-ramp-openings.json", script)
             self.assertTrue((output / "web_logic.mjs").exists())
             self.assertNotIn('fetch("/api/', script)
+            self.assertIn('data-theme="blue"', page)
+            self.assertIn('data-theme-option="blue"', page)
+            self.assertIn('data-theme-option="blue-red"', page)
+            self.assertIn('const THEME_STORAGE_KEY = "polly-color-profile"', script)
 
             model_card = json.loads((output / "data" / "polly-tg-model-card.json").read_text(encoding="utf-8"))
             proxy = json.loads((output / "data" / "polly-pals-evidence.json").read_text(encoding="utf-8"))

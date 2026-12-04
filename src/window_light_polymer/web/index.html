@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="blue">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -8,6 +8,16 @@
       content="Polly is an exploratory polyurethane PALS and free-volume research preview—not a validated leaching predictor."
     />
     <title>Window Light Polymer</title>
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("polly-color-profile");
+        if (savedTheme === "blue" || savedTheme === "blue-red") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        // The default blue profile remains available when storage is blocked.
+      }
+    </script>
     <link rel="stylesheet" href="./styles.css?v=__POLLY_ASSET_VERSION__" />
   </head>
   <body>
@@ -16,7 +26,18 @@
         <span class="brand-mark" aria-hidden="true"></span>
         <span>WINDOW LIGHT <strong>POLYMER</strong></span>
       </a>
-      <span class="status"><i aria-hidden="true"></i>RESEARCH PREVIEW</span>
+      <div class="topbar-actions">
+        <div class="theme-switch" role="group" aria-label="Color profile">
+          <span class="theme-switch-label">COLOR</span>
+          <button class="theme-option" type="button" data-theme-option="blue" aria-pressed="true">
+            <i class="theme-chip blue-chip" aria-hidden="true"></i>Blue
+          </button>
+          <button class="theme-option" type="button" data-theme-option="blue-red" aria-pressed="false">
+            <i class="theme-chip blue-red-chip" aria-hidden="true"></i>Blue + red
+          </button>
+        </div>
+        <span class="status"><i aria-hidden="true"></i>RESEARCH PREVIEW</span>
+      </div>
     </header>
 
     <aside class="research-banner" role="note" aria-label="Research status">
