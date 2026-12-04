@@ -595,7 +595,7 @@ function renderMdOpenings(artifact) {
     return row;
   }));
 
-  mdResultHeading.textContent = "The stable-eligible CL20 bound grew across the temperature ramp.";
+  mdResultHeading.textContent = "CL20 connected-opening trend";
   mdResultCopy.textContent = `The median conservative lower bound increased from ${cl20First.median_lower_bound_diameter_a.toFixed(3)} to ${cl20Last.median_lower_bound_diameter_a.toFixed(3)} Å between ${cl20First.temperature_k.toFixed(2)} and ${cl20Last.temperature_k.toFixed(2)} K. The line is a descriptive ramp in one simulated chemistry—not a trained cross-chemistry prediction. CL100 follows a similar descriptive trend, but no confirmatory crosslink-density inference is allowed.`;
   mdFailureCopy.textContent = artifact.physical_stability.finding;
 
