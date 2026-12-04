@@ -71,6 +71,29 @@ const state = {
   heated: false,
 };
 
+const THEME_STORAGE_KEY = "polly-color-profile";
+const themeButtons = [...document.querySelectorAll("[data-theme-option]")];
+
+function applyTheme(theme, persist = true) {
+  const selectedTheme = theme === "blue-red" ? "blue-red" : "blue";
+  document.documentElement.dataset.theme = selectedTheme;
+  themeButtons.forEach((button) => {
+    button.setAttribute("aria-pressed", String(button.dataset.themeOption === selectedTheme));
+  });
+  if (persist) {
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, selectedTheme);
+    } catch (error) {
+      // Theme selection still works for this page when storage is blocked.
+    }
+  }
+}
+
+applyTheme(document.documentElement.dataset.theme, false);
+themeButtons.forEach((button) => {
+  button.addEventListener("click", () => applyTheme(button.dataset.themeOption));
+});
+
 const canvas = document.querySelector("#polymer-canvas");
 const modeButtons = [...document.querySelectorAll(".mode-button")];
 const heatButton = document.querySelector("#heat-button");
