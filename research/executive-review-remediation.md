@@ -10,7 +10,7 @@ Three process gaps allowed that behavior to survive:
 
 1. Scientific boundaries existed mainly as prose, not executable invariants.
 2. Browser behavior had no functional tests, so left-censoring and missing-data semantics were not reviewed as data states.
-3. Handover and glossary files were snapshots with no reconciliation step against current artifacts, tests, and deployment behavior.
+3. The glossary and other project notes were snapshots with no reconciliation step against current artifacts, tests, and deployment behavior.
 
 ## Permanent controls added
 
@@ -28,7 +28,7 @@ Three process gaps allowed that behavior to survive:
 | Python-only CI missed browser bug | Added dependency lock and Node built-in tests | Quality and Pages workflows |
 | Deployment could bypass tests | Pages build runs Python and Node tests before upload | Single gated Pages build job |
 | Tg artifacts could drift from training data | CI downloads the checksummed source and retrains for comparison | `window-light-polymer-artifact-audit` |
-| Documentation drift | Handover, glossary, README, roadmap, curation report, and private disclosure reconciled together | Release checklist in handover |
+| Documentation drift | Glossary, README, roadmap, and curation report were reconciled with the evidence | [Scientific validation record](scientific-validation-status.json) |
 | Significance copy derived from a point threshold | UI classifies gain/loss only when the paired 95% interval excludes zero | Pure browser-logic tests cover improved, worsened, uncertain and unavailable states |
 | Author-cautioned PALS points remained interpolatable in an audit collection | Accepted `points` and non-interpolatable `excluded_points` are structurally separated in every series | Artifact invariant and schema tests |
 | Reused static output retained obsolete files; an initial staged-replacement fix could target an unsafe directory | Build into a fresh sibling directory, cleanly replace only sentinel-marked generated output, and reject project/source/input ancestors and unmarked nonempty directories | Pre-populated-output, protected-target, and unmarked-directory regression tests |
