@@ -19,6 +19,6 @@
     {"check_id": "connected_opening_sensitivity", "criterion": "Probe radius, grid resolution, periodic connectivity, and transient-path lifetime sensitivity are reported.", "status": "pending_archive_analysis"},
     {"check_id": "grouped_evaluation", "criterion": "Complete trajectories and network realizations, never random frames, define evaluation groups.", "status": "pending_archive_analysis"}
   ],
-  "result_evidence": ["artifacts/md-pilot-results.json", "research/md-pilot-report.md"],
+  "result_evidence": ["artifacts/md-pilot-results.json", "research/md-pilot-report.rst"],
   "claim_boundary": "Passing this single-study pilot can support a crosslinked-polyether computational case study; it cannot establish transfer to polyester, polycaprolactone, polycarbonate, or independent laboratories, and it cannot validate additive leaching without matched diffusion, partition, and migrated-mass data."
 }

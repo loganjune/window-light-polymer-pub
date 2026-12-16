@@ -213,8 +213,8 @@ function drawThermoplastic() {
     });
   });
 
-  addLabel(group, 145, 65, `${segmentFamilies[state.segment].label} soft segment`, "diagram-label emphasis");
-  addLabel(group, 510, 65, "Hard segment domain", "diagram-label emphasis");
+  addLabel(group, 200, 65, `${segmentFamilies[state.segment].label} soft segment`, "diagram-label emphasis");
+  addLabel(group, 560, 65, "Hard segment domain", "diagram-label emphasis");
   addLabel(group, 380, 400, state.heated ? "physical associations loosen • chains gain mobility" : "dashed lines = reversible physical associations");
   canvas.append(group);
 }
@@ -271,7 +271,7 @@ function drawThermoset() {
     group.append(svg("circle", { cx: node.x, cy: node.y, r: 4, class: "crosslink-core" }));
   });
 
-  addLabel(group, 138, 65, `${segmentFamilies[state.segment].label} network strand`, "diagram-label emphasis");
+  addLabel(group, 200, 65, `${segmentFamilies[state.segment].label} network strand`, "diagram-label emphasis");
   addLabel(group, 555, 65, "Covalent junction", "diagram-label emphasis");
   addLabel(group, 380, 405, state.heated ? "segments move more • covalent network remains" : "filled nodes = permanent covalent crosslinks");
   canvas.append(group);

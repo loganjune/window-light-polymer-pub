@@ -69,7 +69,7 @@ class ServerTests(unittest.TestCase):
         self.assertIn("CL20 and CL100 definitions", page)
         self.assertIn("CL100 · nominal 100% · diagnostic only", page)
         self.assertIn("do not mean temperature", page)
-        self.assertIn("md-full-ramp-opening-report.md", page)
+        self.assertIn("md-full-ramp-opening-report.rst", page)
         self.assertIn("md-opening-chart", page)
         self.assertIn("md-probe-bars", page)
         self.assertNotIn("SERIOUS MODELING · ON DECK", page)

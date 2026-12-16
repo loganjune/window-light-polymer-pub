@@ -140,7 +140,7 @@ button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid
 .research-banner p { max-width: 1180px; margin: 0 auto; font-size: 0.875rem; line-height: 1.55; }
 .research-banner strong { color: var(--acid); }
 
-main { overflow: hidden; }
+main { overflow-wrap: anywhere; }
 .hero { max-width: 1180px; margin: 0 auto; padding: 110px 5vw 72px; }
 .eyebrow {
   margin: 0 0 14px;
@@ -184,7 +184,7 @@ h1 em { color: var(--heading-muted); font-weight: 400; }
 .project-module {
   min-width: 0;
   min-height: 350px;
-  padding: 26px;
+  padding: clamp(18px, 2.25vw, 26px);
   background: var(--white);
   display: flex;
   flex-direction: column;
@@ -330,8 +330,8 @@ select {
 .swatch.physical { height: 2px; border: 0; background: repeating-linear-gradient(90deg, var(--blue) 0 3px, transparent 3px 5px); }
 .swatch.covalent { border-radius: 50%; background: var(--coral); }
 
-.result-card { padding: 30px; display: flex; flex-direction: column; }
-.result-card h2 { margin: 24px 0 12px; font-size: clamp(2.25rem, 4vw, 3.75rem); line-height: 0.98; }
+.result-card { container-type: inline-size; padding: 30px; display: flex; flex-direction: column; }
+.result-card h2 { margin: 24px 0 12px; font-size: 2.25rem; font-size: min(16cqi, 3.75rem); line-height: 1.05; }
 .family-summary { margin: 0 0 24px; color: var(--muted); line-height: 1.55; }
 dl { margin: 0; }
 dl div { padding: 16px 0; display: flex; justify-content: space-between; gap: 15px; border-bottom: 1px solid var(--line); }
@@ -383,14 +383,20 @@ dd { margin: 0; max-width: 55%; font-size: 0.875rem; font-weight: 800; text-alig
 .thermal-copy h3 em { color: var(--dark-emphasis); font-weight: 400; }
 .thermal-copy > p { margin: 0; color: var(--dark-copy); line-height: 1.65; }
 .temperature-control { margin-top: 38px; padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, 0.18); }
-.temperature-control > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
+.temperature-control > div:first-child,
+.additive-control > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
 .temperature-control label { color: var(--dark-copy); font-size: 0.875rem; font-weight: 700; }
 .temperature-control output { font: 400 2rem/1 Georgia, serif; }
 .temperature-control input { width: 100%; margin: 22px 0 8px; accent-color: var(--acid); cursor: pointer; }
 .temperature-control input:disabled { cursor: wait; opacity: 0.5; }
 .temperature-scale { display: flex; justify-content: space-between; color: var(--dark-muted); font-size: 0.75rem; }
 .additive-control { margin-top: 24px; }
-.additive-control > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 20px; }
 .additive-control label { color: var(--dark-copy); font-size: 0.875rem; font-weight: 700; }
 .additive-control output { font: 800 1rem/1 Inter, ui-sans-serif, sans-serif; color: var(--acid); }
 .additive-control input { width: 100%; margin: 18px 0 8px; accent-color: var(--acid); cursor: pointer; }
@@ -608,13 +614,15 @@ footer { padding: 30px 5vw; border-top: 1px solid var(--line); color: var(--mute
   .md-cl-explainer, .md-failure-detail { grid-template-columns: 1fr; gap: 8px; }
   .md-method-grid { grid-template-columns: repeat(2, 1fr); }
   .md-evidence > div + div { border-top: 1px solid rgba(255, 255, 255, 0.18); border-left: 0; }
+  .curve-selection-banner { grid-template-columns: 1fr; gap: 6px; padding: 16px 20px; }
   .thermal-copy { border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
 }
 
 @media (max-width: 620px) {
-  .topbar { min-height: 76px; padding: 10px 20px; }
+  .topbar { min-height: 76px; padding: 10px 20px; flex-wrap: wrap; gap: 10px; }
   .topbar-actions { margin-left: auto; }
-  .theme-option { padding: 6px 8px; }
+  .result-card { padding: 22px; }
+  .theme-option { padding: 6px 8px; white-space: nowrap; }
   .hero, .project-map, .workspace, .chemistry-section, .pals-section, .model-section, .md-section { padding-left: 20px; padding-right: 20px; }
   .project-modules { grid-template-columns: 1fr; }
   .project-module { min-height: 300px; }
@@ -627,7 +635,7 @@ footer { padding: 30px 5vw; border-top: 1px solid var(--line); color: var(--mute
   .md-chart-legend { justify-content: flex-start; }
   .feedback-section { padding-left: 20px; padding-right: 20px; }
   .feedback-section > div { padding: 32px 24px; }
-  h1 { font-size: clamp(3rem, 15vw, 4.7rem); }
+  h1 { font-size: min(13.5vw, 4.7rem); }
   .card-heading, .viewer-controls { align-items: flex-start; flex-direction: column; }
   .comparison-grid { grid-template-columns: 1fr; }
   .comparison-grid article { min-height: 0; padding: 32px 0; }
@@ -635,9 +643,19 @@ footer { padding: 30px 5vw; border-top: 1px solid var(--line); color: var(--mute
   .reaction { align-items: flex-start; flex-direction: column; }
   .reactant, .product { width: 100%; overflow-wrap: anywhere; }
   .diagram-label { font-size: 24px; }
-  .diagram-label.emphasis { font-size: 26px; }
+  .diagram-label.emphasis { font-size: 23px; }
   .thermal-copy, .thermal-readout { padding: 24px 20px; }
-  .curve-selection-banner { grid-template-columns: 1fr; gap: 6px; padding: 16px 20px; }
+  .evidence-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+    overflow: hidden;
+  }
+  .evidence-table tbody tr { display: grid; grid-template-columns: 1fr auto; align-items: baseline; padding: 16px; border-top: 1px solid var(--line); }
+  .evidence-table td { border: 0; padding: 0; }
+  .evidence-table td:first-child { font-weight: 700; margin-right: 10px; }
+  .evidence-table td:last-child { grid-column: 1 / -1; padding-top: 10px; }
   .thermal-facts { grid-template-columns: 1fr; }
   .thermal-facts div { min-height: 0; border-right: 0; border-bottom: 1px solid rgba(255, 255, 255, 0.18); }
   .thermal-facts div:last-child { border-bottom: 0; }

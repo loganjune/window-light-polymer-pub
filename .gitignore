@@ -22,5 +22,5 @@ data/*.csv
 data/*.part
 data/md/
 
-!data/README.md
+!data/README.rst
 !artifacts/*.json
